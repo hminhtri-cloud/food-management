@@ -3,8 +3,8 @@ BEGIN;
 INSERT INTO regions (name) VALUES ('Miền Bắc'), ('Miền Trung'), ('Miền Nam')
 ON CONFLICT (name) DO NOTHING;
 
-INSERT INTO recipes (slug, name, region_id, source_url)
-SELECT x.slug, x.name, r.id, x.source_url
+INSERT INTO recipes (slug, name, region_id, source_url,dish_type)
+SELECT x.slug, x.name, r.id, x.source_url,CASE WHEN x.slug='rau-muong-luoc' THEN 'VEGETABLE' ELSE 'SAVORY' END
 FROM (VALUES
     ('rau-muong-luoc', 'Rau muống luộc', 'Miền Bắc', 'https://www.bachhoaxanh.com/kinh-nghiem-hay/tim-kiem?key=rau%20muong%20luoc'),
     ('ga-kho-nuoc-mam', 'Gà kho nước mắm', 'Miền Trung', 'https://www.bachhoaxanh.com/kinh-nghiem-hay/tim-kiem?key=ga%20kho%20nuoc%20mam'),

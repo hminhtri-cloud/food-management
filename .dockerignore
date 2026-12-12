@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!server.js
+!admin-server.js
+!src/
+!src/**
+!database/
+!database/**
+!scripts/
+!scripts/**
+!Dockerfile
+**/.env*
+**/*credentials*
+**/*.pem
+**/*.key
+**/google-services.json

@@ -1,0 +1,40 @@
+const fs=require('node:fs/promises'),path=require('node:path');
+const directory=path.resolve(__dirname,'../database/catalog');
+const clean=s=>String(s).normalize('NFC').replace(/\s+/g,' ').trim();
+const units={'gr':'g','gam':'g','gram':'g','g':'g','kg':'kg','ml':'ml','l':'l','lít':'l','quả':'quả','trái':'quả','củ':'củ','nhánh':'nhánh','cây':'cây','con':'con','khứa':'khứa','miếng':'miếng','bó':'bó','mớ':'mớ','tép':'tép','thìa cà phê':'tsp','muỗng cà phê':'tsp','thìa canh':'tbsp','muỗng canh':'tbsp','thìa':'thìa','muỗng':'muỗng','bát con':'bát','bát':'bát','chén':'chén','gói':'gói','hộp':'hộp','lạng':'g','lát':'lát','thanh':'thanh','bìa':'bìa','cái':'cái','thệp':'thệp','tai':'tai','bắp':'bắp','đốt':'đốt','âu':'âu','tô':'tô','nắm':'nắm','chiếc':'cái','lá':'lá'};
+const quantityPattern=new RegExp('^(\\d+(?:[.,]\\d+)?(?:\\/\\d+)?(?:\\s*[-–]\\s*\\d+(?:[.,]\\d+)?)?|nửa)\\s*('+Object.keys(units).sort((a,b)=>b.length-a.length).join('|')+')(?:\\s+|$)(.*)$','i');
+const aliases={ 'hành khô':'Hành tím','hành tím':'Hành tím','hành hoa':'Hành lá','hành lá':'Hành lá','tỏi':'Tỏi','tỏi băm':'Tỏi','thịt heo':'Thịt heo','thịt lợn':'Thịt heo','thịt băm':'Thịt heo xay','thịt heo băm':'Thịt heo xay','thịt heo xay':'Thịt heo xay','thịt lợn băm':'Thịt heo xay','thịt bò':'Thịt bò','thịt gà':'Thịt gà','đậu hũ':'Đậu phụ','đậu phụ':'Đậu phụ','hạt tiêu':'Tiêu đen','tiêu xay':'Tiêu đen','hạt tiêu đen xay':'Tiêu đen','tiêu hạt':'Tiêu hạt','hạt tiêu xay':'Tiêu đen','hạt tiêu đen':'Tiêu đen','thơm':'Dứa','dứa':'Dứa','trái thơm':'Dứa','giá':'Giá đỗ','giá đỗ':'Giá đỗ','dưa chuột':'Dưa leo','dưa leo':'Dưa leo','rau mùi':'Ngò rí','mùi ta':'Ngò rí','rau mùi ta':'Ngò rí','rau mùi tàu':'Ngò gai','mùi tàu':'Ngò gai','ngò gai':'Ngò gai','rau om':'Rau ngổ','rau ngổ':'Rau ngổ','bạc hà':'Dọc mùng','dọc mùng':'Dọc mùng','mì chính':'Bột ngọt','bột ngọt':'Bột ngọt','bột canh':'Bột canh','muối hạt':'Muối hạt','nước mắm':'Nước mắm','đường':'Đường','dầu ăn':'Dầu thực vật','nước lọc':'Nước lọc','nước':'Nước lọc','mộc nhĩ':'Mộc nhĩ','nấm hương':'Nấm hương','bắp cải':'Bắp cải','sả':'Sả','muối':'Muối','bột nêm':'Hạt nêm','hạt nêm':'Hạt nêm','nước tương':'Nước tương','xì dầu':'Nước tương','dầu hào':'Dầu hào','tương ớt':'Tương ớt','nước màu':'Nước màu','ớt tươi':'Ớt','ớt':'Ớt','trứng gà':'Trứng gà','me vắt':'Me vắt','me ngào':'Me ngào','bột gạo nếp':'Bột nếp'};
+Object.assign(aliases,{'bí đỏ nhỏ':'Bí đỏ','cà chua nhỏ':'Cà chua','gừng nhỏ':'Gừng','gừng to':'Gừng','gừng tươi':'Gừng','rau ngót to':'Rau ngót','mướp hương nhỏ':'Mướp hương','mướp non':'Mướp hương','cơm lớn':'Cơm nguội','cơm trắng':'Cơm nguội','cơm ngô ngọt':'Ngô ngọt','cơm hạt đậu hà lan':'Đậu Hà Lan','dưa chua lớn':'Dưa cải muối chua','dền đỏ':'Rau dền đỏ','rau cải thìa':'Cải thìa','dấm':'Giấm','dấm gạo':'Giấm gạo','dấm bỗng':'Giấm bỗng','sen':'Củ sen','thịt ba rọi':'Thịt ba chỉ','thịt bằm':'Thịt heo xay','tôm tươi':'Tôm','nước dừa tươi':'Nước dừa','rau sống ăn kèm':'Rau sống','rau thơm ăn kèm':'Rau thơm','chanh tươi':'Chanh','đậu xanh xát vỏ':'Đậu xanh cà vỏ','tương xì dầu':'Nước tương','hành boa rô':'Tỏi tây','hạt muối':'Muối hạt','khúc cá thu':'Cá thu','nấm các loại':'Nấm hỗn hợp','cánh gà công nghiệp':'Cánh gà','cá nục tươi':'Cá nục','dầu ăn để láng chảo':'Dầu thực vật','lòng đỏ trứng gà':'Lòng đỏ trứng','thịt cua xay sẵn':'Thịt cua','lá nếp':'Lá dứa','rau húng quế':'Húng quế','bột bắp':'Tinh bột ngô','cọng rau mùi':'Ngò rí'});
+function normalizeName(raw){let value=clean(raw).replace(/\([^)]*\)/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s*~.*$/,'').replace(/\s+-\s*\d+.*$/,'').replace(/^[\s:\-–]+|[\s.,;:]+$/g,'').replace(/^(?:khoảng|tầm|loại|ít|một ít|một chút|vài|xíu)\s+/i,'').replace(/^\d+\s+/,'').replace(/^(?:nhánh|đốt)\s+/i,'').replace(/\s+(?:băm nhỏ|băm nhuyễn|băm|xay nhuyễn|rửa sạch|thái nhỏ|cắt nhỏ)$/i,'').split(/\s+(?:hoặc|hay)\s+|\//i)[0].trim();value=clean(value);return aliases[value.toLowerCase()]||value.charAt(0).toUpperCase()+value.slice(1);}
+function parsePart(raw,full=raw){let value=clean(raw).replace(/^Gia vị[^:]*:\s*/i,'');let name,measure,match;
+ value=value.replace(/^(\d+(?:[.,]\d+)?)(kg|gr|g|ml)(?=\p{L})/u,'$1$2 ');
+ const repeatedRange=value.match(/^\d+(?:[.,]\d+)?\s*(g|kg)\s*[-–]\s*\d+(?:[.,]\d+)?\s*\1\s+(.+)$/i);if(repeatedRange)return{name:normalizeName(repeatedRange[2]),quantity:null,unit:repeatedRange[1],measureText:full};
+ if(value.includes(':')){const index=value.indexOf(':');name=value.slice(0,index);measure=value.slice(index+1).trim();match=measure.match(quantityPattern);}
+ else{match=value.match(quantityPattern);if(match){name=match[3];measure=value.slice(0,value.length-name.length).trim();}else{name=value;measure='';}}
+ let quantity=null,unit='g';if(match){const number=match[1].replace(',','.');unit=units[match[2].toLowerCase()];if(!/[-–]/.test(number)){if(number==='nửa')quantity=0.5;else if(number.includes('/')){const[a,b]=number.split('/').map(Number);quantity=b?a/b:null;}else quantity=Number(number);if(quantity!==null&&match[2].toLowerCase()==='lạng')quantity*=100;}}
+ // Remove trailing amount text in names such as "Cà chua 2 quả" only when explicit.
+ if(!match){const tail=String(name).match(/^(.*?)\s+(\d+(?:[.,]\d+)?(?:\/\d+)?\s*(?:kg|gr|g|ml|quả|trái|củ|cây|nhánh))$/i);if(tail)return parsePart(tail[1]+': '+tail[2],full);}
+ name=normalizeName(name);if(!name||/^(gia vị|nguyên liệu|phần|để |tùy|gồm)/i.test(name))return null;
+ if(quantity!==null){quantity=Math.round(quantity*100)/100;if(!Number.isFinite(quantity)||quantity<=0)quantity=null;}
+ if(!match&&/nước|dầu|mắm|sữa/.test(name.toLowerCase()))unit='ml';
+ return {name,quantity,unit,measureText:full};
+}
+async function prepare(){const source=JSON.parse(await fs.readFile(path.join(directory,'vietnamese-source.json'),'utf8'));const recipes=[],skipped=[];
+ for(const meal of source.recipes){const ingredients=new Map(),notes=[];
+  for(const raw of meal.rawIngredients){let line=raw.replace(/^Gia vị[^:]*:\s*/i,'').replace(/\([^)]*\)/g,'');if(/^\d+g\s+nấm các loại:/i.test(line))line=line.split(':')[0];const parts=line.split(/[,;](?!\d)/).map(clean).filter(Boolean);
+   if(/^(?:các gia vị|gia vị thông thường|đồ ăn kèm)/i.test(line)){notes.push(raw);continue;}
+   const properParts=parts.flatMap(part=>part.split(/\s+và\s+/));
+   for(const part of properParts){if(/^(?:đỏ|vàng)$/i.test(part)||/^(?:gia vị|các gia vị)/i.test(part)){notes.push(raw);continue;}const item=parsePart(part,raw);if(!item){notes.push(raw);continue;}if(parts.length>1)item.quantity=null;
+    const previous=ingredients.get(item.name);if(previous){if(previous.quantity!==null&&item.quantity!==null&&previous.unit===item.unit)previous.quantity=Math.round((previous.quantity+item.quantity)*100)/100;else previous.quantity=null;previous.measureText+='; '+raw;}
+    else ingredients.set(item.name,item);
+   }
+  }
+  if(ingredients.size<2){skipped.push({name:meal.name,notes});continue;}
+  recipes.push({...meal,quantityNotes:[...new Set(notes)].join('; ')||null,ingredients:[...ingredients.values()]});
+ }
+ const output={provider:source.provider,fetchedAt:source.fetchedAt,source:source.source,quantityPolicy:'Giữ nguyên số lượng rõ ràng; khoảng lượng, nêm theo khẩu vị hoặc mục nguồn không ghi lượng được lưu null kèm nguyên văn, không bịa lượng để nấu/trừ kho tự động.',recipes};
+ await fs.writeFile(path.join(directory,'vietnamese-catalog.json'),JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify({recipes:recipes.length,ingredients:new Set(recipes.flatMap(r=>r.ingredients.map(i=>i.name))).size,fullyQuantified:recipes.filter(r=>r.ingredients.every(i=>i.quantity!==null)).length,skipped,names:[...new Set(recipes.flatMap(r=>r.ingredients.map(i=>i.name)))].sort()},null,2));
+ if(process.argv.includes('--audit'))console.log(JSON.stringify(recipes.flatMap(r=>r.ingredients.filter(i=>/\d|Cơm |Thịt rang|Sen$|lòng|Lòng|thông thường|gia vị/i.test(i.name)).map(i=>({name:i.name,raw:i.measureText}))),null,2));
+}
+if(require.main===module)prepare().catch(error=>{console.error(error);process.exitCode=1;});
+module.exports={parsePart,normalizeName};

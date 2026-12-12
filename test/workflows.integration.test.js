@@ -4,7 +4,7 @@ const { randomUUID } = require("node:crypto");
 const jwt = require("jsonwebtoken");
 const app = require("../server");
 const pool = require("../src/config/database");
-const { runReminderCycle } = require("../src/services/reminderService");
+const { runReminderCycle } = require("../src/modules/notifications/reminderService");
 
 const prefix = `flow-${randomUUID()}`;
 const users = [], ingredients = [], recipes = [];
@@ -65,7 +65,7 @@ test("16 endpoint mới đều cần USER, tách quyền ADMIN và có Swagger",
     ["/devices", "POST"], ["/devices/1", "DELETE"], ["/settings/notifications", "GET"], ["/settings/notifications", "PUT"],
   ];
   assert.equal(endpoints.length, 16);
-  const spec = require("../src/config/swagger");
+  const spec = require("../src/docs/openapi/swagger");
   for (const [path, method] of endpoints) {
     const data = ["POST", "PATCH", "PUT"].includes(method) ? {} : undefined;
     assert.equal((await call(path, method, data, null)).status, 401, `${method} ${path}`);

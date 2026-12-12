@@ -1,2 +1,6 @@
 .env
+.env.compose
 node_modules/
+var/
+backups/
+.verification/

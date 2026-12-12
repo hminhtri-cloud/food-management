@@ -1,26 +1,21 @@
 const express = require("express");
 require("./src/config/database");
-const authRoutes = require("./src/routes/authRoutes");
-const settingsRoutes = require("./src/routes/settingsRoutes");
-const preferencesRoutes = require("./src/routes/preferencesRoutes");
-const ingredientRoutes = require("./src/routes/ingredientRoutes");
-const fridgeRoutes = require("./src/routes/fridgeRoutes");
-const recipeRoutes = require("./src/routes/recipeRoutes");
-const regionRoutes = require("./src/routes/regionRoutes");
-const favoriteRoutes = require("./src/routes/favoriteRoutes");
-const healthRoutes = require("./src/routes/healthRoutes");
-const workflowRoutes = require("./src/routes/workflowRoutes");
+const userRoutes = require('./src/app/userRoutes');
+const media=require('./src/modules/media/mediaService');
 
 //swagger
 const swaggerUi = require("swagger-ui-express");
-const swaggerSpec = require("./src/config/swagger");
+const swaggerSpec = require("./src/docs/openapi/swagger");
 
 const app = express();
 const PORT = process.env.USER_PORT || process.env.PORT || 3000;
 app.locals.portal = "user";
 app.locals.requiredRole = "USER";
 
+app.use(require('./src/shared/http/apiEnvelope'));
 app.use(express.json());
+require('./src/shared/http/rateLimit').install(app);
+app.get('/uploads/:id',media.serve);
 
 app.use((req, res, next) => {
   const startedAt = Date.now();
@@ -34,16 +29,7 @@ app.use((req, res, next) => {
 
   next();
 });
-app.use("/api/health", healthRoutes);
-app.use("/api/auth", authRoutes);
-app.use("/api", workflowRoutes);
-app.use("/api/settings", settingsRoutes);
-app.use("/api/preferences", preferencesRoutes);
-app.use("/api/ingredients", ingredientRoutes);
-app.use("/api/fridge", fridgeRoutes);
-app.use("/api/recipes", recipeRoutes);
-app.use("/api/regions", regionRoutes);
-app.use("/api/favorites", favoriteRoutes);
+app.use('/api', userRoutes);
 app.use("/api", (req, res) =>
   res.status(404).json({ message: "API không tồn tại trên cổng user" }),
 );
@@ -57,7 +43,7 @@ app.use((error, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
+  app.listen(PORT, process.env.BIND_HOST || "0.0.0.0", () => {
     console.log(`User API và Swagger: http://localhost:${PORT}`);
   });
 }

@@ -552,4 +552,3 @@ tủ lạnh, quy đổi đơn vị, shopping/cooking đồng thời, retry khôn
 sử và worker theo múi giờ. Test worker dùng FCM giả lập và chỉ tài khoản fixture,
 không cần credentials, không gửi push thật. Gửi tới Android thực tế cần kiểm thử riêng
 sau khi cấu hình Firebase và thiết bị.
-# bepnha-backend

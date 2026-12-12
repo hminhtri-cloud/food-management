@@ -1,0 +1,60 @@
+# Fully isolated container smoke. Not for production.
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: food_test
+      POSTGRES_PASSWORD: docker-test-only
+      POSTGRES_DB: food_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U food_test -d food_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  user: &app
+    image: ${TEST_IMAGE:-food-management-backend:completion-20261211}
+    platform: linux/amd64
+    environment: &env
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: food_test
+      DB_PASSWORD: docker-test-only
+      DB_NAME: food_test
+      JWT_ACCESS_SECRET: docker-isolated-test-key-never-production
+      USER_PORT: "3000"
+      ADMIN_PORT: "3010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1::3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/var/uploads:uid=1000,gid=1000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  admin:
+    <<: *app
+    command: ["node", "admin-server.js"]
+    ports:
+      - "127.0.0.1::3010"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3010/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  migrate:
+    <<: *app
+    profiles: ["tools"]
+    ports: []
+    command: ["node", "scripts/database.js", "migrate"]
+    healthcheck:
+      disable: true

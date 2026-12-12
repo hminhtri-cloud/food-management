@@ -8,7 +8,7 @@ const jwt = require("jsonwebtoken");
 let server, baseUrl, token, otherToken;
 const users = [];
 const recipes = [];
-let ingredientIds, regionId, recipeId, easyRecipeId;
+let ingredientIds = [], regionId, otherRegionId, categoryId, recipeId, easyRecipeId;
 const prefix = `integration-${randomUUID()}`;
 
 const request = async (path, method = "GET", auth = token) => {
@@ -28,11 +28,14 @@ before(async () => {
   }
   [token, otherToken] = users.map((userId) => jwt.sign(
     { userId, role: "USER" }, process.env.JWT_ACCESS_SECRET, { expiresIn: "5m" }));
-  const regions = await pool.query("SELECT id FROM regions ORDER BY id LIMIT 1");
-  regionId = regions.rows[0].id;
-  const ingredients = await pool.query("SELECT id FROM ingredients ORDER BY id LIMIT 3");
-  assert.equal(ingredients.rows.length, 3, "Cần chạy database/seed.sql trước");
-  ingredientIds = ingredients.rows.map((item) => item.id);
+  // Own every fixture: parallel suites must not accidentally select another
+  // suite's temporary ingredient (which may have category_id NULL or be deleted).
+  regionId = (await pool.query("INSERT INTO regions(name) VALUES($1) RETURNING id", [prefix])).rows[0].id;
+  otherRegionId = (await pool.query("INSERT INTO regions(name) VALUES($1) RETURNING id", [prefix.slice(0, 40) + "-other"])).rows[0].id;
+  categoryId = (await pool.query("INSERT INTO ingredient_categories(name) VALUES($1) RETURNING id", [prefix])).rows[0].id;
+  for (let index = 0; index < 3; index++)
+    ingredientIds.push((await pool.query("INSERT INTO ingredients(name,category_id) VALUES($1,$2) RETURNING id",
+      [`${prefix}-${index}`, categoryId])).rows[0].id);
   for (let index = 0; index < 2; index++) {
     const result = await pool.query(
       `INSERT INTO recipes (slug, name, region_id, source_url)
@@ -60,6 +63,9 @@ after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
   await pool.query("DELETE FROM recipes WHERE id = ANY($1::int[])", [recipes]);
   await pool.query("DELETE FROM users WHERE id = ANY($1::int[])", [users]);
+  await pool.query("DELETE FROM ingredients WHERE id = ANY($1::int[])", [ingredientIds]);
+  if (categoryId) await pool.query("DELETE FROM ingredient_categories WHERE id=$1", [categoryId]);
+  await pool.query("DELETE FROM regions WHERE id=ANY($1::int[])", [[regionId, otherRegionId].filter(Boolean)]);
   await pool.end();
 });
 

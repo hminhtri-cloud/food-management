@@ -1,5 +1,39 @@
 # Food Management Backend
 
+## Bản completion 11/12/2026
+
+Worktree độc lập; xem [REPORT.md](REPORT.md) để biết quyết định, bằng chứng kiểm thử
+và các bước còn bị chặn. Backend production đã triển khai Docker revision 2 từ
+Harbor; cập nhật code tiếp theo cần build/push/pull image, không chỉ git pull.
+
+- [AI ảnh, hóa đơn, chat và import xác nhận](docs/ai-features.md)
+- [Docker image → Harbor → EC2 và rollback](docs/container-deployment.md)
+- `npm run test:docker`: smoke bằng PostgreSQL/container riêng, không dùng DB thật.
+- `node scripts/check-android-contract.cjs <ApiService.java>`: đối chiếu toàn bộ
+  method/path Android với Swagger.
+
+**Cấu trúc module:** xem [hướng dẫn backend](docs/architecture.md) và
+[bản đồ toàn dự án](../docs/architecture.md). Code nghiệp vụ nằm trong `src/modules/`;
+`src/app/userRoutes.js` kết nối các router; `src/shared/` chứa thành phần dùng chung.
+
+**Bản hoàn thiện ngoài AI:** xem [hướng dẫn đầy đủ](docs/backend-completion.md)
+cho upload ảnh, định lượng, hao hụt, thực đơn, review, phiên/OTP/SMS và backup/triển khai.
+Nâng cấp schema bằng `npm run db:migrate` trước khi restart các process.
+
+**Android Bếp Nhà:** project ở [`../frontend/`](../frontend/README.md). Xem
+[bảng rà soát và tính năng bổ sung](docs/frontend-feature-audit.md) cho gia đình/tủ chung,
+chuyển nhiều mục mua sắm, lịch tuần, nhắc hạn và các đường điều hướng.
+
+**Kho món triển khai:** [`database/catalog/README.md`](database/catalog/README.md) — 105 món
+biên tập có nguồn, 284 nguyên liệu chuẩn được tham chiếu; `npm run db:seed` nhập offline,
+không nhân đôi/ghi đè dữ liệu đã tồn tại. Thực đơn hỗ trợ xếp món theo khớp nguyên liệu
+và giữ chỗ mềm; migrate thêm `planning_reservations.sql` trước khi restart backend.
+
+**Món Việt:** thêm 81 công thức / 197 nguyên liệu được tham chiếu từ Cookbeo, giữ kho quốc tế.
+Migrate `vietnamese_catalog.sql`, sau đó `npm run db:seed`; frontend mặc định Món Việt và có
+tab Món nước ngoài. `cuisine` độc lập `dishType`/vùng miền. Lượng nguồn chưa rõ lưu null cùng
+nguyên văn để không đoán lượng nấu; ứng dụng hỗ trợ xác nhận lượng thực tế.
+
 ## Chạy hai cổng user và admin
 
 ```bash
@@ -28,7 +62,7 @@ Swagger dùng server tương đối `/`, nên hoạt động ở localhost, ngro
 - Hai ứng dụng Express, chạy thành hai process độc lập, dùng chung database và code xác thực.
 - User: auth, hồ sơ, khẩu vị, tủ lạnh, nguyên liệu, công thức, vùng miền, yêu thích.
 - Admin: auth login/refresh/logout/me/change-password và `/api/auth/admin-test`,
-  cùng 21 endpoint CRUD quản trị, quản lý người dùng và thống kê tại `/api/admin`.
+  cùng CRUD quản trị, quản lý người dùng, nhóm nguyên liệu, kiểm duyệt review và thống kê tại `/api/admin`.
   Toàn bộ router này có middleware xác thực và quyền ADMIN.
 - Cổng admin không có đăng ký công khai, tủ lạnh hoặc yêu thích.
   Cổng user không còn `/api/auth/admin-test`.
@@ -132,7 +166,8 @@ Danh sách công thức, gợi ý và yêu thích hỗ trợ:
 - Hết hạn hôm nay vẫn dùng được; từ hôm nay đến 3 ngày tới là sắp hết hạn.
 - `% khớp = số loại nguyên liệu đang có / tổng số loại trong công thức * 100`, làm tròn.
   Đây không phải tỷ lệ đủ định lượng: xem thêm `quantitySufficient`.
-- Số lượng cộng theo cùng đơn vị (không phân biệt hoa thường), chưa tự đổi kg/g hoặc bó/kg.
+- Số lượng kiểm tra cùng nhóm đơn vị (g/kg, ml/l), không tự suy đoán bó/kg.
+  `canCook` và `missingQuantities` dùng cùng thuật toán định lượng/độ chia lô với chức năng nấu.
 - Gợi ý loại món chứa tên nguyên liệu hoặc nhóm trùng với danh sách kiêng/dị ứng.
   So khớp tên có trim và không phân biệt hoa thường; không suy luận từ đồng nghĩa.
 - Thứ tự: có đồ sắp hết hạn trước, sau đó % khớp giảm dần,
@@ -174,7 +209,8 @@ Authorization: Bearer <accessToken>
 - Khi đổi email, các OTP quên mật khẩu cũ được vô hiệu hóa trong cùng transaction.
 - Mật khẩu và phiên đăng nhập hiện tại được giữ nguyên. Liên hệ mới thay cho liên hệ cũ
   khi đăng nhập; email mới nhận các OTP quên mật khẩu tiếp theo.
-- Bản hiện tại xác nhận bằng mật khẩu, chưa gửi OTP xác minh liên hệ mới.
+- Đổi liên hệ xác nhận bằng mật khẩu; sau đó có thể dùng API verification để xác minh
+  email/SĐT mới. Trạng thái xác minh cũ được xóa khi đổi liên hệ.
 - PUT `/api/settings/profile` chỉ chỉnh tên/avatar, không đổi email/phone.
 
 ### Cập nhật database hiện có và EC2
@@ -257,7 +293,7 @@ Tổng: 5 + 5 + 5 + 3 + 3 = **21 endpoint**, ngoài các endpoint auth/health đ
 ```
 
 ID và URL ở ví dụ chỉ minh họa: thay bằng dữ liệu thật. Ảnh và bài hướng dẫn là URL
-HTTP/HTTPS, chưa có upload ảnh. `slug` bắt buộc, duy nhất, dùng chữ thường không dấu/số/gạch ngang.
+HTTP/HTTPS hoặc URL ảnh từ API upload mới. `slug` bắt buộc, duy nhất, dùng chữ thường không dấu/số/gạch ngang.
 Công thức phải có 1–200 nguyên liệu khác nhau, quantity > 0, tối đa hai chữ số thập phân.
 
 - Danh sách: `page=1&limit=20&search=...`, tối đa 100/trang, sắp ID giảm dần.
@@ -300,7 +336,7 @@ mặc định 30 ngày kết thúc hôm nay. API thống kê công thức thêm 
   GET danh sách thường/yêu thích và thao tác Admin không tính lượt xem/gợi ý.
 - `ai`: tổng lượt gọi, thành công/lỗi, user riêng biệt, token input/output, theo
   provider/model/operation và ngày. Hiện chưa có module gọi AI nên chưa có dữ liệu thật:
-  trả 0 và mảng rỗng. Đã có `recordAiUsage` trong `src/services/analyticsService.js` để
+  trả 0 và mảng rỗng. Đã có `recordAiUsage` trong `src/modules/admin/analyticsService.js` để
   module AI gọi sau mỗi lần gọi provider (kể cả lỗi); không lưu prompt/API key.
 - `daily` chỉ gồm ngày có sự kiện. Thống kê bắt đầu từ khi bật ghi nhận, không tạo dữ
   liệu lịch sử giả. Xóa công thức sẽ loại các sự kiện của món đó khỏi thống kê.
@@ -352,7 +388,8 @@ Tổng 3 + 6 + 3 + 4 = **16 endpoint mới**. Ngoài ra đã bổ sung bộ lọ
 - GET `/api/units` trả `code`, `name`, `conversionGroup`, `baseFactor`, `aliases`.
   Mua sắm và trừ nguyên liệu khi nấu đổi được g↔kg, ml↔l và các alias được khai báo.
   Cái, quả, bó là các nhóm riêng, không tự đổi chéo. Đơn vị tùy chỉnh chỉ so với chính nó
-  sau trim/lowercase. Chưa đổi thể tích sang khối lượng, muỗng sang ml, bó sang g.
+  sau trim/lowercase. Không đổi thể tích sang khối lượng hoặc bó sang g. Bản hoàn thiện
+  bổ sung tbsp/tsp chuẩn 15/5 ml, không ước lượng muỗng gia dụng bất kỳ.
 - PUT tủ lạnh hỗ trợ `expiresAt:null` để bỏ hạn dùng. Dữ liệu mới nên dùng YYYY-MM-DD;
   endpoint tủ lạnh cũ vẫn nhận timestamp ISO và giữ phần ngày lịch của chuỗi để tương thích.
 
@@ -480,7 +517,7 @@ daysBefore từ 0–30. Thông báo dùng ngày địa phương của user (có 
    Trên EC2 có thể quản lý process thứ ba bằng PM2:
 
    ```bash
-   pm2 start src/workers/expiryReminderWorker.js --name food-reminders --time
+   pm2 start src/modules/notifications/expiryReminderWorker.js --name food-reminders --time
    ```
 
 Worker kiểm tra mỗi 60 giây, gửi khi đã tới giờ nhắc địa phương, tối đa một đợt mỗi
@@ -515,3 +552,4 @@ tủ lạnh, quy đổi đơn vị, shopping/cooking đồng thời, retry khôn
 sử và worker theo múi giờ. Test worker dùng FCM giả lập và chỉ tài khoản fixture,
 không cần credentials, không gửi push thật. Gửi tới Android thực tế cần kiểm thử riêng
 sau khi cấu hình Firebase và thiết bị.
+# bepnha-backend

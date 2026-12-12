@@ -1,0 +1,13 @@
+const {pool,endpoint,fail,body}=require('../../shared/domain/foodWorkflow');
+const service=require('./contactService');
+const channel=value=>['EMAIL','SMS'].includes(value)?value:fail(400,'channel phải là EMAIL hoặc SMS');
+const request=endpoint(async(req,res)=>{const data=body(req.body);await service.issue({userId:req.user.userId,purpose:'VERIFY',channel:channel(data.channel),sender:req.app.locals.otpDelivery});res.json({message:'Nếu có thể gửi, mã xác minh đã được gửi; chờ 60 giây trước khi yêu cầu lại'});});
+const confirm=endpoint(async(req,res)=>{const data=body(req.body);await service.consume({userId:req.user.userId,purpose:'VERIFY',channel:channel(data.channel),otp:data.otp});res.json({message:'Xác minh liên hệ thành công'});});
+const forgotSms=endpoint(async(req,res)=>{const data=body(req.body),phone=service.normalizePhone(data.phone);service.ensureDelivery('SMS',req.app.locals.otpDelivery);
+ const user=(await pool.query("SELECT id FROM users WHERE phone=$1 AND status='ACTIVE' AND role=$2",[phone,req.app.locals.requiredRole||'USER'])).rows[0];
+ if(user)await service.issue({userId:user.id,purpose:'RESET',channel:'SMS',sender:req.app.locals.otpDelivery});res.json({message:'Nếu SĐT thuộc tài khoản đang hoạt động, mã OTP sẽ được gửi'});
+});
+const resetSms=endpoint(async(req,res)=>{const data=body(req.body),phone=service.normalizePhone(data.phone);const user=(await pool.query("SELECT id FROM users WHERE phone=$1 AND status='ACTIVE' AND role=$2",[phone,req.app.locals.requiredRole||'USER'])).rows[0];if(!user)fail(400,'OTP không hợp lệ, hết hạn hoặc vượt số lần thử');
+ await service.consume({userId:user.id,purpose:'RESET',channel:'SMS',otp:data.otp,newPassword:data.newPassword});res.json({message:'Đặt lại mật khẩu thành công, vui lòng đăng nhập lại'});
+});
+module.exports={request,confirm,forgotSms,resetSms};

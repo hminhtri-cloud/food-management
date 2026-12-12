@@ -1,17 +1,22 @@
 require("./src/config/database");
 const express = require("express");
 const swaggerUi = require("swagger-ui-express");
-const swaggerSpec = require("./src/config/adminSwagger");
-const authRoutes = require("./src/routes/admin/authRoutes");
-const healthRoutes = require("./src/routes/healthRoutes");
-const authMiddleware = require("./src/middlewares/authMiddleware");
-const roleMiddleware = require("./src/middlewares/roleMiddleware");
-const managementRoutes = require("./src/routes/admin/managementRoutes");
+const swaggerSpec = require("./src/docs/openapi/adminSwagger");
+const authRoutes = require("./src/modules/admin/authRoutes");
+const healthRoutes = require("./src/modules/health/healthRoutes");
+const authMiddleware = require("./src/shared/http/authMiddleware");
+const roleMiddleware = require("./src/shared/http/roleMiddleware");
+const managementRoutes = require("./src/modules/admin/managementRoutes");
 
 const app = express();
 app.locals.portal = "admin";
 app.locals.requiredRole = "ADMIN";
+app.use(require('./src/shared/http/apiEnvelope'));
 app.use(express.json());
+require('./src/shared/http/rateLimit').install(app);
+app.get('/uploads/:id',require('./src/modules/media/mediaService').serve);
+app.use('/api',require('./src/modules/auth/identityRoutes'));
+app.use('/api',require('./src/modules/media/mediaRoutes'));
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 
@@ -32,7 +37,7 @@ app.use((error, req, res, next) => {
 });
 
 if (require.main === module) {
-  const port = process.env.ADMIN_PORT || 3001;
+  const port = process.env.ADMIN_PORT || 3010;
   app.listen(port, () => console.log(`Admin API và Swagger: http://localhost:${port}`));
 }
 

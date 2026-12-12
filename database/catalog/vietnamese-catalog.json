@@ -1,0 +1,6854 @@
+{
+  "provider": "Cookbeo",
+  "fetchedAt": "2026-12-05T07:46:23.741Z",
+  "source": "https://cookbeo.com",
+  "quantityPolicy": "Giữ nguyên số lượng rõ ràng; khoảng lượng, nêm theo khẩu vị hoặc mục nguồn không ghi lượng được lưu null kèm nguyên văn, không bịa lượng để nấu/trừ kho tự động.",
+  "recipes": [
+    {
+      "slug": "viet-canh-chua-ca-loc",
+      "name": "Canh chua cá lóc",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-chua-ca-loc",
+      "imageUrl": "https://cookbeo.com/media/2020/05/895368695/canh-chua-ca-loc.jpg",
+      "rawIngredients": [
+        "Cá lóc: 1kg",
+        "Cà chua: 2 quả",
+        "Dứa (trái thơm): 1 quả",
+        "Bạc hà (dọc mùng): 2 nhánh",
+        "Đậu bắp: 4-5 trái",
+        "Giá đỗ: 100g",
+        "Me ngào: nửa bát con",
+        "Tỏi: 2 củ",
+        "Sả: 1 nhánh",
+        "Rau om (rau ngổ)",
+        "Ngò gai (rau mùi tàu)",
+        "Ớt tươi: 2 quả",
+        "Gia vị: Đường, nước mắm, mì chính"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá lóc",
+          "quantity": 1,
+          "unit": "kg",
+          "measureText": "Cá lóc: 1kg"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "Cà chua: 2 quả"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "Dứa (trái thơm): 1 quả"
+        },
+        {
+          "name": "Dọc mùng",
+          "quantity": 2,
+          "unit": "nhánh",
+          "measureText": "Bạc hà (dọc mùng): 2 nhánh"
+        },
+        {
+          "name": "Đậu bắp",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "Đậu bắp: 4-5 trái"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "Giá đỗ: 100g"
+        },
+        {
+          "name": "Me ngào",
+          "quantity": 0.5,
+          "unit": "bát",
+          "measureText": "Me ngào: nửa bát con"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "Tỏi: 2 củ"
+        },
+        {
+          "name": "Sả",
+          "quantity": 1,
+          "unit": "nhánh",
+          "measureText": "Sả: 1 nhánh"
+        },
+        {
+          "name": "Rau ngổ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau om (rau ngổ)"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Ngò gai (rau mùi tàu)"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "Ớt tươi: 2 quả"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, mì chính"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, mì chính"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, mì chính"
+        }
+      ]
+    },
+    {
+      "slug": "viet-thit-kho-tieu",
+      "name": "Thịt kho tiêu",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/thit-kho-tieu",
+      "imageUrl": "https://cookbeo.com/media/2020/10/thit-kho-tieu/thit-kho-tieu-high-resolution.jpg",
+      "rawIngredients": [
+        "400g thịt heo",
+        "2 củ hành khô",
+        "4 tép tỏi",
+        "Hạt tiêu đen xay",
+        "2-3 nhánh hành lá",
+        "Muối hạt",
+        "Gia vị: Nước mắm, bột canh, bột ngọt, đường."
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt heo",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g thịt heo"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 4,
+          "unit": "tép",
+          "measureText": "4 tép tỏi"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt tiêu đen xay"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "2-3 nhánh hành lá"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, đường."
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, đường."
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, đường."
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, đường."
+        }
+      ]
+    },
+    {
+      "slug": "viet-thit-kho-tau",
+      "name": "Thịt kho tàu",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/thit-kho-tau",
+      "imageUrl": "https://cookbeo.com/media/2020/11/thit-kho-tau/thit-kho-tau-high-resolution.jpg",
+      "rawIngredients": [
+        "850g thịt ba chỉ",
+        "5 quả trứng vịt",
+        "900ml nước dừa tươi",
+        "4-5 củ hành khô",
+        "2-3 tép tỏi",
+        "1/2 quả chanh tươi",
+        "1-2 trái ớt",
+        "Muối hạt",
+        "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 850,
+          "unit": "g",
+          "measureText": "850g thịt ba chỉ"
+        },
+        {
+          "name": "Trứng vịt",
+          "quantity": 5,
+          "unit": "quả",
+          "measureText": "5 quả trứng vịt"
+        },
+        {
+          "name": "Nước dừa",
+          "quantity": 900,
+          "unit": "ml",
+          "measureText": "900ml nước dừa tươi"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "4-5 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "2-3 tép tỏi"
+        },
+        {
+          "name": "Chanh",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả chanh tươi"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 trái ớt"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        },
+        {
+          "name": "Nước tương",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        },
+        {
+          "name": "Nước màu đường",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, bột ngọt, hạt tiêu, tương xì dầu, nước màu đường"
+        }
+      ]
+    },
+    {
+      "slug": "viet-thit-rang-chay-canh",
+      "name": "Thịt rang cháy cạnh",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/thit-rang-chay-canh",
+      "imageUrl": "https://cookbeo.com/media/2026/11/thit-rang-chay-canh/thit-rang-chay-canh-high-resolution.jpg",
+      "rawIngredients": [
+        "500g thịt ba chỉ (ba rọi)",
+        "2 củ hành khô",
+        "2 tép tỏi",
+        "Hành lá",
+        "1 quả ớt cay (tùy ý)",
+        "Một chút dầu ăn để láng chảo",
+        "Hạt tiêu xay (tùy ý)",
+        "1 thìa cà phê bột nêm",
+        "1 thìa canh dầu ăn",
+        "1/2 thìa canh đường",
+        "1 thìa canh nước mắm (thìa đầy)",
+        "1 thìa canh tương ớt",
+        "1 thìa canh nước lọc"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g thịt ba chỉ (ba rọi)"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "tép",
+          "measureText": "2 tép tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt cay (tùy ý)"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Một chút dầu ăn để láng chảo; 1 thìa canh dầu ăn"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt tiêu xay (tùy ý)"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 1,
+          "unit": "tsp",
+          "measureText": "1 thìa cà phê bột nêm"
+        },
+        {
+          "name": "Đường",
+          "quantity": 0.5,
+          "unit": "tbsp",
+          "measureText": "1/2 thìa canh đường"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 1,
+          "unit": "tbsp",
+          "measureText": "1 thìa canh nước mắm (thìa đầy)"
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": 1,
+          "unit": "tbsp",
+          "measureText": "1 thìa canh tương ớt"
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1,
+          "unit": "tbsp",
+          "measureText": "1 thìa canh nước lọc"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ga-rang-gung",
+      "name": "Gà rang gừng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ga-rang-gung",
+      "imageUrl": "https://cookbeo.com/media/2020/09/ga-rang-gung/ga-rang-gung-high-resolution.jpg",
+      "rawIngredients": [
+        "900g thịt gà",
+        "3 củ hành khô",
+        "2 củ gừng to ~ 70-80g",
+        "3-4 chiếc lá chanh",
+        "1-2 trái ớt cay",
+        "2- 3 lá gừng tươi",
+        "Muối hạt, rượu trắng/rượu gừng (nếu có) để sơ chế",
+        "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt gà",
+          "quantity": 900,
+          "unit": "g",
+          "measureText": "900g thịt gà"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 củ gừng to ~ 70-80g; 2- 3 lá gừng tươi"
+        },
+        {
+          "name": "Lá chanh",
+          "quantity": null,
+          "unit": "cái",
+          "measureText": "3-4 chiếc lá chanh"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 trái ớt cay"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt, rượu trắng/rượu gừng (nếu có) để sơ chế"
+        },
+        {
+          "name": "Rượu trắng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt, rượu trắng/rượu gừng (nếu có) để sơ chế"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        },
+        {
+          "name": "Bột nghệ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, hạt tiêu, bột nêm, bột nghệ, bột canh"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ga-rang-muoi",
+      "name": "Gà rang muối",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ga-rang-muoi",
+      "imageUrl": "https://cookbeo.com/media/2021/03/ga-rang-muoi/ga-rang-muoi-1920x1080.jpg",
+      "rawIngredients": [
+        "1kg gà ri",
+        "4-5 củ hành khô",
+        "8 nhánh sả, 7-8 lá chanh",
+        "1 củ gừng to",
+        "70ml mật ong",
+        "1-2 quả ớt sừng",
+        "1 quả trứng gà",
+        "100g bột chiên giòn",
+        "5g bột sư tử (nếu có)",
+        "Dầu ăn, nước mắm, bột ngọt, hạt tiêu xay",
+        "22g tôm khô",
+        "95g gạo cháo ăn liền (gói cháo ăn liền)",
+        "50g gạo nếp",
+        "22g đậu xanh xát vỏ",
+        "25g muối hạt",
+        "10-15g tiêu hạt"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Gà ri",
+          "quantity": 1,
+          "unit": "kg",
+          "measureText": "1kg gà ri"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "4-5 củ hành khô"
+        },
+        {
+          "name": "Sả",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "8 nhánh sả, 7-8 lá chanh"
+        },
+        {
+          "name": "Chanh",
+          "quantity": null,
+          "unit": "lá",
+          "measureText": "8 nhánh sả, 7-8 lá chanh"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ gừng to"
+        },
+        {
+          "name": "Mật ong",
+          "quantity": 70,
+          "unit": "ml",
+          "measureText": "70ml mật ong"
+        },
+        {
+          "name": "Ớt sừng",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt sừng"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả trứng gà"
+        },
+        {
+          "name": "Bột chiên giòn",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g bột chiên giòn"
+        },
+        {
+          "name": "Bột sư tử",
+          "quantity": 5,
+          "unit": "g",
+          "measureText": "5g bột sư tử (nếu có)"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu ăn, nước mắm, bột ngọt, hạt tiêu xay"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu ăn, nước mắm, bột ngọt, hạt tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dầu ăn, nước mắm, bột ngọt, hạt tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dầu ăn, nước mắm, bột ngọt, hạt tiêu xay"
+        },
+        {
+          "name": "Tôm khô",
+          "quantity": 22,
+          "unit": "g",
+          "measureText": "22g tôm khô"
+        },
+        {
+          "name": "Gạo cháo ăn liền",
+          "quantity": 95,
+          "unit": "g",
+          "measureText": "95g gạo cháo ăn liền (gói cháo ăn liền)"
+        },
+        {
+          "name": "Gạo nếp",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g gạo nếp"
+        },
+        {
+          "name": "Đậu xanh cà vỏ",
+          "quantity": 22,
+          "unit": "g",
+          "measureText": "22g đậu xanh xát vỏ"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": 25,
+          "unit": "g",
+          "measureText": "25g muối hạt"
+        },
+        {
+          "name": "Tiêu hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "10-15g tiêu hạt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-ga-chien-nuoc-mam",
+      "name": "Cánh gà chiên nước mắm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-ga-chien-nuoc-mam",
+      "imageUrl": "https://cookbeo.com/media/2021/02/canh-ga-chien-nuoc-mam/canh-ga-chien-nuoc-mam-1920x1080.jpg",
+      "rawIngredients": [
+        "4 cái cánh gà công nghiệp",
+        "2 củ tỏi",
+        "Muối hạt",
+        "Dấm, chanh hoặc rượu trắng (dùng để sơ chế)",
+        "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cánh gà",
+          "quantity": 4,
+          "unit": "cái",
+          "measureText": "4 cái cánh gà công nghiệp"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm, chanh hoặc rượu trắng (dùng để sơ chế)"
+        },
+        {
+          "name": "Chanh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm, chanh hoặc rượu trắng (dùng để sơ chế)"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Đường, nước mắm, hạt tiêu, dầu hào, bột ngọt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-tom-rim-nuoc-dua",
+      "name": "Tôm rim nước dừa",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/tom-rim-nuoc-dua",
+      "imageUrl": "https://cookbeo.com/media/2021/05/tom-rim-nuoc-dua/tom-rim-nuoc-dua-1920x1080.jpg",
+      "rawIngredients": [
+        "500g tôm tươi",
+        "120ml nước dừa tươi",
+        "400g cùi dừa",
+        "2 củ hành khô",
+        "4-5 tép tỏi",
+        "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Tôm",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g tôm tươi"
+        },
+        {
+          "name": "Nước dừa",
+          "quantity": 120,
+          "unit": "ml",
+          "measureText": "120ml nước dừa tươi"
+        },
+        {
+          "name": "Cùi dừa",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g cùi dừa"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "4-5 tép tỏi"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+        },
+        {
+          "name": "Nước màu đường",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, nước màu đường, bột ngọt, hạt tiêu, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-dau-phu-nhoi-thit",
+      "name": "Đậu phụ nhồi thịt",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/dau-phu-nhoi-thit",
+      "imageUrl": "https://cookbeo.com/media/2021/02/dau-phu-nhoi-thit/dau-phu-nhoi-thit-1920x1080.jpg",
+      "rawIngredients": [
+        "2 bìa đậu phụ",
+        "100g thịt heo xay",
+        "2g mộc nhĩ",
+        "2g nấm hương",
+        "3 củ hành khô",
+        "3 quả cà chua",
+        "Hành lá",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Đậu phụ",
+          "quantity": 2,
+          "unit": "bìa",
+          "measureText": "2 bìa đậu phụ"
+        },
+        {
+          "name": "Thịt heo xay",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g thịt heo xay"
+        },
+        {
+          "name": "Mộc nhĩ",
+          "quantity": 2,
+          "unit": "g",
+          "measureText": "2g mộc nhĩ"
+        },
+        {
+          "name": "Nấm hương",
+          "quantity": 2,
+          "unit": "g",
+          "measureText": "2g nấm hương"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        }
+      ]
+    },
+    {
+      "slug": "viet-bo-luc-lac",
+      "name": "Bò lúc lắc",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/bo-luc-lac",
+      "imageUrl": "https://cookbeo.com/media/2021/02/bo-luc-lac/bo-luc-lac-1920x1080.jpg",
+      "rawIngredients": [
+        "350g thịt bò",
+        "1 củ hành tây ~ 150g",
+        "1 củ tỏi",
+        "1 đốt gừng",
+        "2 quả ớt",
+        "Ớt chuông xanh, đỏ, vàng",
+        "Bơ",
+        "Bột bắp",
+        "Nước dứa ép (nếu có)",
+        "Rượu vang (nếu có)",
+        "Hành lá hoặc hành boa ro",
+        "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": "Ớt chuông xanh, đỏ, vàng",
+      "ingredients": [
+        {
+          "name": "Thịt bò",
+          "quantity": 350,
+          "unit": "g",
+          "measureText": "350g thịt bò"
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành tây ~ 150g"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "đốt",
+          "measureText": "1 đốt gừng"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả ớt"
+        },
+        {
+          "name": "Ớt chuông xanh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Ớt chuông xanh, đỏ, vàng"
+        },
+        {
+          "name": "Bơ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bơ"
+        },
+        {
+          "name": "Tinh bột ngô",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột bắp"
+        },
+        {
+          "name": "Nước dứa ép",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước dứa ép (nếu có)"
+        },
+        {
+          "name": "Rượu vang",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rượu vang (nếu có)"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá hoặc hành boa ro"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        },
+        {
+          "name": "Nước tương",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, dầu hào, nước mắm, hạt tiêu, bột nêm, đường, dầu màu điều, nước tương"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cha-la-lot",
+      "name": "Chả lá lốt",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/cha-la-lot",
+      "imageUrl": "https://cookbeo.com/media/2020/11/cha-la-lot/cha-la-lot-1920x1080.jpg",
+      "rawIngredients": [
+        "250g thịt heo xay",
+        "2-3 mớ lá lốt ~ 20-25 lá",
+        "100g giò sống",
+        "1-2 củ hành khô",
+        "2-3 tai mộc nhĩ",
+        "2 lòng đỏ trứng gà",
+        "100g đậu phụ",
+        "3 nhánh hành lá (tùy thích)",
+        "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt heo xay",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g thịt heo xay"
+        },
+        {
+          "name": "Lá lốt",
+          "quantity": null,
+          "unit": "mớ",
+          "measureText": "2-3 mớ lá lốt ~ 20-25 lá"
+        },
+        {
+          "name": "Giò sống",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giò sống"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "1-2 củ hành khô"
+        },
+        {
+          "name": "Mộc nhĩ",
+          "quantity": null,
+          "unit": "tai",
+          "measureText": "2-3 tai mộc nhĩ"
+        },
+        {
+          "name": "Lòng đỏ trứng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "2 lòng đỏ trứng gà"
+        },
+        {
+          "name": "Đậu phụ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g đậu phụ"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 3,
+          "unit": "nhánh",
+          "measureText": "3 nhánh hành lá (tùy thích)"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu ăn, nước mắm, hạt tiêu, bột ngọt, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-bi-do-thit-bam",
+      "name": "Canh bí đỏ thịt bằm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-bi-do-thit-bam",
+      "imageUrl": "https://cookbeo.com/media/2021/06/canh-bi-do-thit-bam/canh-bi-do-thit-bam-high-resolution.jpg",
+      "rawIngredients": [
+        "1 quả bí đỏ ~ 450g",
+        "250g thịt bằm",
+        "3-4 củ hành khô",
+        "Hành lá, mùi tàu",
+        "Gia vị: Nước mắm, bột ngọt, bột nêm , bột canh"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí đỏ",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả bí đỏ ~ 450g"
+        },
+        {
+          "name": "Thịt heo xay",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g thịt bằm"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm , bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm , bột canh"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm , bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm , bột canh"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-chua-thit-bam",
+      "name": "Canh chua thịt bằm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-chua-thit-bam",
+      "imageUrl": "https://cookbeo.com/media/2021/06/canh-chua-thit-bam/canh-chua-thit-bam-high-resolution.jpg",
+      "rawIngredients": [
+        "250g thịt bằm (thịt băm)",
+        "3 quả cà chua ~ 260g",
+        "1/2 quả dứa ~ 200g",
+        "100g giá đỗ",
+        "4 quả sấu",
+        "Hành lá, mùi tàu",
+        "2-3 củ hành khô",
+        "Gia vị: Nước mắm, bột ngọt, bột canh, bột nêm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt heo xay",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g thịt bằm (thịt băm)"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua ~ 260g"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả dứa ~ 200g"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giá đỗ"
+        },
+        {
+          "name": "Sấu",
+          "quantity": 4,
+          "unit": "quả",
+          "measureText": "4 quả sấu"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2-3 củ hành khô"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, bột nêm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-rau-muong-luoc",
+      "name": "Rau muống luộc",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/rau-muong-luoc",
+      "imageUrl": "https://cookbeo.com/media/2025/09/rau-muong-luoc/rau-muong-luoc-high-resolution.jpg",
+      "rawIngredients": [
+        "1 bó rau muống",
+        "Vài hạt muối",
+        "Sấu hoặc chanh/me"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau muống",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau muống"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vài hạt muối"
+        },
+        {
+          "name": "Sấu",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Sấu hoặc chanh/me"
+        }
+      ]
+    },
+    {
+      "slug": "viet-rau-lang-xao-toi",
+      "name": "Rau lang xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/rau-lang-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/11/rau-lang-xao-toi/rau-lang-xao-toi-1920x1080.jpg",
+      "rawIngredients": [
+        "1 bó rau lang",
+        "1 củ tỏi ~ 8-9 tép tỏi",
+        "Muối hạt",
+        "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau lang",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau lang"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi ~ 8-9 tép tỏi"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-rau-bi-xao-toi",
+      "name": "Rau bí xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/rau-bi-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/11/rau-bi-xao-toi/rau-bi-xao-toi-1920x1080.jpg",
+      "rawIngredients": [
+        "450g rau bí",
+        "2 củ tỏi ~ 6-7 tép tỏi",
+        "Muối hạt",
+        "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau bí",
+          "quantity": 450,
+          "unit": "g",
+          "measureText": "450g rau bí"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi ~ 6-7 tép tỏi"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-su-su-xao-trung",
+      "name": "Su su xào trứng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/su-su-xao-trung",
+      "imageUrl": "https://cookbeo.com/media/2023/11/su-su-xao-trung/su-su-xao-trung-high-resolution.jpg",
+      "rawIngredients": [
+        "3 quả su su",
+        "4-5 quả trứng gà",
+        "80g cà rốt",
+        "2 củ hành khô",
+        "Hành lá",
+        "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Su su",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả su su"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "4-5 quả trứng gà"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 80,
+          "unit": "g",
+          "measureText": "80g cà rốt"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: dầu hào, nước mắm, bột nêm, bột ngọt, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-nom-hoa-chuoi",
+      "name": "Nộm hoa chuối",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SALAD",
+      "sourceUrl": "https://cookbeo.com/recipes/nom-hoa-chuoi",
+      "imageUrl": "https://cookbeo.com/media/2022/11/nom-hoa-chuoi/nom-hoa-chuoi-high-resolution.jpg",
+      "rawIngredients": [
+        "450g bắp hoa chuối",
+        "300g tai heo",
+        "150g cà rốt",
+        "1 quả khế chua ~ 80g",
+        "180g hành tây",
+        "120g giá đỗ",
+        "100g đậu phộng và 10g mè rang",
+        "1 bó rau răm, vài nhánh bạc hà",
+        "1-2 quả ớt cay",
+        "1 quả ớt sừng",
+        "3 quả chanh",
+        "5-6 tép tỏi",
+        "1 củ gừng",
+        "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bắp hoa chuối",
+          "quantity": 450,
+          "unit": "g",
+          "measureText": "450g bắp hoa chuối"
+        },
+        {
+          "name": "Tai heo",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g tai heo"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g cà rốt"
+        },
+        {
+          "name": "Khế chua",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả khế chua ~ 80g"
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 180,
+          "unit": "g",
+          "measureText": "180g hành tây"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 120,
+          "unit": "g",
+          "measureText": "120g giá đỗ"
+        },
+        {
+          "name": "Đậu phộng",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g đậu phộng và 10g mè rang"
+        },
+        {
+          "name": "Mè rang",
+          "quantity": 10,
+          "unit": "g",
+          "measureText": "100g đậu phộng và 10g mè rang"
+        },
+        {
+          "name": "Rau răm",
+          "quantity": null,
+          "unit": "bó",
+          "measureText": "1 bó rau răm, vài nhánh bạc hà"
+        },
+        {
+          "name": "Dọc mùng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "1 bó rau răm, vài nhánh bạc hà"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt cay"
+        },
+        {
+          "name": "Ớt sừng",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt sừng"
+        },
+        {
+          "name": "Chanh",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "3 quả chanh; Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "5-6 tép tỏi"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ gừng"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dấm, chanh, nước mắm, muối hạt, đường, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-goi-ga-bap-cai",
+      "name": "Gỏi gà bắp cải",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SALAD",
+      "sourceUrl": "https://cookbeo.com/recipes/goi-ga-bap-cai",
+      "imageUrl": "https://cookbeo.com/media/2021/06/goi-ga-bap-cai/goi-ga-bap-cai-high-resolution.jpg",
+      "rawIngredients": [
+        "400g thịt gà",
+        "300g bắp cải trắng",
+        "50g bắp cải tím",
+        "1/2 củ cà rốt",
+        "4-5 củ hành tím",
+        "1 bó rau răm",
+        "Muối hạt",
+        "2 nhánh sả",
+        "1 đốt gừng",
+        "2-3 lá chanh",
+        "Nước mắm",
+        "Đường",
+        "Dấm",
+        "1 quả chanh",
+        "2 quả ớt",
+        "4-5 tép tỏi",
+        "Muối hạt"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt gà",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g thịt gà"
+        },
+        {
+          "name": "Bắp cải trắng",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g bắp cải trắng"
+        },
+        {
+          "name": "Bắp cải tím",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g bắp cải tím"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.5,
+          "unit": "củ",
+          "measureText": "1/2 củ cà rốt"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "4-5 củ hành tím"
+        },
+        {
+          "name": "Rau răm",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau răm"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt; Muối hạt"
+        },
+        {
+          "name": "Sả",
+          "quantity": 2,
+          "unit": "nhánh",
+          "measureText": "2 nhánh sả"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "đốt",
+          "measureText": "1 đốt gừng"
+        },
+        {
+          "name": "Chanh",
+          "quantity": null,
+          "unit": "lá",
+          "measureText": "2-3 lá chanh; 1 quả chanh"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước mắm"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đường"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả ớt"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "4-5 tép tỏi"
+        }
+      ]
+    },
+    {
+      "slug": "viet-nem-ran",
+      "name": "Nem rán",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SNACK",
+      "sourceUrl": "https://cookbeo.com/recipes/nem-ran",
+      "imageUrl": "https://cookbeo.com/media/2021/01/nem-ran/nem-ran-1920x1080.jpg",
+      "rawIngredients": [
+        "500g thịt heo xay",
+        "5g miến dong",
+        "10g mộc nhĩ, nấm hương",
+        "2 thệp bánh đa nem",
+        "1 củ cà rốt",
+        "2 quả trứng gà",
+        "20g giá đỗ",
+        "10g hành lá",
+        "Rau sống, rau thơm ăn kèm",
+        "Bún ăn kèm",
+        "Dầu ăn, muối, bột ngọt, tiêu xay",
+        "20g đu đủ xanh",
+        "15g cà rốt",
+        "1-2 trái ớt",
+        "4-5 tép tỏi",
+        "Dấm, nước mắm, nước lọc, tiêu xay, đường"
+      ],
+      "sourceYield": 6,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt heo xay",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g thịt heo xay"
+        },
+        {
+          "name": "Miến dong",
+          "quantity": 5,
+          "unit": "g",
+          "measureText": "5g miến dong"
+        },
+        {
+          "name": "Mộc nhĩ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "10g mộc nhĩ, nấm hương"
+        },
+        {
+          "name": "Nấm hương",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "10g mộc nhĩ, nấm hương"
+        },
+        {
+          "name": "Bánh đa nem",
+          "quantity": 2,
+          "unit": "thệp",
+          "measureText": "2 thệp bánh đa nem"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "1 củ cà rốt; 15g cà rốt"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả trứng gà"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g giá đỗ"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 10,
+          "unit": "g",
+          "measureText": "10g hành lá"
+        },
+        {
+          "name": "Rau sống",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống, rau thơm ăn kèm"
+        },
+        {
+          "name": "Rau thơm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống, rau thơm ăn kèm"
+        },
+        {
+          "name": "Bún ăn kèm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bún ăn kèm"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu ăn, muối, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Muối",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dầu ăn, muối, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dầu ăn, muối, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dầu ăn, muối, bột ngọt, tiêu xay; Dấm, nước mắm, nước lọc, tiêu xay, đường"
+        },
+        {
+          "name": "Đu đủ xanh",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g đu đủ xanh"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 trái ớt"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "4-5 tép tỏi"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm, nước mắm, nước lọc, tiêu xay, đường"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dấm, nước mắm, nước lọc, tiêu xay, đường"
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dấm, nước mắm, nước lọc, tiêu xay, đường"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm, nước mắm, nước lọc, tiêu xay, đường"
+        }
+      ]
+    },
+    {
+      "slug": "viet-com-rang-dua-bo",
+      "name": "Cơm rang dưa bò",
+      "cuisine": "VIETNAMESE",
+      "dishType": "STAPLE",
+      "sourceUrl": "https://cookbeo.com/recipes/com-rang-dua-bo",
+      "imageUrl": "https://cookbeo.com/media/2021/05/com-rang-dua-bo/com-rang-dua-bo-1920x1080.jpg",
+      "rawIngredients": [
+        "1 âu cơm trắng ~ 200g gạo tẻ nấu chín lên",
+        "3 quả trứng gà",
+        "5-6 củ hành khô",
+        "Hành lá",
+        "Gia vị: Nước mắm, bột ngọt, bột canh, dầu màu điều",
+        "1 tô dưa chua lớn ~ 4 bát ăn cơm",
+        "500g thịt bò",
+        "4-5 tép tỏi",
+        "1 đốt gừng",
+        "1-2 trái ớt tươi",
+        "4 củ hành khô",
+        "Hành lá",
+        "Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cơm nguội",
+          "quantity": 1,
+          "unit": "âu",
+          "measureText": "1 âu cơm trắng ~ 200g gạo tẻ nấu chín lên"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả trứng gà"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "5-6 củ hành khô; 4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá; Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, dầu màu điều; Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, dầu màu điều; Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, dầu màu điều; Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh, dầu màu điều; Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Dưa cải muối chua",
+          "quantity": 1,
+          "unit": "tô",
+          "measureText": "1 tô dưa chua lớn ~ 4 bát ăn cơm"
+        },
+        {
+          "name": "Thịt bò",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g thịt bò"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "4-5 tép tỏi"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "đốt",
+          "measureText": "1 đốt gừng"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 trái ớt tươi"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, nước mắm, bột canh, hạt tiêu, bột nêm, dầu màu điều"
+        }
+      ]
+    },
+    {
+      "slug": "viet-com-rang-thap-cam",
+      "name": "Cơm rang thập cẩm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "STAPLE",
+      "sourceUrl": "https://cookbeo.com/recipes/com-rang-thap-cam",
+      "imageUrl": "https://cookbeo.com/media/2021/06/com-rang-thap-cam/com-rang-thap-cam-high-resolution.jpg",
+      "rawIngredients": [
+        "1 âu cơm lớn ~ 6 bát ăn cơm",
+        "4-5 quả trứng gà",
+        "1/4 củ cà rốt",
+        "2 cái xúc xích",
+        "1/2 bát cơm ngô ngọt",
+        "1/3 bát cơm hạt đậu Hà Lan",
+        "100g giò lụa",
+        "2 củ hành khô",
+        "Hành lá",
+        "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cơm nguội",
+          "quantity": 1,
+          "unit": "âu",
+          "measureText": "1 âu cơm lớn ~ 6 bát ăn cơm"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "4-5 quả trứng gà"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.25,
+          "unit": "củ",
+          "measureText": "1/4 củ cà rốt"
+        },
+        {
+          "name": "Xúc xích",
+          "quantity": 2,
+          "unit": "cái",
+          "measureText": "2 cái xúc xích"
+        },
+        {
+          "name": "Ngô ngọt",
+          "quantity": 0.5,
+          "unit": "bát",
+          "measureText": "1/2 bát cơm ngô ngọt"
+        },
+        {
+          "name": "Đậu Hà Lan",
+          "quantity": 0.33,
+          "unit": "bát",
+          "measureText": "1/3 bát cơm hạt đậu Hà Lan"
+        },
+        {
+          "name": "Giò lụa",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giò lụa"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-he",
+      "name": "Canh hẹ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-he",
+      "imageUrl": "https://cookbeo.com/media/2025/10/canh-he/canh-he-high-resolution.jpg",
+      "rawIngredients": [
+        "70g lá hẹ",
+        "150g đậu hũ non",
+        "150g nấm rơm",
+        "1 củ hành khô",
+        "Gia vị: Bột nêm hoặc các gia vị nêm nếm khác"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Lá hẹ",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g lá hẹ"
+        },
+        {
+          "name": "Đậu hũ non",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g đậu hũ non"
+        },
+        {
+          "name": "Nấm rơm",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g nấm rơm"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột nêm hoặc các gia vị nêm nếm khác"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-dua-bo",
+      "name": "Canh dưa bò",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-dua-bo",
+      "imageUrl": "https://cookbeo.com/media/2020/08/canh-dua-bo/canh-dua-bo.jpg",
+      "rawIngredients": [
+        "300g thịt bò",
+        "200g dưa cải muối chua",
+        "3 quả cà chua",
+        "20g hành lá",
+        "1 củ hành khô",
+        "Gừng",
+        "Dầu mè",
+        "Nước tương",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Thịt bò",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g thịt bò"
+        },
+        {
+          "name": "Dưa cải muối chua",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g dưa cải muối chua"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g hành lá"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gừng"
+        },
+        {
+          "name": "Dầu mè",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu mè"
+        },
+        {
+          "name": "Nước tương",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước tương"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-rau-den",
+      "name": "Canh rau dền",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-rau-den",
+      "imageUrl": "https://cookbeo.com/media/2020/11/canh-rau-den/canh-rau-den-high-resolution.jpg",
+      "rawIngredients": [
+        "1 bó rau dền thập cẩm (lẫn rau dền cơm, dền đỏ...) ~250g",
+        "1 củ hành khô",
+        "Muối hạt",
+        "Dầu ăn",
+        "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau dền thập cẩm",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau dền thập cẩm (lẫn rau dền cơm, dền đỏ...) ~250g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu ăn"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-nam-rom",
+      "name": "Canh nấm rơm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-nam-rom",
+      "imageUrl": "https://cookbeo.com/media/2023/10/canh-nam-rom/canh-nam-rom-high-resolution.jpg",
+      "rawIngredients": [
+        "200g nấm rơm",
+        "100g nấm đùi gà (hoặc các loại nấm khác)",
+        "Đậu hũ non ~ 200g",
+        "3-4 củ hành khô",
+        "Hành lá, rau mùi ta",
+        "Muối hạt",
+        "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Nấm rơm",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g nấm rơm"
+        },
+        {
+          "name": "Nấm đùi gà",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g nấm đùi gà (hoặc các loại nấm khác)"
+        },
+        {
+          "name": "Đậu hũ non",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "Đậu hũ non ~ 200g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-suon-chua",
+      "name": "Canh sườn chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-suon-chua",
+      "imageUrl": "https://cookbeo.com/media/2023/06/canh-suon-chua/canh-suon-chua-high-resolution.jpg",
+      "rawIngredients": [
+        "300g sườn sụn non",
+        "3 quả cà chua ~ 300g",
+        "1/2 quả dứa ~ 250g",
+        "5 quả sấu",
+        "100g giá đỗ",
+        "3 củ hành khô",
+        "Hành lá, mùi tàu",
+        "1 quả ớt (nếu ăn cay)",
+        "Gia vị: Nước mắm, bột ngọt, bột nêm, bột canh",
+        "Rau sống ăn kèm (nếu có)"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Sườn sụn non",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g sườn sụn non"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua ~ 300g"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả dứa ~ 250g"
+        },
+        {
+          "name": "Sấu",
+          "quantity": 5,
+          "unit": "quả",
+          "measureText": "5 quả sấu"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giá đỗ"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt (nếu ăn cay)"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, bột canh"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, bột canh"
+        },
+        {
+          "name": "Rau sống",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm (nếu có)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-cu-den",
+      "name": "Canh củ dền",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-cu-den",
+      "imageUrl": "https://cookbeo.com/media/2020/11/canh-cu-den/canh-cu-den-high-resolution.jpg",
+      "rawIngredients": [
+        "1 củ dền đỏ ~ 350g",
+        "2 củ khoai tây~300g",
+        "1 củ cà rốt ~ 200g",
+        "300g xương heo hoặc sườn",
+        "3-4 củ hành khô",
+        "Muối hạt",
+        "Hành lá, mùi ta (ngò rí)",
+        "Gia vị: Bột ngọt, bột canh, nước mắm, bột nêm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau dền đỏ",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ dền đỏ ~ 350g"
+        },
+        {
+          "name": "Khoai tây",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ khoai tây~300g"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ cà rốt ~ 200g"
+        },
+        {
+          "name": "Xương heo",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g xương heo hoặc sườn"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta (ngò rí)"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta (ngò rí)"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, nước mắm, bột nêm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, nước mắm, bột nêm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, bột canh, nước mắm, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, nước mắm, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-cua-rau-day",
+      "name": "Canh cua rau đay",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-cua-rau-day",
+      "imageUrl": "https://cookbeo.com/media/2023/07/canh-cua-rau-day/canh-cua-rau-day-high-resolution.jpg",
+      "rawIngredients": [
+        "200g cua đồng",
+        "1/2 mớ rau đay",
+        "1/2 mớ mồng tơi",
+        "2 quả mướp hương nhỏ ~ 250g",
+        "3 củ hành khô",
+        "Muối hạt",
+        "Gia vị: Nước mắm, bột ngọt, bột canh"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cua đồng",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g cua đồng"
+        },
+        {
+          "name": "Rau đay",
+          "quantity": 0.5,
+          "unit": "mớ",
+          "measureText": "1/2 mớ rau đay"
+        },
+        {
+          "name": "Mồng tơi",
+          "quantity": 0.5,
+          "unit": "mớ",
+          "measureText": "1/2 mớ mồng tơi"
+        },
+        {
+          "name": "Mướp hương",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả mướp hương nhỏ ~ 250g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-ga-nam",
+      "name": "Canh gà nấm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-ga-nam",
+      "imageUrl": "https://cookbeo.com/media/2023/07/canh-ga-nam/canh-ga-nam-high-resolution.jpg",
+      "rawIngredients": [
+        "800-1kg thịt gà ta",
+        "700g nấm các loại: nấm kim châm, nấm đùi gà, nấm đông cô, nấm hải sản",
+        "1/2 bắp ngô ngọt",
+        "1/2 củ cà rốt",
+        "3 củ hành khô, 1 đốt gừng nhỏ",
+        "Hành lá, mùi ta",
+        "2-3 lá chanh",
+        "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt gà ta",
+          "quantity": null,
+          "unit": "kg",
+          "measureText": "800-1kg thịt gà ta"
+        },
+        {
+          "name": "Nấm hỗn hợp",
+          "quantity": 700,
+          "unit": "g",
+          "measureText": "700g nấm các loại: nấm kim châm, nấm đùi gà, nấm đông cô, nấm hải sản"
+        },
+        {
+          "name": "Ngô ngọt",
+          "quantity": 0.5,
+          "unit": "bắp",
+          "measureText": "1/2 bắp ngô ngọt"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.5,
+          "unit": "củ",
+          "measureText": "1/2 củ cà rốt"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3 củ hành khô, 1 đốt gừng nhỏ"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "đốt",
+          "measureText": "3 củ hành khô, 1 đốt gừng nhỏ"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Chanh",
+          "quantity": null,
+          "unit": "lá",
+          "measureText": "2-3 lá chanh"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột ngọt, bột nêm, bột canh, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-khoai-so",
+      "name": "Canh khoai sọ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-khoai-so",
+      "imageUrl": "https://cookbeo.com/media/2021/10/canh-khoai-so/canh-khoai-so-high-resolution.jpg",
+      "rawIngredients": [
+        "600g khoai sọ ~ 5-6 củ",
+        "400g xương sườn thăn (hoặc xương ống heo)",
+        "3-4 củ hành khô",
+        "Muối hạt",
+        "Hành lá",
+        "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Khoai sọ",
+          "quantity": 600,
+          "unit": "g",
+          "measureText": "600g khoai sọ ~ 5-6 củ"
+        },
+        {
+          "name": "Xương sườn thăn",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g xương sườn thăn (hoặc xương ống heo)"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, tiêu xay, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-chua-ca-dieu-hong",
+      "name": "Canh chua cá diêu hồng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-chua-ca-dieu-hong",
+      "imageUrl": "https://cookbeo.com/media/2023/08/canh-chua-ca-dieu-hong/canh-chua-ca-dieu-hong-high-resolution.jpg",
+      "rawIngredients": [
+        "1 con cá diêu hồng ~ 1,5-1,6kg",
+        "3 quả cà chua",
+        "1/2 quả dứa",
+        "100g giá đỗ",
+        "1-2 quả ớt cay",
+        "2 củ hành khô, 4-5 tép tỏi, 1 củ gừng",
+        "1 củ nghệ tươi nhỏ hoặc bột nghệ",
+        "Muối hạt",
+        "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu",
+        "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng",
+        "Rau sống ăn kèm (nếu có)"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá diêu hồng",
+          "quantity": 1,
+          "unit": "con",
+          "measureText": "1 con cá diêu hồng ~ 1,5-1,6kg"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả dứa"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giá đỗ"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt cay"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 củ hành khô, 4-5 tép tỏi, 1 củ gừng"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "2 củ hành khô, 4-5 tép tỏi, 1 củ gừng"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 củ hành khô, 4-5 tép tỏi, 1 củ gừng"
+        },
+        {
+          "name": "Nghệ tươi nhỏ",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ nghệ tươi nhỏ hoặc bột nghệ"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu"
+        },
+        {
+          "name": "Rau răm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu"
+        },
+        {
+          "name": "Thì là",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu"
+        },
+        {
+          "name": "Rau ngổ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau răm, thì là, ít rau ngổ, mùi tàu"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Giấm bỗng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, bột canh, bột ngọt, nước mắm, tiêu xay, dấm bỗng"
+        },
+        {
+          "name": "Rau sống",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm (nếu có)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-canh-ca-chua-trung",
+      "name": "Canh cà chua trứng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-canh-ca-chua-trung",
+      "imageUrl": "https://cookbeo.com/media/2020/09/canh-ca-chua-trung/canh-ca-chua-trung.jpg",
+      "rawIngredients": [
+        "Trứng gà: 3 quả",
+        "Cà chua: 5 quả",
+        "Hành lá",
+        "Mùi ta (ngò rí)",
+        "Hành khô: 3 củ",
+        "Gia vị: Nước mắm, bột ngọt, bột canh",
+        "Rau sống ăn kèm (nếu có)"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Trứng gà",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "Trứng gà: 3 quả"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 5,
+          "unit": "quả",
+          "measureText": "Cà chua: 5 quả"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Mùi ta (ngò rí)"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "Hành khô: 3 củ"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Rau sống",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm (nếu có)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-dau-phu-ca-chua",
+      "name": "Canh đậu phụ cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-dau-phu-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2024/04/canh-dau-phu-ca-chua/canh-dau-phu-ca-chua-high-solution.jpg",
+      "rawIngredients": [
+        "5 quả cà chua nhỏ",
+        "1 bìa đậu phụ ~ 350g",
+        "100g giá đỗ",
+        "4 củ hành khô",
+        "Hành lá, mùi ta",
+        "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cà chua",
+          "quantity": 5,
+          "unit": "quả",
+          "measureText": "5 quả cà chua nhỏ"
+        },
+        {
+          "name": "Đậu phụ",
+          "quantity": 1,
+          "unit": "bìa",
+          "measureText": "1 bìa đậu phụ ~ 350g"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giá đỗ"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 4,
+          "unit": "củ",
+          "measureText": "4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột canh, bột nêm, bột ngọt, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-cu-sen",
+      "name": "Canh củ sen",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-cu-sen",
+      "imageUrl": "https://cookbeo.com/media/2020/12/canh-cu-sen/canh-cu-sen-1920x1080.jpg",
+      "rawIngredients": [
+        "200g sườn non",
+        "3 củ sen",
+        "1 củ cà rốt",
+        "150g nấm kim châm",
+        "100g nấm rơm",
+        "3-4 củ hành khô",
+        "1 bắp ngô ngọt",
+        "Hành lá",
+        "Rau mùi ta"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Sườn non",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g sườn non"
+        },
+        {
+          "name": "Củ sen",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ sen"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ cà rốt"
+        },
+        {
+          "name": "Nấm kim châm",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g nấm kim châm"
+        },
+        {
+          "name": "Nấm rơm",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g nấm rơm"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Ngô ngọt",
+          "quantity": 1,
+          "unit": "bắp",
+          "measureText": "1 bắp ngô ngọt"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau mùi ta"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-moc-thap-cam",
+      "name": "Canh mọc thập cẩm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-moc-thap-cam",
+      "imageUrl": "https://cookbeo.com/media/2023/09/canh-moc-thap-cam/canh-moc-thap-cam-high-resolution.jpg",
+      "rawIngredients": [
+        "300g giò sống",
+        "50g mộc nhĩ, nấm hương khô",
+        "2g bột năng",
+        "Súp lơ xanh, súp lơ trắng ~ 200g",
+        "Ngô ngọt ~ 120g",
+        "Cà rốt ~ 150g",
+        "Ngô bao tử ~ 40g",
+        "Nấm các loại ~ 200g",
+        "Đậu Hà Lan ~ 60g",
+        "Hành lá, mùi ta",
+        "Muối hạt",
+        "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Giò sống",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g giò sống"
+        },
+        {
+          "name": "Mộc nhĩ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "50g mộc nhĩ, nấm hương khô"
+        },
+        {
+          "name": "Nấm hương khô",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "50g mộc nhĩ, nấm hương khô"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 2,
+          "unit": "g",
+          "measureText": "2g bột năng"
+        },
+        {
+          "name": "Súp lơ xanh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Súp lơ xanh, súp lơ trắng ~ 200g"
+        },
+        {
+          "name": "Súp lơ trắng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Súp lơ xanh, súp lơ trắng ~ 200g"
+        },
+        {
+          "name": "Ngô ngọt",
+          "quantity": 120,
+          "unit": "g",
+          "measureText": "Ngô ngọt ~ 120g"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "Cà rốt ~ 150g"
+        },
+        {
+          "name": "Ngô bao tử",
+          "quantity": 40,
+          "unit": "g",
+          "measureText": "Ngô bao tử ~ 40g"
+        },
+        {
+          "name": "Nấm hỗn hợp",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "Nấm các loại ~ 200g"
+        },
+        {
+          "name": "Đậu Hà Lan",
+          "quantity": 60,
+          "unit": "g",
+          "measureText": "Đậu Hà Lan ~ 60g"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi ta"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-canh-xuong-khoai-tay",
+      "name": "Canh xương khoai tây",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-canh-xuong-khoai-tay",
+      "imageUrl": "https://cookbeo.com/media/2020/10/canh-xuong-khoai-tay/canh-xuong-khoai-tay.jpg",
+      "rawIngredients": [
+        "3 củ khoai tây ~ 500g",
+        "1 củ cà rốt ~ 200g",
+        "350g sườn hoặc xương",
+        "3-4 củ hành khô",
+        "Hành lá, rau mùi ta",
+        "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Khoai tây",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ khoai tây ~ 500g"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ cà rốt ~ 200g"
+        },
+        {
+          "name": "Sườn",
+          "quantity": 350,
+          "unit": "g",
+          "measureText": "350g sườn hoặc xương"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: bột canh, bột nêm, bột ngọt, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-cua-rau-ngot",
+      "name": "Canh cua rau ngót",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-cua-rau-ngot",
+      "imageUrl": "https://cookbeo.com/media/2021/07/canh-cua-rau-ngot/canh-cua-rau-ngot-high-resolution.jpg",
+      "rawIngredients": [
+        "200g cua đồng",
+        "1 bó rau ngót to ~ 450g",
+        "2 củ hành khô",
+        "Muối hạt",
+        "Gia vị: Bột ngọt, bột canh, bột nêm, nước mắm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cua đồng",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g cua đồng"
+        },
+        {
+          "name": "Rau ngót",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau ngót to ~ 450g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, bột nêm, nước mắm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, bột nêm, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột canh, bột nêm, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, bột canh, bột nêm, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-hoa-thien-ly-nau-tom",
+      "name": "Canh hoa thiên lý nấu tôm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-hoa-thien-ly-nau-tom",
+      "imageUrl": "https://cookbeo.com/media/2023/07/canh-hoa-thien-ly-nau-tom/canh-hoa-thien-ly-nau-tom-high-resolution.jpg",
+      "rawIngredients": [
+        "300g hoa thiên lý",
+        "300g tôm tươi",
+        "4-5 tép tỏi",
+        "Hành lá",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Hoa thiên lý",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g hoa thiên lý"
+        },
+        {
+          "name": "Tôm",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g tôm tươi"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "4-5 tép tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-mong-toi-nau-tom-kho",
+      "name": "Canh mồng tơi nấu tôm khô",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-mong-toi-nau-tom-kho",
+      "imageUrl": "https://cookbeo.com/media/2023/05/canh-mong-toi-nau-tom-kho/canh-mong-toi-nau-tom-kho-high-resolution.jpg",
+      "rawIngredients": [
+        "1 bó mồng tơi - 550g",
+        "80g tôm khô",
+        "3 củ hành khô, 1-2 tép tỏi",
+        "Gia vị: Bột ngọt, bột nêm, bột canh, nước mắm"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Mồng tơi",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó mồng tơi - 550g"
+        },
+        {
+          "name": "Tôm khô",
+          "quantity": 80,
+          "unit": "g",
+          "measureText": "80g tôm khô"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3 củ hành khô, 1-2 tép tỏi"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "3 củ hành khô, 1-2 tép tỏi"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, bột canh, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, bột canh, nước mắm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, bột canh, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, bột canh, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-muop-nau-lac",
+      "name": "Canh mướp nấu lạc",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-muop-nau-lac",
+      "imageUrl": "https://cookbeo.com/media/2020/12/canh-muop-nau-lac/canh-muop-nau-lac-high-resolution.jpg",
+      "rawIngredients": [
+        "3 quả mướp non ~ 650g",
+        "2 củ hành khô",
+        "200g lạc sống (lạc trắng)",
+        "Vài nhánh hành lá"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Mướp hương",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả mướp non ~ 650g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Lạc sống",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g lạc sống (lạc trắng)"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vài nhánh hành lá"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-hen-nau-chua",
+      "name": "Canh hến nấu chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-hen-nau-chua",
+      "imageUrl": "https://cookbeo.com/media/2020/11/canh-hen-nau-chua/canh-hen-nau-chua-high-resolution.jpg",
+      "rawIngredients": [
+        "2-2,5kg hến tươi",
+        "3 quả cà chua",
+        "1/2 quả dứa",
+        "3 củ hành khô, 2-3 tép tỏi, 1 đốt gừng",
+        "Rau răm, hành lá",
+        "1 trái ớt tươi (nếu thích ăn cay)",
+        "Muối hạt",
+        "Rau sống ăn kèm: xà lách, rau diếp, rau mùi, rau húng...",
+        "Gia vị: Bột canh, bột ngọt, bột nêm, nước mắm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Hến tươi",
+          "quantity": null,
+          "unit": "kg",
+          "measureText": "2-2,5kg hến tươi"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả dứa"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3 củ hành khô, 2-3 tép tỏi, 1 đốt gừng"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "3 củ hành khô, 2-3 tép tỏi, 1 đốt gừng"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "đốt",
+          "measureText": "3 củ hành khô, 2-3 tép tỏi, 1 đốt gừng"
+        },
+        {
+          "name": "Rau răm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau răm, hành lá"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau răm, hành lá"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 trái ớt tươi (nếu thích ăn cay)"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Rau sống",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm: xà lách, rau diếp, rau mùi, rau húng..."
+        },
+        {
+          "name": "Rau diếp",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm: xà lách, rau diếp, rau mùi, rau húng..."
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm: xà lách, rau diếp, rau mùi, rau húng..."
+        },
+        {
+          "name": "Rau húng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau sống ăn kèm: xà lách, rau diếp, rau mùi, rau húng..."
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, bột nêm, nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, bột nêm, nước mắm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột canh, bột ngọt, bột nêm, nước mắm"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột canh, bột ngọt, bột nêm, nước mắm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-muop-nau-tom",
+      "name": "Canh mướp nấu tôm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-muop-nau-tom",
+      "imageUrl": "https://cookbeo.com/media/2021/05/canh-muop-nau-tom/canh-muop-nau-tom-1920x1080.jpg",
+      "rawIngredients": [
+        "4 quả mướp hương",
+        "150g tôm tươi",
+        "2 củ hành khô",
+        "Hành lá",
+        "Muối",
+        "Gia vị: Nước mắm, bột ngọt, bột canh"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Mướp hương",
+          "quantity": 4,
+          "unit": "quả",
+          "measureText": "4 quả mướp hương"
+        },
+        {
+          "name": "Tôm",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g tôm tươi"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Muối",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-bau-nau-tom-kho",
+      "name": "Canh bầu nấu tôm khô",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-bau-nau-tom-kho",
+      "imageUrl": "https://cookbeo.com/media/2021/07/canh-bau-nau-tom-kho/canh-bau-nau-tom-kho.jpg",
+      "rawIngredients": [
+        "1 quả bầu ~ 600g",
+        "100g tôm khô",
+        "2-3 củ hành khô",
+        "3-4 tép tỏi",
+        "Hành lá",
+        "Thì là",
+        "Bột canh, nước mắm, bột ngọt"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bầu",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả bầu ~ 600g"
+        },
+        {
+          "name": "Tôm khô",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g tôm khô"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2-3 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "3-4 tép tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Thì là",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Thì là"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột canh, nước mắm, bột ngọt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Bột canh, nước mắm, bột ngọt"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột canh, nước mắm, bột ngọt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-canh-cua-mong-toi",
+      "name": "Canh cua mồng tơi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-canh-cua-mong-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/06/167136458/canh-cua-mong-toi.jpg",
+      "rawIngredients": [
+        "350g thịt cua xay sẵn",
+        "1 bó mồng tơi",
+        "1 quả mướp hương",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Thịt cua",
+          "quantity": 350,
+          "unit": "g",
+          "measureText": "350g thịt cua xay sẵn"
+        },
+        {
+          "name": "Mồng tơi",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó mồng tơi"
+        },
+        {
+          "name": "Mướp hương",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả mướp hương"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-canh-rau-ngot-thit-bam",
+      "name": "Canh rau ngót thịt bằm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-canh-rau-ngot-thit-bam",
+      "imageUrl": "https://cookbeo.com/media/2020/10/canh-rau-ngot-thit-bam/cach-nau-canh-rau-ngot-thit-bam-high-resolution.jpg",
+      "rawIngredients": [
+        "1 bó rau ngót ~ 250g",
+        "250g thịt bằm",
+        "1-2 củ hành khô",
+        "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Rau ngót",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó rau ngót ~ 250g"
+        },
+        {
+          "name": "Thịt heo xay",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g thịt bằm"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "1-2 củ hành khô"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh, bột ngọt, bột nêm"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-mong-toi-nau-tom",
+      "name": "Canh mồng tơi nấu tôm tươi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-mong-toi-nau-tom",
+      "imageUrl": "https://cookbeo.com/media/2020/11/canh-mong-toi-nau-tom/canh-mong-toi-nau-tom-1920x1080.jpg",
+      "rawIngredients": [
+        "200g tôm tươi",
+        "1 bó mồng tơi",
+        "1 củ hành khô",
+        "Muối hạt",
+        "Gia vị: Nước mắm, bột ngọt, bột canh"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Tôm",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g tôm tươi"
+        },
+        {
+          "name": "Mồng tơi",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "1 bó mồng tơi"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột canh"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-bi-xanh-nau-suon",
+      "name": "Canh bí xanh nấu sườn",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-bi-xanh-nau-suon",
+      "imageUrl": "https://cookbeo.com/media/2020/10/canh-bi-xanh-nau-suon/canh-bi-xanh-high-resolution.jpg",
+      "rawIngredients": [
+        "1 quả bí xanh",
+        "500g sườn heo",
+        "2 củ hành khô",
+        "Hành lá",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Bí xanh",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả bí xanh"
+        },
+        {
+          "name": "Sườn heo",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g sườn heo"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-bi-do-nau-tom",
+      "name": "Canh bí đỏ nấu tôm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-bi-do-nau-tom",
+      "imageUrl": "https://cookbeo.com/media/2020/07/canh-bi-do-nau-tom/canh-bi-do.jpg",
+      "rawIngredients": [
+        "1 quả bí đỏ nhỏ (700-800g)",
+        "300g tôm tươi",
+        "3 củ hành khô",
+        "2 củ tỏi",
+        "Hành lá",
+        "Mùi tàu",
+        "Nước mắm",
+        "Bột canh",
+        "Bột ngọt"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí đỏ",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả bí đỏ nhỏ (700-800g)"
+        },
+        {
+          "name": "Tôm",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g tôm tươi"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Mùi tàu"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước mắm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột ngọt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-canh-chua-tom",
+      "name": "Canh chua tôm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SOUP",
+      "sourceUrl": "https://cookbeo.com/recipes/canh-chua-tom",
+      "imageUrl": "https://cookbeo.com/media/2021/06/canh-chua-tom/canh-chua-tom-high-resolution.jpg",
+      "rawIngredients": [
+        "400g tôm tươi",
+        "2 quả cà chua",
+        "1/2 quả dứa",
+        "2 củ hành khô",
+        "3 tép tỏi",
+        "4-5 quả đậu bắp",
+        "3-4 bắp ngô bao tử",
+        "Hành lá, mùi tàu",
+        "1 quả ớt sừng",
+        "100g giá đỗ",
+        "Gia vị: Nước mắm, bột canh (hoặc bột nêm), bột ngọt, đường"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Tôm",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g tôm tươi"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả cà chua"
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "measureText": "1/2 quả dứa"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 3,
+          "unit": "tép",
+          "measureText": "3 tép tỏi"
+        },
+        {
+          "name": "Đậu bắp",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "4-5 quả đậu bắp"
+        },
+        {
+          "name": "Ngô bao tử",
+          "quantity": null,
+          "unit": "bắp",
+          "measureText": "3-4 bắp ngô bao tử"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ớt sừng",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt sừng"
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g giá đỗ"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột canh (hoặc bột nêm), bột ngọt, đường"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh (hoặc bột nêm), bột ngọt, đường"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh (hoặc bột nêm), bột ngọt, đường"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột canh (hoặc bột nêm), bột ngọt, đường"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ca-ro-kho-to",
+      "name": "Cá rô kho tộ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ca-ro-kho-to",
+      "imageUrl": "https://cookbeo.com/media/2025/09/ca-ro-kho-to/ca-ro-kho-to-high-resolution.jpg",
+      "rawIngredients": [
+        "700g cá rô",
+        "3 củ hành khô",
+        "1 củ gừng nhỏ",
+        "1 đốt nghệ tươi hoặc bột nghệ",
+        "1 củ riềng",
+        "Ớt cay tùy ý",
+        "50-100g tóp mỡ hoặc thịt ba chỉ (nếu có)",
+        "Gia vị: đường, nước mắm, nước màu đường,",
+        "tiêu xay, bột nêm và bột ngọt (nếu dùng)"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá rô",
+          "quantity": 700,
+          "unit": "g",
+          "measureText": "700g cá rô"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ gừng nhỏ"
+        },
+        {
+          "name": "Nghệ tươi",
+          "quantity": 1,
+          "unit": "đốt",
+          "measureText": "1 đốt nghệ tươi hoặc bột nghệ"
+        },
+        {
+          "name": "Riềng",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ riềng"
+        },
+        {
+          "name": "Ớt cay tùy ý",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Ớt cay tùy ý"
+        },
+        {
+          "name": "Tóp mỡ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "50-100g tóp mỡ hoặc thịt ba chỉ (nếu có)"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: đường, nước mắm, nước màu đường,"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: đường, nước mắm, nước màu đường,"
+        },
+        {
+          "name": "Nước màu đường",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: đường, nước mắm, nước màu đường,"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "tiêu xay, bột nêm và bột ngọt (nếu dùng)"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "tiêu xay, bột nêm và bột ngọt (nếu dùng)"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "tiêu xay, bột nêm và bột ngọt (nếu dùng)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ca-tram-kho-rieng",
+      "name": "Cá trắm kho riềng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ca-tram-kho-rieng",
+      "imageUrl": "https://cookbeo.com/media/2020/12/ca-tram-kho-rieng/ca-tram-kho-rieng-1920x1080.jpg",
+      "rawIngredients": [
+        "1kg cá trắm",
+        "250g thịt ba chỉ",
+        "50g riềng",
+        "1 củ gừng to",
+        "2 củ hành khô",
+        "3 quả ớt",
+        "4-5 nhánh sả",
+        "Tương bần kho cá",
+        "Nước màu",
+        "Bột nghệ",
+        "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá trắm",
+          "quantity": 1,
+          "unit": "kg",
+          "measureText": "1kg cá trắm"
+        },
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g thịt ba chỉ"
+        },
+        {
+          "name": "Riềng",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g riềng"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ gừng to"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả ớt"
+        },
+        {
+          "name": "Sả",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "4-5 nhánh sả"
+        },
+        {
+          "name": "Tương bần kho cá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Tương bần kho cá"
+        },
+        {
+          "name": "Nước màu",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước màu"
+        },
+        {
+          "name": "Bột nghệ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột nghệ"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+        },
+        {
+          "name": "Tiêu hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Nước mắm, tiêu hạt, tiêu xay, bột ngọt, đường."
+        }
+      ]
+    },
+    {
+      "slug": "viet-thit-bam-sot-ca-chua",
+      "name": "Thịt băm sốt cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/thit-bam-sot-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2021/12/thit-bam-sot-ca-chua/thit-bam-sot-ca-chua-high-resolution.jpg",
+      "rawIngredients": [
+        "400g thịt băm (thịt bằm)",
+        "3-4 quả cà chua ~ 350g",
+        "4 củ hành khô",
+        "Hành lá",
+        "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g thịt băm (thịt bằm)"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "3-4 quả cà chua ~ 350g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 4,
+          "unit": "củ",
+          "measureText": "4 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Tương cà",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, tương cà, bột canh, dầu hào"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ca-nuc-sot-ca-chua",
+      "name": "Cá nục sốt cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ca-nuc-sot-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2021/05/ca-nuc-sot-ca-chua/ca-nuc-sot-ca-chua-1920x1080.jpg",
+      "rawIngredients": [
+        "4 con cá nục tươi ~ 1kg",
+        "150g thịt ba chỉ",
+        "6 quả cà chua",
+        "2 củ hành khô",
+        "5-6 tép tỏi",
+        "1 đốt gừng",
+        "2 quả ớt tươi",
+        "Sốt cà chua",
+        "Tương ớt",
+        "4-5 nhánh chè xanh",
+        "Hành lá, thì là",
+        "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá nục",
+          "quantity": 4,
+          "unit": "con",
+          "measureText": "4 con cá nục tươi ~ 1kg"
+        },
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g thịt ba chỉ"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 6,
+          "unit": "quả",
+          "measureText": "6 quả cà chua"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "5-6 tép tỏi"
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "đốt",
+          "measureText": "1 đốt gừng"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả ớt tươi"
+        },
+        {
+          "name": "Sốt cà chua",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Sốt cà chua"
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Tương ớt"
+        },
+        {
+          "name": "Chè xanh",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "4-5 nhánh chè xanh"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, thì là"
+        },
+        {
+          "name": "Thì là",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, thì là"
+        },
+        {
+          "name": "Tương",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Tương (xì dầu), nước mắm, bột ngọt, đường, hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-ca-thu-sot-ca-chua",
+      "name": "Cá thu sốt cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/ca-thu-sot-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2020/09/ca-thu-sot-ca-chua/ca-thu-sot-ca-chua-high-resolution.jpg",
+      "rawIngredients": [
+        "1 khúc cá thu 300g",
+        "3 quả cà chua ~ 300g",
+        "Sốt cà chua",
+        "3 củ hành khô, 1 đốt gừng",
+        "Bột nghệ hoặc 1 đốt nghệ tươi",
+        "Hành lá, thì là",
+        "1-2 trái ớt tươi",
+        "100ml nước chè tươi",
+        "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Cá thu",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "1 khúc cá thu 300g"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua ~ 300g"
+        },
+        {
+          "name": "Sốt cà chua",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Sốt cà chua"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3 củ hành khô, 1 đốt gừng"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "đốt",
+          "measureText": "3 củ hành khô, 1 đốt gừng"
+        },
+        {
+          "name": "Bột nghệ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột nghệ hoặc 1 đốt nghệ tươi; Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, thì là"
+        },
+        {
+          "name": "Thì là",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, thì là"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 trái ớt tươi"
+        },
+        {
+          "name": "Nước chè tươi",
+          "quantity": 100,
+          "unit": "ml",
+          "measureText": "100ml nước chè tươi"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        },
+        {
+          "name": "Tương cà",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, đường, bột ngọt, bột nêm, bột nghệ, tiêu xay, tương cà"
+        }
+      ]
+    },
+    {
+      "slug": "viet-thit-vien-sot-ca-chua",
+      "name": "Thịt viên sốt cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/thit-vien-sot-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2024/01/thit-vien-sot-ca-chua/thit-vien-sot-ca-chua-high-solution.jpg",
+      "rawIngredients": [
+        "450g thịt băm",
+        "150g giò sống",
+        "10g mộc nhĩ, nấm hương",
+        "5-6 quả cà chua ~ 450g",
+        "3 củ hành khô",
+        "Hành lá, rau mùi ta",
+        "5g bột năng",
+        "Tương cà, tương ớt, sốt cà chua (nếu có)",
+        "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt",
+          "quantity": 450,
+          "unit": "g",
+          "measureText": "450g thịt băm"
+        },
+        {
+          "name": "Giò sống",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g giò sống"
+        },
+        {
+          "name": "Mộc nhĩ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "10g mộc nhĩ, nấm hương"
+        },
+        {
+          "name": "Nấm hương",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "10g mộc nhĩ, nấm hương"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "5-6 quả cà chua ~ 450g"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "measureText": "3 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, rau mùi ta"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 5,
+          "unit": "g",
+          "measureText": "5g bột năng"
+        },
+        {
+          "name": "Tương cà",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Tương cà, tương ớt, sốt cà chua (nếu có)"
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Tương cà, tương ớt, sốt cà chua (nếu có)"
+        },
+        {
+          "name": "Sốt cà chua",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Tương cà, tương ớt, sốt cà chua (nếu có)"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: nước mắm, bột nêm, bột ngọt, tiêu xay, dầu hào, đường"
+        }
+      ]
+    },
+    {
+      "slug": "viet-dau-sot-ca-chua",
+      "name": "Đậu sốt cà chua",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/dau-sot-ca-chua",
+      "imageUrl": "https://cookbeo.com/media/2021/01/dau-sot-ca-chua/dau-sot-ca-chua-high-resolution.jpg",
+      "rawIngredients": [
+        "4 bìa đậu phụ",
+        "3 quả cà chua",
+        "Sốt cà chua (nếu có)",
+        "2 củ hành khô",
+        "Hành lá",
+        "Dầu ăn",
+        "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Đậu phụ",
+          "quantity": 4,
+          "unit": "bìa",
+          "measureText": "4 bìa đậu phụ"
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả cà chua"
+        },
+        {
+          "name": "Sốt cà chua",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Sốt cà chua (nếu có)"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Dầu thực vật",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu ăn"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, dầu hào, bột ngọt, bột nêm, hạt tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-mon-tom-rang-thit-ba-chi",
+      "name": "Tôm rang thịt ba chỉ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-mon-tom-rang-thit-ba-chi",
+      "imageUrl": "https://cookbeo.com/media/2020/09/tom-rang-thit-ba-chi/tom-rang-thit.jpg",
+      "rawIngredients": [
+        "300g tôm tươi",
+        "200g thịt ba chỉ",
+        "3-4 củ hành khô",
+        "Nửa củ tỏi",
+        "Hạt tiêu",
+        "Hành lá",
+        "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Tôm",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "300g tôm tươi"
+        },
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g thịt ba chỉ"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "3-4 củ hành khô"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "Nửa củ tỏi"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt tiêu"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, bột ngọt, bột nêm, đường, dầu màu điều"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-trung-chien-thit-bam",
+      "name": "Trứng chiên thịt bằm",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-trung-chien-thit-bam",
+      "imageUrl": "https://cookbeo.com/media/2020/10/trung-chien-thit-bam/trung-chien-thit-bam-high-resolution.jpg",
+      "rawIngredients": [
+        "3 quả trứng gà",
+        "150g thịt băm",
+        "1 củ hành khô",
+        "Hành lá",
+        "Nước mắm",
+        "Bột canh",
+        "Bột ngọt",
+        "Hạt tiêu"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Trứng gà",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả trứng gà"
+        },
+        {
+          "name": "Thịt",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g thịt băm"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước mắm"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột canh"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột ngọt"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-suon-xao-chua-ngot",
+      "name": "Sườn xào chua ngọt",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SAVORY",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-suon-xao-chua-ngot",
+      "imageUrl": "https://cookbeo.com/media/2020/06/906258170/suon-xao-chua-ngot.jpg",
+      "rawIngredients": [
+        "700g sườn thăn",
+        "1-2 quả ớt",
+        "2 củ tỏi",
+        "Dầu màu điều",
+        "Dấm gạo",
+        "Nước màu cốt dừa",
+        "Muối hạt",
+        "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Sườn thăn",
+          "quantity": 700,
+          "unit": "g",
+          "measureText": "700g sườn thăn"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi"
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Dầu màu điều"
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm gạo"
+        },
+        {
+          "name": "Nước màu cốt dừa",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước màu cốt dừa"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, bột ngọt, bột canh, hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-bap-cai-xao-toi",
+      "name": "Bắp cải xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/bap-cai-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2025/12/bap-cai-xao-toi/bap-cai-xao-toi-high-resolution.jpg",
+      "rawIngredients": [
+        "500g bắp cải",
+        "10 tép tỏi",
+        "Vài nhánh hành lá",
+        "Gia vị: bột nêm, dầu hào, tiêu xay (tùy ý)"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bắp cải",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g bắp cải"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "tép",
+          "measureText": "10 tép tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vài nhánh hành lá"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, dầu hào, tiêu xay (tùy ý)"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: bột nêm, dầu hào, tiêu xay (tùy ý)"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột nêm, dầu hào, tiêu xay (tùy ý)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-dau-bap-xao-toi",
+      "name": "Đậu bắp xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/dau-bap-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2021/06/dau-bap-xao-toi/dau-bap-xao-toi-high-resolution.jpg",
+      "rawIngredients": [
+        "400g đậu bắp",
+        "2 củ tỏi",
+        "Muối hạt",
+        "1 quả ớt (nếu muốn ăn cay)",
+        "1-2 nhánh hành lá",
+        "Gia vị: Dầu hào, bột nêm, bột ngọt, tiêu xay"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Đậu bắp",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g đậu bắp"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Ớt",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt (nếu muốn ăn cay)"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "1-2 nhánh hành lá"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dầu hào, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột nêm, bột ngọt, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột nêm, bột ngọt, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-bi-do-xao-toi",
+      "name": "Bí đỏ xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/bi-do-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2021/10/bi-do-xao-toi/bi-do-xao-toi-high-resolution.jpg",
+      "rawIngredients": [
+        "400g bí đỏ",
+        "2 củ tỏi ~ 10-12 tép tỏi",
+        "Hành lá, mùi tàu",
+        "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí đỏ",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g bí đỏ"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "củ",
+          "measureText": "2 củ tỏi ~ 10-12 tép tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá, mùi tàu"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Bột ngọt, bột nêm, nước mắm, tiêu xay, dầu hào"
+        }
+      ]
+    },
+    {
+      "slug": "viet-bi-ngoi-xao-toi",
+      "name": "Bí ngòi xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/bi-ngoi-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2021/04/bi-ngoi-xao-toi/bi-ngoi-xao-toi-1920x1080.jpg",
+      "rawIngredients": [
+        "3 quả bí ngòi xanh",
+        "1 củ tỏi",
+        "Hành boa rô hay hành lá đều được",
+        "Gia vị: Dầu hào, bột ngọt, hạt tiêu, muối hạt"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí ngòi xanh",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả bí ngòi xanh"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi"
+        },
+        {
+          "name": "Tỏi tây",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành boa rô hay hành lá đều được"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, hạt tiêu, muối hạt"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, hạt tiêu, muối hạt"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, hạt tiêu, muối hạt"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Dầu hào, bột ngọt, hạt tiêu, muối hạt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-rau-muong-xao-toi",
+      "name": "Rau muống xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-rau-muong-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/09/rau-muong-xao-toi/rau-muong-xao-toi.jpg",
+      "rawIngredients": [
+        "Rau muống: 1 bó",
+        "Tỏi: 1-2 củ",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Rau muống",
+          "quantity": 1,
+          "unit": "bó",
+          "measureText": "Rau muống: 1 bó"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "Tỏi: 1-2 củ"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-su-su-luoc",
+      "name": "Su su luộc",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-su-su-luoc",
+      "imageUrl": "https://cookbeo.com/media/2020/09/su-su-luoc/su-su-luoc-high-resolution.jpg",
+      "rawIngredients": [
+        "3 quả su su",
+        "1 củ cà rốt",
+        "Muối hạt"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Su su",
+          "quantity": 3,
+          "unit": "quả",
+          "measureText": "3 quả su su"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ cà rốt"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cai-thia-xao-toi",
+      "name": "Cải thìa xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/cai-thia-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/11/cai-thia-xao-toi/cai_thia_xao_toi.jpg",
+      "rawIngredients": [
+        "1 mớ rau cải thìa (cải chíp)",
+        "1 củ tỏi",
+        "Hạt nêm và các gia vị thông thường",
+        "Vài cọng rau mùi và nấm (nếu muốn)"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": "Hạt nêm và các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Cải thìa",
+          "quantity": 1,
+          "unit": "mớ",
+          "measureText": "1 mớ rau cải thìa (cải chíp)"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi"
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt nêm và các gia vị thông thường"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vài cọng rau mùi và nấm (nếu muốn)"
+        },
+        {
+          "name": "Nấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vài cọng rau mùi và nấm (nếu muốn)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-bi-xanh-xao-toi",
+      "name": "Bí xanh xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/bi-xanh-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2021/07/bi-xanh-xao-toi/bi-xanh-xao-toi-high-resolution.jpg",
+      "rawIngredients": [
+        "600g bí xanh",
+        "1 củ tỏi",
+        "Hành lá",
+        "Mùi tàu",
+        "Gia vị: bột canh, bột ngọt, dầu hào, tiêu xay"
+      ],
+      "sourceYield": 3,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí xanh",
+          "quantity": 600,
+          "unit": "g",
+          "measureText": "600g bí xanh"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Mùi tàu"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột ngọt, dầu hào, tiêu xay"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột ngọt, dầu hào, tiêu xay"
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: bột canh, bột ngọt, dầu hào, tiêu xay"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: bột canh, bột ngọt, dầu hào, tiêu xay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-hoa-thien-ly-xao-toi",
+      "name": "Hoa thiên lý xào tỏi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "VEGETABLE",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-hoa-thien-ly-xao-toi",
+      "imageUrl": "https://cookbeo.com/media/2020/10/hoa-thien-ly-xao-toi/hoa-thien-ly-xao-toi.jpg",
+      "rawIngredients": [
+        "Hoa thiên lý: 300g",
+        "Tỏi: 1 củ",
+        "Các gia vị thông thường"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": "Các gia vị thông thường",
+      "ingredients": [
+        {
+          "name": "Hoa thiên lý",
+          "quantity": 300,
+          "unit": "g",
+          "measureText": "Hoa thiên lý: 300g"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "Tỏi: 1 củ"
+        }
+      ]
+    },
+    {
+      "slug": "viet-nom-du-du-ca-rot",
+      "name": "Nộm đu đủ cà rốt",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SALAD",
+      "sourceUrl": "https://cookbeo.com/recipes/nom-du-du-ca-rot",
+      "imageUrl": "https://cookbeo.com/media/2021/10/nom-du-du-ca-rot/nom-du-du-high-resolution.jpg",
+      "rawIngredients": [
+        "500g đu đủ xanh",
+        "100g cà rốt",
+        "70g đậu phộng",
+        "1 nắm rau kinh giới",
+        "1 củ tỏi",
+        "1-2 quả ớt",
+        "1 quả chanh",
+        "Muối hạt",
+        "Dấm",
+        "Đường"
+      ],
+      "sourceYield": 2,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Đu đủ xanh",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g đu đủ xanh"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g cà rốt"
+        },
+        {
+          "name": "Đậu phộng",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g đậu phộng"
+        },
+        {
+          "name": "Rau kinh giới",
+          "quantity": 1,
+          "unit": "nắm",
+          "measureText": "1 nắm rau kinh giới"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ tỏi"
+        },
+        {
+          "name": "Ớt",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt"
+        },
+        {
+          "name": "Chanh",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả chanh"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dấm"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đường"
+        }
+      ]
+    },
+    {
+      "slug": "viet-nom-du-du-bo-kho",
+      "name": "Nộm đu đủ bò khô",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SALAD",
+      "sourceUrl": "https://cookbeo.com/recipes/nom-du-du-bo-kho",
+      "imageUrl": "https://cookbeo.com/media/2022/12/nom-du-du-bo-kho/nom-du-du-bo-kho-high-resolution.jpg",
+      "rawIngredients": [
+        "70g thịt bò khô",
+        "450g đu đủ xanh",
+        "150g cà rốt",
+        "1 quả ớt sừng",
+        "150g bì lợn",
+        "70g rau kinh giới",
+        "5-6 tép tỏi",
+        "1-2 quả ớt cay",
+        "2 quả chanh",
+        "100g đậu phộng (lạc) rang",
+        "Gia vị: Nước mắm, đường, dấm, muối hạt"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt bò khô",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g thịt bò khô"
+        },
+        {
+          "name": "Đu đủ xanh",
+          "quantity": 450,
+          "unit": "g",
+          "measureText": "450g đu đủ xanh"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g cà rốt"
+        },
+        {
+          "name": "Ớt sừng",
+          "quantity": 1,
+          "unit": "quả",
+          "measureText": "1 quả ớt sừng"
+        },
+        {
+          "name": "Bì lợn",
+          "quantity": 150,
+          "unit": "g",
+          "measureText": "150g bì lợn"
+        },
+        {
+          "name": "Rau kinh giới",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g rau kinh giới"
+        },
+        {
+          "name": "Tỏi",
+          "quantity": null,
+          "unit": "tép",
+          "measureText": "5-6 tép tỏi"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "1-2 quả ớt cay"
+        },
+        {
+          "name": "Chanh",
+          "quantity": 2,
+          "unit": "quả",
+          "measureText": "2 quả chanh"
+        },
+        {
+          "name": "Đậu phộng rang",
+          "quantity": 100,
+          "unit": "g",
+          "measureText": "100g đậu phộng (lạc) rang"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Gia vị: Nước mắm, đường, dấm, muối hạt"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, dấm, muối hạt"
+        },
+        {
+          "name": "Giấm",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, dấm, muối hạt"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gia vị: Nước mắm, đường, dấm, muối hạt"
+        }
+      ]
+    },
+    {
+      "slug": "viet-com-rang-trung",
+      "name": "Cơm rang trứng",
+      "cuisine": "VIETNAMESE",
+      "dishType": "STAPLE",
+      "sourceUrl": "https://cookbeo.com/recipes/com-rang-trung",
+      "imageUrl": "https://cookbeo.com/media/2020/07/com-rang-trung/com-rang-trung-high-resolution.jpg",
+      "rawIngredients": [
+        "1 bát cơm nguội",
+        "2-3 quả trứng gà",
+        "1 củ hành khô",
+        "Hành lá",
+        "Các gia vị thông thường",
+        "Đồ ăn kèm: dưa muối, xúc xích, thịt rang, đậu phộng..."
+      ],
+      "sourceYield": 1,
+      "quantityNotes": "Các gia vị thông thường; Đồ ăn kèm: dưa muối, xúc xích, thịt rang, đậu phộng...",
+      "ingredients": [
+        {
+          "name": "Cơm nguội",
+          "quantity": 1,
+          "unit": "bát",
+          "measureText": "1 bát cơm nguội"
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "2-3 quả trứng gà"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "measureText": "1 củ hành khô"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành lá"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-chao-ga",
+      "name": "Cháo gà",
+      "cuisine": "VIETNAMESE",
+      "dishType": "STAPLE",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-chao-ga",
+      "imageUrl": "https://cookbeo.com/media/2020/08/chao-ga/chao-ga-high-resolution.jpg",
+      "rawIngredients": [
+        "400g thịt gà ta",
+        "200g gạo tấm vỡ (gạo tẻ)",
+        "50g gạo tấm nếp",
+        "20g hạt sen",
+        "15g đậu xanh",
+        "40g nấm hương tươi",
+        "1/2 củ cà rốt",
+        "Hành khô",
+        "Gừng",
+        "Hành hoa (nếu có)",
+        "Hành lá",
+        "Rau mùi",
+        "Nước mắm",
+        "Bột ngọt",
+        "Bột canh",
+        "Hạt tiêu"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Thịt gà ta",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g thịt gà ta"
+        },
+        {
+          "name": "Gạo tấm vỡ",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g gạo tấm vỡ (gạo tẻ)"
+        },
+        {
+          "name": "Gạo tấm nếp",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g gạo tấm nếp"
+        },
+        {
+          "name": "Hạt sen",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g hạt sen"
+        },
+        {
+          "name": "Đậu xanh",
+          "quantity": 15,
+          "unit": "g",
+          "measureText": "15g đậu xanh"
+        },
+        {
+          "name": "Nấm hương tươi",
+          "quantity": 40,
+          "unit": "g",
+          "measureText": "40g nấm hương tươi"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.5,
+          "unit": "củ",
+          "measureText": "1/2 củ cà rốt"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành khô"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Gừng"
+        },
+        {
+          "name": "Hành lá",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hành hoa (nếu có); Hành lá"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau mùi"
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước mắm"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột ngọt"
+        },
+        {
+          "name": "Bột canh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột canh"
+        },
+        {
+          "name": "Tiêu đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Hạt tiêu"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-lam-goi-cuon-tom-thit",
+      "name": "Gỏi cuốn tôm thịt",
+      "cuisine": "VIETNAMESE",
+      "dishType": "SNACK",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-lam-goi-cuon-tom-thit",
+      "imageUrl": "https://cookbeo.com/media/2023/09/cach-lam-goi-cuon-tom-thit/goi-cuon-tom-thit-high-resolution.jpg",
+      "rawIngredients": [
+        "400g tôm tươi hoặc tôm nõn",
+        "500g thịt ba rọi (ba chỉ)",
+        "3-4 nhánh sả",
+        "2 củ hành khô, 1 củ gừng nhỏ, vài lá chanh",
+        "Xà lách",
+        "Lá hẹ",
+        "Rau húng quế",
+        "Rau mùi",
+        "2 quả dưa chuột, 1 củ cà rốt, 1 quả dứa",
+        "Bún",
+        "Bánh tráng cuốn",
+        "70g mắm nêm",
+        "150g Dứa (thơm/khóm)",
+        "Đường, bột ngọt",
+        "Đậu phộng rang",
+        "Ớt cay"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Tôm",
+          "quantity": 400,
+          "unit": "g",
+          "measureText": "400g tôm tươi hoặc tôm nõn"
+        },
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g thịt ba rọi (ba chỉ)"
+        },
+        {
+          "name": "Sả",
+          "quantity": null,
+          "unit": "nhánh",
+          "measureText": "3-4 nhánh sả"
+        },
+        {
+          "name": "Hành tím",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 củ hành khô, 1 củ gừng nhỏ, vài lá chanh"
+        },
+        {
+          "name": "Gừng",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 củ hành khô, 1 củ gừng nhỏ, vài lá chanh"
+        },
+        {
+          "name": "Lá chanh",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "2 củ hành khô, 1 củ gừng nhỏ, vài lá chanh"
+        },
+        {
+          "name": "Xà lách",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Xà lách"
+        },
+        {
+          "name": "Lá hẹ",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Lá hẹ"
+        },
+        {
+          "name": "Húng quế",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau húng quế"
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Rau mùi"
+        },
+        {
+          "name": "Dưa leo",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "2 quả dưa chuột, 1 củ cà rốt, 1 quả dứa"
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": null,
+          "unit": "củ",
+          "measureText": "2 quả dưa chuột, 1 củ cà rốt, 1 quả dứa"
+        },
+        {
+          "name": "Dứa",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "2 quả dưa chuột, 1 củ cà rốt, 1 quả dứa; 150g Dứa (thơm/khóm)"
+        },
+        {
+          "name": "Bún",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bún"
+        },
+        {
+          "name": "Bánh tráng cuốn",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bánh tráng cuốn"
+        },
+        {
+          "name": "Mắm nêm",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g mắm nêm"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đường, bột ngọt"
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đường, bột ngọt"
+        },
+        {
+          "name": "Đậu phộng rang",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đậu phộng rang"
+        },
+        {
+          "name": "Ớt cay",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Ớt cay"
+        }
+      ]
+    },
+    {
+      "slug": "viet-che-hat-sen-dau-xanh",
+      "name": "Chè hạt sen đậu xanh",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/che-hat-sen-dau-xanh",
+      "imageUrl": "https://cookbeo.com/media/2020/07/che-hat-sen-dau-xanh/che-hat-sen-dau-xanh-high-resolution.jpg",
+      "rawIngredients": [
+        "250g hạt sen tươi",
+        "200g đậu xanh",
+        "150 táo đỏ sấy khô",
+        "20g hạt chia",
+        "30g đường trắng",
+        "200g đường thốt nốt",
+        "12g bột năng",
+        "10g dừa nạo sợi",
+        "1 nhánh lá dứa (lá nếp thơm)"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Hạt sen tươi",
+          "quantity": 250,
+          "unit": "g",
+          "measureText": "250g hạt sen tươi"
+        },
+        {
+          "name": "Đậu xanh",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g đậu xanh"
+        },
+        {
+          "name": "Táo đỏ sấy khô",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "150 táo đỏ sấy khô"
+        },
+        {
+          "name": "Hạt chia",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g hạt chia"
+        },
+        {
+          "name": "Đường trắng",
+          "quantity": 30,
+          "unit": "g",
+          "measureText": "30g đường trắng"
+        },
+        {
+          "name": "Đường thốt nốt",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g đường thốt nốt"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 12,
+          "unit": "g",
+          "measureText": "12g bột năng"
+        },
+        {
+          "name": "Dừa nạo sợi",
+          "quantity": 10,
+          "unit": "g",
+          "measureText": "10g dừa nạo sợi"
+        },
+        {
+          "name": "Lá dứa",
+          "quantity": 1,
+          "unit": "nhánh",
+          "measureText": "1 nhánh lá dứa (lá nếp thơm)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-che-hoa-cau",
+      "name": "Chè hoa cau",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/che-hoa-cau",
+      "imageUrl": "https://cookbeo.com/media/2021/04/che-hoa-cau/che-hoa-cau-1920x1080.jpg",
+      "rawIngredients": [
+        "30g đậu xanh",
+        "150g-200g đường (tùy vào sở thích ngọt)",
+        "Tinh dầu hoa bưởi hoặc ống vani",
+        "100-150g bột sắn dây (hoặc bột đao/bột năng)",
+        "1 lít nước",
+        "Muối hạt",
+        "Nước cốt dừa"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Đậu xanh",
+          "quantity": 30,
+          "unit": "g",
+          "measureText": "30g đậu xanh"
+        },
+        {
+          "name": "Đường",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "150g-200g đường (tùy vào sở thích ngọt)"
+        },
+        {
+          "name": "Tinh dầu hoa bưởi",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Tinh dầu hoa bưởi hoặc ống vani"
+        },
+        {
+          "name": "Bột sắn dây",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "100-150g bột sắn dây (hoặc bột đao/bột năng)"
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1,
+          "unit": "l",
+          "measureText": "1 lít nước"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước cốt dừa"
+        }
+      ]
+    },
+    {
+      "slug": "viet-che-bi-do",
+      "name": "Chè bí đỏ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/che-bi-do",
+      "imageUrl": "https://cookbeo.com/media/2021/01/che-bi-do/che-bi-do-1920x1080.jpg",
+      "rawIngredients": [
+        "500g bí đỏ",
+        "60g đậu xanh",
+        "200-250g đường trắng",
+        "100ml nước cốt dừa",
+        "20g bột năng",
+        "1 lít nước lọc"
+      ],
+      "sourceYield": 7,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Bí đỏ",
+          "quantity": 500,
+          "unit": "g",
+          "measureText": "500g bí đỏ"
+        },
+        {
+          "name": "Đậu xanh",
+          "quantity": 60,
+          "unit": "g",
+          "measureText": "60g đậu xanh"
+        },
+        {
+          "name": "Đường trắng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "200-250g đường trắng"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "quantity": 100,
+          "unit": "ml",
+          "measureText": "100ml nước cốt dừa"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 20,
+          "unit": "g",
+          "measureText": "20g bột năng"
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1,
+          "unit": "l",
+          "measureText": "1 lít nước lọc"
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-che-dau-do",
+      "name": "Chè đậu đỏ",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-che-dau-do",
+      "imageUrl": "https://cookbeo.com/media/2020/08/che-dau-do.jpg",
+      "rawIngredients": [
+        "Đậu đỏ: 200g",
+        "Đường trắng: 30g",
+        "Đường thốt nốt: 80g",
+        "Bột báng: 25g",
+        "Bột năng: 10g",
+        "Lá dứa: 2 nhánh",
+        "Dừa khô",
+        "Dừa nạo sợi",
+        "Nước cốt dừa",
+        "Thạch găng đen",
+        "Đậu phộng rang giã."
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Đậu đỏ",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "Đậu đỏ: 200g"
+        },
+        {
+          "name": "Đường trắng",
+          "quantity": 30,
+          "unit": "g",
+          "measureText": "Đường trắng: 30g"
+        },
+        {
+          "name": "Đường thốt nốt",
+          "quantity": 80,
+          "unit": "g",
+          "measureText": "Đường thốt nốt: 80g"
+        },
+        {
+          "name": "Bột báng",
+          "quantity": 25,
+          "unit": "g",
+          "measureText": "Bột báng: 25g"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 10,
+          "unit": "g",
+          "measureText": "Bột năng: 10g"
+        },
+        {
+          "name": "Lá dứa",
+          "quantity": 2,
+          "unit": "nhánh",
+          "measureText": "Lá dứa: 2 nhánh"
+        },
+        {
+          "name": "Dừa khô",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dừa khô"
+        },
+        {
+          "name": "Dừa nạo sợi",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Dừa nạo sợi"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "quantity": null,
+          "unit": "ml",
+          "measureText": "Nước cốt dừa"
+        },
+        {
+          "name": "Thạch găng đen",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Thạch găng đen"
+        },
+        {
+          "name": "Đậu phộng rang giã",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đậu phộng rang giã."
+        }
+      ]
+    },
+    {
+      "slug": "viet-cach-nau-che-khoai-deo",
+      "name": "Chè khoai dẻo",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/cach-nau-che-khoai-deo",
+      "imageUrl": "https://cookbeo.com/media/2020/07/che-khoai-deo/che-khoai-deo.jpg",
+      "rawIngredients": [
+        "600g khoai lang (tím, vàng, trắng...)",
+        "220g bột năng",
+        "Đường trắng",
+        "1 nhánh lá nếp",
+        "1.5 lít nước dừa",
+        "Vừng rang",
+        "Bột sương sáo hoặc bột rau câu để làm thạch (nếu thích)"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Khoai lang",
+          "quantity": 600,
+          "unit": "g",
+          "measureText": "600g khoai lang (tím, vàng, trắng...)"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 220,
+          "unit": "g",
+          "measureText": "220g bột năng"
+        },
+        {
+          "name": "Đường trắng",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Đường trắng"
+        },
+        {
+          "name": "Lá dứa",
+          "quantity": 1,
+          "unit": "nhánh",
+          "measureText": "1 nhánh lá nếp"
+        },
+        {
+          "name": "Nước dừa",
+          "quantity": 1.5,
+          "unit": "l",
+          "measureText": "1.5 lít nước dừa"
+        },
+        {
+          "name": "Vừng rang",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Vừng rang"
+        },
+        {
+          "name": "Bột sương sáo",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Bột sương sáo hoặc bột rau câu để làm thạch (nếu thích)"
+        }
+      ]
+    },
+    {
+      "slug": "viet-che-hat-sen-tuoi",
+      "name": "Chè hạt sen tươi",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/che-hat-sen-tuoi",
+      "imageUrl": "https://cookbeo.com/media/2021/05/che-hat-sen-tuoi/che-hat-sen-tuoi-1920x1080.jpg",
+      "rawIngredients": [
+        "200g hạt sen tươi",
+        "50g đậu xanh cà vỏ",
+        "150-200g đường phèn hoặc đường trắng, đường thốt nốt",
+        "Muối hạt",
+        "70g bột năng hoặc bột sắn dây"
+      ],
+      "sourceYield": 4,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Hạt sen tươi",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g hạt sen tươi"
+        },
+        {
+          "name": "Đậu xanh cà vỏ",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g đậu xanh cà vỏ"
+        },
+        {
+          "name": "Đường phèn",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "150-200g đường phèn hoặc đường trắng, đường thốt nốt"
+        },
+        {
+          "name": "Đường thốt nốt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "150-200g đường phèn hoặc đường trắng, đường thốt nốt"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 70,
+          "unit": "g",
+          "measureText": "70g bột năng hoặc bột sắn dây"
+        }
+      ]
+    },
+    {
+      "slug": "viet-che-vai",
+      "name": "Chè vải hạt sen",
+      "cuisine": "VIETNAMESE",
+      "dishType": "DESSERT",
+      "sourceUrl": "https://cookbeo.com/recipes/che-vai",
+      "imageUrl": "https://cookbeo.com/media/2021/05/che-vai/che-vai-high-resolution.jpg",
+      "rawIngredients": [
+        "200g hạt sen tươi (hoặc hạt sen khô)",
+        "12-15 quả vải tươi",
+        "120g đường phèn hoặc đường trắng",
+        "Muối hạt",
+        "50g bột sắn dây hoặc bột năng"
+      ],
+      "sourceYield": 5,
+      "quantityNotes": null,
+      "ingredients": [
+        {
+          "name": "Hạt sen tươi",
+          "quantity": 200,
+          "unit": "g",
+          "measureText": "200g hạt sen tươi (hoặc hạt sen khô)"
+        },
+        {
+          "name": "Vải tươi",
+          "quantity": null,
+          "unit": "quả",
+          "measureText": "12-15 quả vải tươi"
+        },
+        {
+          "name": "Đường phèn",
+          "quantity": 120,
+          "unit": "g",
+          "measureText": "120g đường phèn hoặc đường trắng"
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": null,
+          "unit": "g",
+          "measureText": "Muối hạt"
+        },
+        {
+          "name": "Bột sắn dây",
+          "quantity": 50,
+          "unit": "g",
+          "measureText": "50g bột sắn dây hoặc bột năng"
+        }
+      ]
+    }
+  ]
+}

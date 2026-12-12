@@ -8,20 +8,34 @@
     "start": "node server.js",
     "start:user": "node server.js",
     "start:admin": "node admin-server.js",
-    "notifications:worker": "node src/workers/expiryReminderWorker.js"
+    "notifications:worker": "node src/modules/notifications/expiryReminderWorker.js",
+    "db:migrate": "node scripts/database.js migrate",
+    "db:seed": "node scripts/database.js seed",
+    "db:backup": "node scripts/database.js backup",
+    "db:restore": "node scripts/database.js restore",
+    "db:verify-backup": "node scripts/verify-backup.js",
+    "maintenance": "node scripts/maintenance.js",
+    "smoke": "node scripts/smoke.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "overrides": {
+    "swagger-jsdoc": { "glob": "^15.0.0" },
+    "minimatch": "^11.0.10"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "firebase-admin": "^14.5.1",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "nodemailer": "^10.4.0",
     "pg": "^8.23.1",
+    "sharp": "^0.35.6",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1"
   },

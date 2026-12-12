@@ -1,0 +1,34 @@
+name: Backend integration
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: food_test
+          POSTGRES_PASSWORD: integration_only
+          POSTGRES_DB: food_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U food_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: food_test
+      DB_PASSWORD: integration_only
+      DB_NAME: food_test
+      JWT_ACCESS_SECRET: integration-only-not-for-production
+      JWT_ACCESS_EXPIRES_IN: 15m
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: psql -h 127.0.0.1 -U food_test -d food_test -v ON_ERROR_STOP=1 -f database/seed.sql -f database/seed_recipes.sql
+        env:
+          PGPASSWORD: integration_only
+      - run: npm test

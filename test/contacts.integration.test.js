@@ -5,7 +5,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const app = require("../server");
 const pool = require("../src/config/database");
-const spec = require("../src/config/swagger");
+const spec = require("../src/docs/openapi/swagger");
 
 const password = "ContactTest123";
 const prefix = `contact-${randomUUID()}`;

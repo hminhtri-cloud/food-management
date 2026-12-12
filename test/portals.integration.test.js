@@ -6,8 +6,8 @@ const jwt = require("jsonwebtoken");
 const userApp = require("../server");
 const adminApp = require("../admin-server");
 const pool = require("../src/config/database");
-const userSpec = require("../src/config/swagger");
-const adminSpec = require("../src/config/adminSwagger");
+const userSpec = require("../src/docs/openapi/swagger");
+const adminSpec = require("../src/docs/openapi/adminSwagger");
 
 const accounts = {};
 const servers = [];

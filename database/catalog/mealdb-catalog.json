@@ -1,0 +1,6770 @@
+{
+  "provider": "TheMealDB",
+  "fetchedAt": "2026-12-05T03:39:11.784Z",
+  "source": "https://www.themealdb.com/api.php",
+  "quantityPolicy": "Định lượng tường minh; lb/oz đổi sang g và làm tròn 0.01g; cup là đơn vị riêng, không tự đổi sang ml; không đoán số lượng mơ hồ.",
+  "recipes": [
+    {
+      "id": "52765",
+      "name": "Gà nướng sốt enchilada",
+      "category": "Chicken",
+      "area": "Mexican",
+      "image": "https://www.themealdb.com/images/media/meals/qtuwxu1468233098.jpg",
+      "source": null,
+      "ingredients": [
+        {
+          "name": "Sốt enchilada",
+          "measure": "14 oz jar",
+          "quantity": 396.89,
+          "unit": "g",
+          "sourceName": "Enchilada sauce"
+        },
+        {
+          "name": "Phô mai Monterey Jack bào",
+          "measure": "3 Cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "shredded Monterey Jack cheese"
+        },
+        {
+          "name": "Bánh tortilla ngô",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "corn tortillas"
+        },
+        {
+          "name": "Ức gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "chicken breasts"
+        }
+      ],
+      "originalName": "Chicken Enchilada Casserole",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52773",
+      "name": "Cá hồi sốt teriyaki mật ong",
+      "category": "Seafood",
+      "area": "Japanese",
+      "image": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+      "source": null,
+      "ingredients": [
+        {
+          "name": "Cá hồi",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Salmon"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive oil"
+        },
+        {
+          "name": "Nước tương",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Soy Sauce"
+        },
+        {
+          "name": "Rượu sake",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Sake"
+        },
+        {
+          "name": "Hạt mè",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Sesame Seed"
+        }
+      ],
+      "originalName": "Honey Teriyaki Salmon",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52776",
+      "name": "Bánh gateau sô-cô-la",
+      "category": "Dessert",
+      "area": "France",
+      "image": "https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg",
+      "source": "http://www.goodtoknow.co.uk/recipes/536028/chocolate-gateau",
+      "ingredients": [
+        {
+          "name": "Sô-cô-la nguyên chất",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Plain chocolate"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "175g",
+          "quantity": 175,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "5",
+          "quantity": 5,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Đường cát",
+          "measure": "175g",
+          "quantity": 175,
+          "unit": "g",
+          "sourceName": "Granulated Sugar"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "125g",
+          "quantity": 125,
+          "unit": "g",
+          "sourceName": "Flour"
+        }
+      ],
+      "originalName": "Chocolate Gateau",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52815",
+      "name": "Đậu lăng hầm tỏi và húng tây",
+      "category": "Miscellaneous",
+      "area": "France",
+      "image": "https://www.themealdb.com/images/media/meals/vwwspt1487394060.jpg",
+      "source": "",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "3 tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Đậu lăng Pháp",
+          "measure": "2 1/4 cups",
+          "quantity": 2.25,
+          "unit": "cup",
+          "sourceName": "French Lentils"
+        },
+        {
+          "name": "Húng tây",
+          "measure": "1 teaspoon",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Thyme"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Cần tây",
+          "measure": "2 sticks",
+          "quantity": 2,
+          "unit": "thanh",
+          "sourceName": "Celery"
+        }
+      ],
+      "originalName": "French Lentils With Garlic and Thyme",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "52822",
+      "name": "Xúc xích nướng bột kiểu Anh",
+      "category": "Pork",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/ytuvwr1503070420.jpg",
+      "source": "http://www.deliciousmagazine.co.uk/recipes/georgina-fuggles-horseradish-and-vine-tomato-toad-in-the-hole/",
+      "ingredients": [
+        {
+          "name": "Xúc xích",
+          "measure": "8",
+          "quantity": 8,
+          "unit": "cái",
+          "sourceName": "sausages"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "3 tbsp",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "vegetable oil"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "plain flour"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2 medium",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "eggs"
+        },
+        {
+          "name": "Cải ngựa",
+          "measure": "1 tbsp grated",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "horseradish"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "225ml",
+          "quantity": 225,
+          "unit": "ml",
+          "sourceName": "milk"
+        },
+        {
+          "name": "Cà chua bi",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "cherry tomatoes"
+        }
+      ],
+      "originalName": "Toad In The Hole",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52860",
+      "name": "Brownie sô-cô-la mâm xôi",
+      "category": "Dessert",
+      "area": "United States",
+      "image": "https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/2121648/bestever-chocolate-raspberry-brownies",
+      "ingredients": [
+        {
+          "name": "Sô-cô-la đen",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Dark Chocolate"
+        },
+        {
+          "name": "Sô-cô-la sữa",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Milk Chocolate"
+        },
+        {
+          "name": "Bơ mặn",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Salted Butter"
+        },
+        {
+          "name": "Đường nâu nhạt",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Light Brown Soft Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Bột cacao",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Cocoa"
+        },
+        {
+          "name": "Mâm xôi",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Raspberries"
+        }
+      ],
+      "originalName": "Chocolate Raspberry Brownies",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52867",
+      "name": "Đậu hầm ớt chay",
+      "category": "Vegetarian",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/wqurxy1511453156.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/veggie-chilli",
+      "ingredients": [
+        {
+          "name": "Rau củ nướng",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Roasted Vegetables"
+        },
+        {
+          "name": "Đậu đỏ kidney",
+          "measure": "1 can",
+          "quantity": 1,
+          "unit": "lon",
+          "sourceName": "Kidney Beans"
+        },
+        {
+          "name": "Cà chua cắt sẵn",
+          "measure": "1 can",
+          "quantity": 1,
+          "unit": "lon",
+          "sourceName": "Chopped Tomatoes"
+        },
+        {
+          "name": "Ngũ cốc hỗn hợp",
+          "measure": "1 Packet",
+          "quantity": 1,
+          "unit": "gói",
+          "sourceName": "Mixed Grain"
+        }
+      ],
+      "originalName": "Vegetarian Chilli",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "52884",
+      "name": "Thịt cừu hầm khoai tây Lancashire",
+      "category": "Lamb",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/uttrxw1511637813.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/9099/lancashire-hotpot",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Thịt cừu",
+          "measure": "900g",
+          "quantity": 900,
+          "unit": "g",
+          "sourceName": "Lamb"
+        },
+        {
+          "name": "Cật cừu",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Lamb Kidney"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "2 medium",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Onions"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "4 sliced",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Sốt Worcestershire",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Worcestershire Sauce"
+        },
+        {
+          "name": "Nước dùng gà",
+          "measure": "500ml",
+          "quantity": 500,
+          "unit": "ml",
+          "sourceName": "Chicken Stock"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Bay Leaves"
+        },
+        {
+          "name": "Khoai tây",
+          "measure": "900g",
+          "quantity": 900,
+          "unit": "g",
+          "sourceName": "Potatoes"
+        }
+      ],
+      "originalName": "Lancashire hotpot",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52889",
+      "name": "Pudding trái cây mùa hè",
+      "category": "Dessert",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/rsqwus1511640214.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/4516/summer-pudding",
+      "ingredients": [
+        {
+          "name": "Dâu tây",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Strawberries"
+        },
+        {
+          "name": "Dâu tằm đen",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Blackberries"
+        },
+        {
+          "name": "Lý chua đỏ",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Redcurrants"
+        },
+        {
+          "name": "Mâm xôi",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Raspberries"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "175g",
+          "quantity": 175,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Bánh mì",
+          "measure": "7 Slices",
+          "quantity": 7,
+          "unit": "lát",
+          "sourceName": "Bread"
+        }
+      ],
+      "originalName": "Summer Pudding",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52895",
+      "name": "Bữa sáng kiểu Anh",
+      "category": "Breakfast",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/utxryw1511721587.jpg",
+      "source": "https://www.bbc.co.uk/food/recipes/stressfreefullenglis_67721",
+      "ingredients": [
+        {
+          "name": "Xúc xích",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Sausages"
+        },
+        {
+          "name": "Thịt xông khói",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Bacon"
+        },
+        {
+          "name": "Nấm",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Mushrooms"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Tomatoes"
+        },
+        {
+          "name": "Dồi huyết kiểu Anh",
+          "measure": "1 Slice",
+          "quantity": 1,
+          "unit": "lát",
+          "sourceName": "Black Pudding"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Bánh mì",
+          "measure": "1 Slice",
+          "quantity": 1,
+          "unit": "lát",
+          "sourceName": "Bread"
+        }
+      ],
+      "originalName": "English Breakfast",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52896",
+      "name": "Bữa sáng kiểu Anh đầy đủ",
+      "category": "Breakfast",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/sqrtwu1511721265.jpg",
+      "source": "https://www.bbc.co.uk/food/recipes/stressfreefullenglis_67721",
+      "ingredients": [
+        {
+          "name": "Xúc xích",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Sausages"
+        },
+        {
+          "name": "Thịt xông khói",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Bacon"
+        },
+        {
+          "name": "Nấm",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Mushrooms"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Tomatoes"
+        },
+        {
+          "name": "Dồi huyết kiểu Anh",
+          "measure": "2 sliced",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Black Pudding"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Bánh mì",
+          "measure": "1 Slice",
+          "quantity": 1,
+          "unit": "lát",
+          "sourceName": "Bread"
+        },
+        {
+          "name": "Đậu sốt cà chua",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Baked Beans"
+        }
+      ],
+      "originalName": "Full English Breakfast",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52901",
+      "name": "Bánh nho khô Rock Cakes",
+      "category": "Dessert",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/tqrrsq1511723764.jpg",
+      "source": "https://www.bbc.co.uk/food/recipes/rock_cakes_03094",
+      "ingredients": [
+        {
+          "name": "Bột mì tự nở",
+          "measure": "225g",
+          "quantity": 225,
+          "unit": "g",
+          "sourceName": "Self-raising Flour"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "75g",
+          "quantity": 75,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "125g",
+          "quantity": 125,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Trái cây khô",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Dried Fruit"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        }
+      ],
+      "originalName": "Rock Cakes",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52902",
+      "name": "Bánh gừng yến mạch Parkin",
+      "category": "Dessert",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/qxuqtt1511724269.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/1940684/parkin",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Siro vàng",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Golden Syrup"
+        },
+        {
+          "name": "Mật mía đen",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Black Treacle"
+        },
+        {
+          "name": "Đường nâu",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Brown Sugar"
+        },
+        {
+          "name": "Yến mạch",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Oatmeal"
+        },
+        {
+          "name": "Bột mì tự nở",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Self-raising Flour"
+        },
+        {
+          "name": "Gừng xay",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Ground Ginger"
+        }
+      ],
+      "originalName": "Parkin Cake",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52903",
+      "name": "Súp hành tây kiểu Pháp",
+      "category": "Side",
+      "area": "France",
+      "image": "https://www.themealdb.com/images/media/meals/xvrrux1511783685.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/3020694/french-onion-soup",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 kg",
+          "quantity": 1,
+          "unit": "kg",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "4 sliced",
+          "quantity": 4,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Vang trắng khô",
+          "measure": "250ml",
+          "quantity": 250,
+          "unit": "ml",
+          "sourceName": "Dry White Wine"
+        },
+        {
+          "name": "Nước dùng bò",
+          "measure": "1L",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Beef Stock"
+        },
+        {
+          "name": "Bánh mì",
+          "measure": "4 sliced",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Bread"
+        },
+        {
+          "name": "Phô mai gruyere",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Gruyère"
+        }
+      ],
+      "originalName": "French Onion Soup",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "52910",
+      "name": "Bánh tart táo Chinon",
+      "category": "Dessert",
+      "area": "France",
+      "image": "https://www.themealdb.com/images/media/meals/qtqwwu1511792650.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/chinon-apple-tarts",
+      "ingredients": [
+        {
+          "name": "Bột bánh ngàn lớp",
+          "measure": "320g",
+          "quantity": 320,
+          "unit": "g",
+          "sourceName": "Puff Pastry"
+        },
+        {
+          "name": "Đường nâu đậm",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Dark Brown Soft Sugar"
+        },
+        {
+          "name": "Táo Braeburn",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Braeburn Apples"
+        },
+        {
+          "name": "Thạch vang đỏ",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Red Wine Jelly"
+        },
+        {
+          "name": "Kem chua creme fraiche",
+          "measure": "100ml",
+          "quantity": 100,
+          "unit": "ml",
+          "sourceName": "Creme Fraiche"
+        },
+        {
+          "name": "Đường bột",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Icing Sugar"
+        },
+        {
+          "name": "Bạch đậu khấu",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Cardamom"
+        }
+      ],
+      "originalName": "Chinon Apple Tarts",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52922",
+      "name": "Súp tôm và thì là tây",
+      "category": "Side",
+      "area": "France",
+      "image": "https://www.themealdb.com/images/media/meals/rtwwvv1511799504.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/71600/prawn-and-fennel-bisque",
+      "ingredients": [
+        {
+          "name": "Tôm sú",
+          "measure": "450g",
+          "quantity": 450,
+          "unit": "g",
+          "sourceName": "Tiger Prawns"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Thì là tây",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Fennel"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Vang trắng khô",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Dry White Wine"
+        },
+        {
+          "name": "Rượu brandy",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Brandy"
+        },
+        {
+          "name": "Cà chua cắt sẵn",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Chopped Tomatoes"
+        },
+        {
+          "name": "Nước dùng cá",
+          "measure": "1L",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Fish Stock"
+        },
+        {
+          "name": "Ớt bột paprika",
+          "measure": "2 pinches",
+          "quantity": 2,
+          "unit": "nhúm",
+          "sourceName": "Paprika"
+        },
+        {
+          "name": "Kem béo double cream",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Double Cream"
+        },
+        {
+          "name": "Tôm",
+          "measure": "8",
+          "quantity": 8,
+          "unit": "cái",
+          "sourceName": "Prawns"
+        }
+      ],
+      "originalName": "Prawn & Fennel Bisque",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "52923",
+      "name": "Bánh tart bơ Canada",
+      "category": "Dessert",
+      "area": "Canadian",
+      "image": "https://www.themealdb.com/images/media/meals/wpputp1511812960.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/1837/canadian-butter-tarts",
+      "ingredients": [
+        {
+          "name": "Bột bánh tart",
+          "measure": "375g",
+          "quantity": 375,
+          "unit": "g",
+          "sourceName": "Shortcrust Pastry"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2 large",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Đường muscovado",
+          "measure": "175g",
+          "quantity": 175,
+          "unit": "g",
+          "sourceName": "Muscovado Sugar"
+        },
+        {
+          "name": "Nho khô",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Raisins"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Kem sữa single cream",
+          "measure": "4 tsp",
+          "quantity": 4,
+          "unit": "tsp",
+          "sourceName": "Single Cream"
+        },
+        {
+          "name": "Óc chó",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Walnuts"
+        }
+      ],
+      "originalName": "Canadian Butter Tarts",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52931",
+      "name": "Bánh tart đường Sugar Pie",
+      "category": "Dessert",
+      "area": "Canadian",
+      "image": "https://www.themealdb.com/images/media/meals/yrstur1511816601.jpg",
+      "source": "http://allrecipes.com/recipe/213595/miraculous-canadian-sugar-pie/",
+      "ingredients": [
+        {
+          "name": "Đường nâu",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Brown Sugar"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "¼ cup",
+          "quantity": 0.25,
+          "unit": "cup",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "½ cup",
+          "quantity": 0.5,
+          "unit": "cup",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Milk"
+        }
+      ],
+      "originalName": "Sugar Pie",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52940",
+      "name": "Gà hầm sốt nâu Jamaica",
+      "category": "Chicken",
+      "area": "Jamaican",
+      "image": "https://www.themealdb.com/images/media/meals/sypxpx1515365095.jpg",
+      "source": "http://www.geniuskitchen.com/recipe/authentic-jamaican-brown-stew-chicken-347996",
+      "ingredients": [
+        {
+          "name": "Thịt gà",
+          "measure": "1 whole",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Chicken"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Tomato"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Onions"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Ớt chuông đỏ",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Red Pepper"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Chanh",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Lime"
+        },
+        {
+          "name": "Húng tây",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Thyme"
+        },
+        {
+          "name": "Tiêu Jamaica",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Allspice"
+        },
+        {
+          "name": "Nước tương",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Soy Sauce"
+        },
+        {
+          "name": "Tinh bột ngô",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Cornstarch"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Brown Stew Chicken",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52945",
+      "name": "Gà Kung Pao",
+      "category": "Chicken",
+      "area": "Chinese",
+      "image": "https://www.themealdb.com/images/media/meals/1525872624.jpg",
+      "source": "http://allrecipes.co.uk/recipe/1773/kung-pao-chicken.aspx",
+      "ingredients": [
+        {
+          "name": "Rượu sake",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Sake"
+        },
+        {
+          "name": "Nước tương",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Soy Sauce"
+        },
+        {
+          "name": "Dầu mè",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Sesame Seed Oil"
+        },
+        {
+          "name": "Bột ngô",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Corn Flour"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Thịt gà",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Chicken"
+        },
+        {
+          "name": "Ớt bột",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Chilli Powder"
+        },
+        {
+          "name": "Giấm gạo",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Rice Vinegar"
+        },
+        {
+          "name": "Đường nâu",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Brown Sugar"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "4 Chopped",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "6 cloves",
+          "quantity": 6,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Củ năng",
+          "measure": "220g",
+          "quantity": 220,
+          "unit": "g",
+          "sourceName": "Water Chestnut"
+        },
+        {
+          "name": "Đậu phộng",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Peanuts"
+        }
+      ],
+      "originalName": "Kung Pao Chicken",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52958",
+      "name": "Bánh quy bơ đậu phộng",
+      "category": "Dessert",
+      "area": "United States",
+      "image": "https://www.themealdb.com/images/media/meals/1544384070.jpg",
+      "source": "https://tasty.co/recipe/3-ingredient-peanut-butter-cookies",
+      "ingredients": [
+        {
+          "name": "Bơ đậu phộng",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Peanut Butter"
+        },
+        {
+          "name": "Đường",
+          "measure": "1/2 cup",
+          "quantity": 0.5,
+          "unit": "cup",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg"
+        }
+      ],
+      "originalName": "Peanut Butter Cookies",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52966",
+      "name": "Bánh cốm giòn sô-cô-la caramel",
+      "category": "Dessert",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/1550442508.jpg",
+      "source": "http://www.donalskehan.com/recipes/chocolate-caramel-rice-crispy-treats/",
+      "ingredients": [
+        {
+          "name": "Kẹo thanh Mars",
+          "measure": "6 chopped",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Mars Bar"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Ngũ cốc gạo giòn",
+          "measure": "120g",
+          "quantity": 120,
+          "unit": "g",
+          "sourceName": "Rice Krispies"
+        },
+        {
+          "name": "Sô-cô-la sữa",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Milk Chocolate"
+        }
+      ],
+      "originalName": "Chocolate Caramel Crispy",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52967",
+      "name": "Bánh chiên Mandazi",
+      "category": "Breakfast",
+      "area": "Kenyan",
+      "image": "https://www.themealdb.com/images/media/meals/thazgm1555350962.jpg",
+      "source": "http://chef-raphael.com/home-made-mandazi-recipe/#more-106",
+      "ingredients": [
+        {
+          "name": "Bột mì tự nở",
+          "measure": "750g",
+          "quantity": 750,
+          "unit": "g",
+          "sourceName": "Self-raising Flour"
+        },
+        {
+          "name": "Đường",
+          "measure": "6 tablespoons",
+          "quantity": 6,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Milk"
+        }
+      ],
+      "originalName": "Home-made Mandazi",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "52970",
+      "name": "Bánh cam Tunisia",
+      "category": "Dessert",
+      "area": "Tunisian",
+      "image": "https://www.themealdb.com/images/media/meals/y4jpgq1560459207.jpg",
+      "source": "http://allrecipes.co.uk/recipe/16067/tunisian-orange-cake.aspx",
+      "ingredients": [
+        {
+          "name": "Cam",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Orange"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "75 ml",
+          "quantity": 75,
+          "unit": "ml",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "280g",
+          "quantity": 280,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        }
+      ],
+      "originalName": "Tunisian Orange Cake",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "52974",
+      "name": "Thịt cừu hầm Keleya Zaara",
+      "category": "Lamb",
+      "area": "Tunisian",
+      "image": "https://www.themealdb.com/images/media/meals/8x09hy1560460923.jpg",
+      "source": "http://allrecipes.co.uk/recipe/43723/keleya-zaara-tunisian-lamb-with-saffron.aspx",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Thịt cừu",
+          "measure": "750g",
+          "quantity": 750,
+          "unit": "g",
+          "sourceName": "Lamb"
+        },
+        {
+          "name": "Nhụy nghệ tây",
+          "measure": "1 1/2 tsp",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "sourceName": "Saffron"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 Large Chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "25 ml",
+          "quantity": 25,
+          "unit": "ml",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "30g",
+          "quantity": 30,
+          "unit": "g",
+          "sourceName": "Parsley"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Chanh vàng",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Lemon"
+        }
+      ],
+      "originalName": "Keleya Zaara",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "52981",
+      "name": "Súp đậu Hà Lan kiểu Hà Lan",
+      "category": "Side",
+      "area": "Netherlands",
+      "image": "https://www.themealdb.com/images/media/meals/9ptx0a1565090843.jpg",
+      "source": "https://www.thespruceeats.com/traditional-dutch-split-pea-soup-1129011",
+      "ingredients": [
+        {
+          "name": "Nước lọc",
+          "measure": "2L",
+          "quantity": 2,
+          "unit": "l",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Đậu Hà Lan",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Peas"
+        },
+        {
+          "name": "Thịt heo",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Pork"
+        },
+        {
+          "name": "Viên nước dùng rau",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Vegetable Stock Cube"
+        },
+        {
+          "name": "Cần tây",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cây",
+          "sourceName": "Celery"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Khoai tây",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Potatoes"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 small",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Tỏi tây",
+          "measure": "1 small",
+          "quantity": 1,
+          "unit": "cây",
+          "sourceName": "Leek"
+        },
+        {
+          "name": "Củ cần tây",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Celeriac"
+        },
+        {
+          "name": "Xúc xích",
+          "measure": "1 pound",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Sausages"
+        }
+      ],
+      "originalName": "Snert (Dutch Split Pea Soup)",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "52988",
+      "name": "Pudding Giáng sinh",
+      "category": "Dessert",
+      "area": "British",
+      "image": "https://www.themealdb.com/images/media/meals/1d85821576790598.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/classic-christmas-pudding",
+      "ingredients": [
+        {
+          "name": "Hạnh nhân",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Almonds"
+        },
+        {
+          "name": "Táo Bramley",
+          "measure": "2 large",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Bramley Apples"
+        },
+        {
+          "name": "Vỏ cam chanh mứt",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Candied Peel"
+        },
+        {
+          "name": "Nhục đậu khấu",
+          "measure": "1 whole",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Nutmeg"
+        },
+        {
+          "name": "Nho khô",
+          "measure": "1kg",
+          "quantity": 1,
+          "unit": "kg",
+          "sourceName": "Raisins"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Bột chiên xù",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Breadcrumbs"
+        },
+        {
+          "name": "Đường muscovado",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Muscovado Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "3 Large",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Rượu brandy",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Brandy"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Butter"
+        }
+      ],
+      "originalName": "Classic Christmas pudding",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53006",
+      "name": "Cà tím thịt băm nướng Moussaka",
+      "category": "Beef",
+      "area": "Greek",
+      "image": "https://www.themealdb.com/images/media/meals/ctg8jd1585563097.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/must-make-moussaka",
+      "ingredients": [
+        {
+          "name": "Thịt bò",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Beef"
+        },
+        {
+          "name": "Cà tím",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Aubergine"
+        },
+        {
+          "name": "Sữa chua Hy Lạp",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Greek Yogurt"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1 beaten",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Phô mai parmesan",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Parmesan"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Tomato"
+        },
+        {
+          "name": "Cà chua cô đặc",
+          "measure": "4 tbs",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Tomato Puree"
+        },
+        {
+          "name": "Khoai tây",
+          "measure": "350g",
+          "quantity": 350,
+          "unit": "g",
+          "sourceName": "Potatoes"
+        }
+      ],
+      "originalName": "Moussaka",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53021",
+      "name": "Bắp cải cuộn thịt Golabki",
+      "category": "Beef",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/q8sp3j1593349686.jpg",
+      "source": "https://www.allrecipes.com/recipe/234975/golabki-stuffed-cabbage-rolls/",
+      "ingredients": [
+        {
+          "name": "Bắp cải",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Cabbage"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Thịt bò xay",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Ground Beef"
+        },
+        {
+          "name": "Thịt heo xay",
+          "measure": "1/2 lb",
+          "quantity": 226.8,
+          "unit": "g",
+          "sourceName": "Ground Pork"
+        },
+        {
+          "name": "Gạo",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1/4 tsp",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Cà chua cô đặc",
+          "measure": "3 cans",
+          "quantity": 3,
+          "unit": "lon",
+          "sourceName": "Tomato Puree"
+        }
+      ],
+      "originalName": "Golabki (cabbage roll)",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53030",
+      "name": "Bánh nhiều lớp Feteer Meshaltet",
+      "category": "Side",
+      "area": "Egyptian",
+      "image": "https://www.themealdb.com/images/media/meals/9f4z6v1598734293.jpg",
+      "source": "https://amiraspantry.com/egyptian-feteer-meshaltet/",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "4 cups",
+          "quantity": 4,
+          "unit": "cup",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Muối",
+          "measure": "1/4 tsp",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Unsalted Butter"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "1/4 cup",
+          "quantity": 0.25,
+          "unit": "cup",
+          "sourceName": "Olive Oil"
+        }
+      ],
+      "originalName": "Feteer Meshaltet",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53035",
+      "name": "Khoai tây nghiền giò heo Colcannon",
+      "category": "Pork",
+      "area": "Irish",
+      "image": "https://www.themealdb.com/images/media/meals/n41ny81608588066.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/ham-hock-colcannon",
+      "ingredients": [
+        {
+          "name": "Khoai tây bở",
+          "measure": "800g",
+          "quantity": 800,
+          "unit": "g",
+          "sourceName": "Floury Potatoes"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "3 chopped",
+          "quantity": 3,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Bắp cải",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Cabbage"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "8",
+          "quantity": 8,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Kem béo double cream",
+          "measure": "100ml",
+          "quantity": 100,
+          "unit": "ml",
+          "sourceName": "Double Cream"
+        },
+        {
+          "name": "Mù tạt",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Mustard"
+        },
+        {
+          "name": "Giăm bông",
+          "measure": "180g",
+          "quantity": 180,
+          "unit": "g",
+          "sourceName": "Ham"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        }
+      ],
+      "originalName": "Ham hock colcannon",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53036",
+      "name": "Bánh khoai tây ăn sáng Boxty",
+      "category": "Pork",
+      "area": "Irish",
+      "image": "https://www.themealdb.com/images/media/meals/naqyel1608588563.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/boxty-bacon-eggs-tomatoes",
+      "ingredients": [
+        {
+          "name": "Khoai tây",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Potatoes"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "1  bunch",
+          "quantity": 1,
+          "unit": "bó",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Lòng trắng trứng",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg White"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Muối nở",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Bicarbonate Of Soda"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Cà chua bi",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "quả",
+          "sourceName": "Cherry Tomatoes"
+        },
+        {
+          "name": "Thịt xông khói",
+          "measure": "12",
+          "quantity": 12,
+          "unit": "cái",
+          "sourceName": "Bacon"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "quả",
+          "sourceName": "Egg"
+        }
+      ],
+      "originalName": "Boxty Breakfast",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53050",
+      "name": "Gà nướng sốt dừa Ayam Percik",
+      "category": "Chicken",
+      "area": "Malaysian",
+      "image": "https://www.themealdb.com/images/media/meals/020z181619788503.jpg",
+      "source": "http://www.curiousnut.com/roasted-spiced-chicken-ayam-percik/",
+      "ingredients": [
+        {
+          "name": "Đùi gà",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Chicken Thighs"
+        },
+        {
+          "name": "Hành tím",
+          "measure": "16",
+          "quantity": 16,
+          "unit": "cái",
+          "sourceName": "Challots"
+        },
+        {
+          "name": "Gừng",
+          "measure": "1 1/2",
+          "quantity": 1.5,
+          "unit": "củ",
+          "sourceName": "Ginger"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Ớt bột cayenne",
+          "measure": "8",
+          "quantity": 8,
+          "unit": "quả",
+          "sourceName": "Cayenne Pepper"
+        },
+        {
+          "name": "Nghệ",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Turmeric"
+        },
+        {
+          "name": "Bột thì là Ai Cập",
+          "measure": "1 1/2",
+          "quantity": 1.5,
+          "unit": "cái",
+          "sourceName": "Cumin"
+        },
+        {
+          "name": "Ngò rí",
+          "measure": "1 1/2",
+          "quantity": 1.5,
+          "unit": "cái",
+          "sourceName": "Coriander"
+        },
+        {
+          "name": "Thì là tây",
+          "measure": "1 1/2",
+          "quantity": 1.5,
+          "unit": "cái",
+          "sourceName": "Fennel"
+        },
+        {
+          "name": "Cốt me",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Tamarind Paste"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "1 can",
+          "quantity": 1,
+          "unit": "lon",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Water"
+        }
+      ],
+      "originalName": "Ayam Percik",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53053",
+      "name": "Bò hầm Rendang",
+      "category": "Beef",
+      "area": "Malaysian",
+      "image": "https://www.themealdb.com/images/media/meals/bc8v651619789840.jpg",
+      "source": "https://rasamalaysia.com/beef-rendang-recipe-rendang-daging/",
+      "ingredients": [
+        {
+          "name": "Thịt bò",
+          "measure": "1lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Beef"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "5 tbs",
+          "quantity": 5,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Quế thanh",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Cinnamon Stick"
+        },
+        {
+          "name": "Đinh hương",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Cloves"
+        },
+        {
+          "name": "Hoa hồi",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Star Anise"
+        },
+        {
+          "name": "Bạch đậu khấu",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Cardamom"
+        },
+        {
+          "name": "Kem dừa",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Coconut Cream"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Cốt me",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Tamarind Paste"
+        },
+        {
+          "name": "Chanh",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "quả",
+          "sourceName": "Lime"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tbs",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Hành tím",
+          "measure": "5",
+          "quantity": 5,
+          "unit": "cái",
+          "sourceName": "Challots"
+        }
+      ],
+      "originalName": "Beef Rendang",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53054",
+      "name": "Bánh nếp dừa Seri Muka",
+      "category": "Dessert",
+      "area": "Malaysian",
+      "image": "https://www.themealdb.com/images/media/meals/6ut2og1619790195.jpg",
+      "source": "https://makan.ch/recipe/kuih-seri-muka/",
+      "ingredients": [
+        {
+          "name": "Gạo",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "100ml",
+          "quantity": 100,
+          "unit": "ml",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Bột ngô",
+          "measure": "5 tbs",
+          "quantity": 5,
+          "unit": "tbsp",
+          "sourceName": "Corn Flour"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Kem dừa",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "Coconut Cream"
+        },
+        {
+          "name": "Đường",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Seri muka kuih",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53057",
+      "name": "Thịt hầm Goulash Croatia",
+      "category": "Beef",
+      "area": "Croatian",
+      "image": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
+      "source": "https://www.chasingthedonkey.com/croatian-recipes-traditional-croatian-goulash/",
+      "ingredients": [
+        {
+          "name": "Thịt bò",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Beef"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Onions"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Vang đỏ",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "Red Wine"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "2 Litres",
+          "quantity": 2,
+          "unit": "l",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Mù tạt",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Mustard"
+        },
+        {
+          "name": "Muối",
+          "measure": "1tbsp",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tiêu",
+          "measure": "1/2 tsp",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Pepper"
+        },
+        {
+          "name": "Ớt bột paprika",
+          "measure": "1/2 tsp",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Paprika"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Traditional Croatian Goulash",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53073",
+      "name": "Cà tím sốt Adobo",
+      "category": "Vegetarian",
+      "area": "Filipino",
+      "image": "https://www.themealdb.com/images/media/meals/y7h0lq1683208991.jpg",
+      "source": "https://salu-salo.com/eggplant-adobo/",
+      "ingredients": [
+        {
+          "name": "Cà tím",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Egg Plants"
+        },
+        {
+          "name": "Đường",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tiêu",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Pepper"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 whole",
+          "quantity": 1,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Thịt heo xay",
+          "measure": "4 oz",
+          "quantity": 113.4,
+          "unit": "g",
+          "sourceName": "Ground Pork"
+        },
+        {
+          "name": "Giấm gạo",
+          "measure": "3 tbs",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Rice Vinegar"
+        },
+        {
+          "name": "Nước tương",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Soy Sauce"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        }
+      ],
+      "originalName": "Eggplant Adobo",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53075",
+      "name": "Trứng chiên cà tím Tortang Talong",
+      "category": "Vegetarian",
+      "area": "Filipino",
+      "image": "https://www.themealdb.com/images/media/meals/va668f1683209318.jpg",
+      "source": "https://www.sainsburysmagazine.co.uk/recipes/mains/tortang-talong",
+      "ingredients": [
+        {
+          "name": "Cà tím",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Egg Plants"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "4 tsp",
+          "quantity": 4,
+          "unit": "tsp",
+          "sourceName": "Olive Oil"
+        }
+      ],
+      "originalName": "Tortang Talong",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53079",
+      "name": "Súp cá Ukha",
+      "category": "Seafood",
+      "area": "Russian",
+      "image": "https://www.themealdb.com/images/media/meals/7n8su21699013057.jpg",
+      "source": "https://www.curiouscuisiniere.com/ukha-russian-fish-soup/",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tbs",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2 medium",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Nước dùng cá",
+          "measure": "3 cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "Fish Stock"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "3 cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Khoai tây",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Potatoes"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Cá tuyết",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Cod"
+        },
+        {
+          "name": "Cá hồi",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Salmon"
+        }
+      ],
+      "originalName": "Fish Soup (Ukha)",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53099",
+      "name": "Burger kiểu Úc",
+      "category": "Beef",
+      "area": "Australian",
+      "image": "https://www.themealdb.com/images/media/meals/44bzep1761848278.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/aussie-burgers",
+      "ingredients": [
+        {
+          "name": "Thịt bò nạc xay",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Lean Minced Steak"
+        },
+        {
+          "name": "Củ dền chín",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Cooked Beetroot"
+        },
+        {
+          "name": "Bánh mì naan",
+          "measure": "2 small",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Naan Bread"
+        },
+        {
+          "name": "Rau rocket",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Rocket"
+        },
+        {
+          "name": "Sốt kem chua hẹ",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Soured cream and chive dip"
+        }
+      ],
+      "originalName": "Aussie Burgers",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53100",
+      "name": "Bánh hạnh nhân việt quất chanh",
+      "category": "Dessert",
+      "area": "Australian",
+      "image": "https://www.themealdb.com/images/media/meals/e756bf1761848342.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/blueberry-lemon-friands",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Unsalted Butter"
+        },
+        {
+          "name": "Đường bột",
+          "measure": "125g",
+          "quantity": 125,
+          "unit": "g",
+          "sourceName": "Icing Sugar"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Hạnh nhân",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Almonds"
+        },
+        {
+          "name": "Lòng trắng trứng",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Egg White"
+        },
+        {
+          "name": "Chanh vàng",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Unwaxed Lemon"
+        },
+        {
+          "name": "Dâu tằm đen",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Blackberries"
+        }
+      ],
+      "originalName": "Blueberry & lemon friands",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53114",
+      "name": "Bột ngô nấu Ugali",
+      "category": "Breakfast",
+      "area": "Kenyan",
+      "image": "https://www.themealdb.com/images/media/meals/smoa3h1762341142.jpg",
+      "source": "https://tasteoftheplace.com/ugali-kenyan-cornmeal/",
+      "ingredients": [
+        {
+          "name": "Nước lọc",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Bột ngô trắng",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "White Cornmeal"
+        }
+      ],
+      "originalName": "Ugali – Kenyan cornmeal",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53115",
+      "name": "Hành tây đỏ ngâm chua",
+      "category": "Vegan",
+      "area": "Norway",
+      "image": "https://www.themealdb.com/images/media/meals/ppodrp1762325183.jpg",
+      "source": "https://www.bbc.co.uk/food/recipes/red_onion_pickle_98165",
+      "ingredients": [
+        {
+          "name": "Hành tây đỏ",
+          "measure": "3 Large",
+          "quantity": 3,
+          "unit": "củ",
+          "sourceName": "Red Onions"
+        },
+        {
+          "name": "Muối biển",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Sea Salt"
+        },
+        {
+          "name": "Giấm táo",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "Cider Vinegar"
+        },
+        {
+          "name": "Đường cát",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Granulated Sugar"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Bay Leaves"
+        }
+      ],
+      "originalName": "Red onion pickle",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53122",
+      "name": "Súp cá kem Na Uy",
+      "category": "Seafood",
+      "area": "Norway",
+      "image": "https://www.themealdb.com/images/media/meals/raqjbj1762773035.jpg",
+      "source": "https://scandinaviancookbook.com/fiskesuppe-creamy-norwegian-fish-soup/",
+      "ingredients": [
+        {
+          "name": "Phi lê cá",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Fish fillet"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 clove",
+          "quantity": 1,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Khoai tây",
+          "measure": "2 medium",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Potatoes"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Tỏi tây",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cây",
+          "sourceName": "Leek"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "5 tablespoons",
+          "quantity": 5,
+          "unit": "tbsp",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Nước dùng cá",
+          "measure": "4 cups",
+          "quantity": 4,
+          "unit": "cup",
+          "sourceName": "Fish Stock"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Kem chua creme fraiche",
+          "measure": "1 1/4 cup",
+          "quantity": 1.25,
+          "unit": "cup",
+          "sourceName": "Creme Fraiche"
+        },
+        {
+          "name": "Tôm",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Shrimp"
+        },
+        {
+          "name": "Hẹ",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Chives"
+        }
+      ],
+      "originalName": "Fiskesuppe (Creamy Norwegian Fish Soup)",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53137",
+      "name": "Sữa caramel Dulce de Leche",
+      "category": "Dessert",
+      "area": "Argentina",
+      "image": "https://www.themealdb.com/images/media/meals/jyjlhj1763075323.jpg",
+      "source": "https://www.munchery.com/blog/the-ten-iconic-dishes-of-argentina-and-how-to-cook-them-at-home/",
+      "ingredients": [
+        {
+          "name": "Sữa tươi",
+          "measure": "1 Litre",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Đường",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1/4 tsp",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 teaspoon",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        }
+      ],
+      "originalName": "Dulce de Leche",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53144",
+      "name": "Tôm xào tỏi kiểu Tây Ban Nha",
+      "category": "Seafood",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/ze8uwg1763196123.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/gambas-al-ajillo",
+      "ingredients": [
+        {
+          "name": "Tôm lớn sống",
+          "measure": "12",
+          "quantity": 12,
+          "unit": "cái",
+          "sourceName": "Raw King Prawns"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "100 ml",
+          "quantity": 100,
+          "unit": "ml",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Ớt bột cayenne",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Cayenne Pepper"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "1 tablespoon chopped",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Parsley"
+        }
+      ],
+      "originalName": "Gambas al ajillo",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53145",
+      "name": "Bánh croquette giăm bông và tỏi rừng",
+      "category": "Pork",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/zc9cwz1763196177.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/jamon-wild-garlic-croquetas",
+      "ingredients": [
+        {
+          "name": "Lá tỏi rừng",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Wild Garlic Leaves"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "350g",
+          "quantity": 350,
+          "unit": "g",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "45g",
+          "quantity": 45,
+          "unit": "g",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "65g",
+          "quantity": 65,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Phô mai manchego",
+          "measure": "35g",
+          "quantity": 35,
+          "unit": "g",
+          "sourceName": "manchego"
+        },
+        {
+          "name": "Giăm bông Iberico",
+          "measure": "80g",
+          "quantity": 80,
+          "unit": "g",
+          "sourceName": "jamón ibérico"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Bột chiên xù",
+          "measure": "75g",
+          "quantity": 75,
+          "unit": "g",
+          "sourceName": "Breadcrumbs"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "1 L",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Jamon & wild garlic croquetas",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53147",
+      "name": "Cơm tôm mực kiểu Tây Ban Nha",
+      "category": "Seafood",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/jc6oub1763196663.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/arroz-con-gambas-y-calamar",
+      "ingredients": [
+        {
+          "name": "Tôm lớn sống",
+          "measure": "24",
+          "quantity": 24,
+          "unit": "cái",
+          "sourceName": "Raw King Prawns"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tbsp",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 small",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Nhụy nghệ tây",
+          "measure": "1 pinch",
+          "quantity": 1,
+          "unit": "nhúm",
+          "sourceName": "Saffron"
+        },
+        {
+          "name": "Gạo paella",
+          "measure": "450g",
+          "quantity": 450,
+          "unit": "g",
+          "sourceName": "Paella Rice"
+        },
+        {
+          "name": "Cà chua cô đặc",
+          "measure": "2 teaspoons",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Tomato Puree"
+        },
+        {
+          "name": "Vang trắng",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "White Wine"
+        },
+        {
+          "name": "Nước dùng hải sản",
+          "measure": "650ml",
+          "quantity": 650,
+          "unit": "ml",
+          "sourceName": "Seafood stock"
+        },
+        {
+          "name": "Mực",
+          "measure": "3 Medium",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Squid"
+        }
+      ],
+      "originalName": "Arroz con gambas y calamar",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53150",
+      "name": "Ớt Padron áp chảo",
+      "category": "Vegan",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/0ljvc51763248075.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/padron-peppers",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Ớt Padron",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Padron peppers"
+        }
+      ],
+      "originalName": "Padron peppers",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53157",
+      "name": "Salad xúc xích chorizo và trứng",
+      "category": "Pork",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/v8eaed1763257313.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/chorizo-soft-boiled-egg-salad",
+      "ingredients": [
+        {
+          "name": "Khoai tây non",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Baby New Potatoes"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Đậu que",
+          "measure": "225g",
+          "quantity": 225,
+          "unit": "g",
+          "sourceName": "Green Beans"
+        },
+        {
+          "name": "Xúc xích chorizo",
+          "measure": "225g",
+          "quantity": 225,
+          "unit": "g",
+          "sourceName": "Chorizo"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Giấm sherry",
+          "measure": "2 tbsp",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Sherry vinegar"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "2 tbsp chopped",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Parsley"
+        }
+      ],
+      "originalName": "Chorizo & soft-boiled egg salad",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53167",
+      "name": "Cơm hải sản",
+      "category": "Seafood",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/5r5rvx1763287943.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/easiest-ever-paella",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tbsp",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Tỏi tây",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "cây",
+          "sourceName": "Leek"
+        },
+        {
+          "name": "Xúc xích chorizo",
+          "measure": "110g",
+          "quantity": 110,
+          "unit": "g",
+          "sourceName": "Chorizo"
+        },
+        {
+          "name": "Nghệ",
+          "measure": "1 teaspoon",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Turmeric"
+        },
+        {
+          "name": "Gạo",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Nước dùng cá",
+          "measure": "1 L",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Fish Stock"
+        },
+        {
+          "name": "Đậu Hà Lan",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Peas"
+        },
+        {
+          "name": "Hải sản hỗn hợp đông lạnh",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Frozen Seafood mix"
+        }
+      ],
+      "originalName": "Seafood rice",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53169",
+      "name": "Súp hạnh nhân lạnh Ajo Blanco",
+      "category": "Starter",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/5jdtie1763289302.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/ajo-blanco",
+      "ingredients": [
+        {
+          "name": "Bánh mì trắng",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "White bread"
+        },
+        {
+          "name": "Hạnh nhân",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Almonds"
+        },
+        {
+          "name": "Dầu ô liu nguyên chất",
+          "measure": "50 ml",
+          "quantity": 50,
+          "unit": "ml",
+          "sourceName": "Extra Virgin Olive Oil"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "tép",
+          "sourceName": "Garlic Clove"
+        },
+        {
+          "name": "Giấm vang đỏ",
+          "measure": "1 ½ tbsp",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "sourceName": "Red Wine Vinegar"
+        }
+      ],
+      "originalName": "Ajo blanco",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53171",
+      "name": "Trứng chiên cá tuyết muối",
+      "category": "Seafood",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/njj1681763297231.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/salt-cod-tortilla",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "4 tbsp",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 Large Chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Khoai tây Jersey Royal",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Jersey Royal Potatoes"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves chopped",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "8",
+          "quantity": 8,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "2 1/2 Tbs",
+          "quantity": 2.5,
+          "unit": "tbsp",
+          "sourceName": "Parsley"
+        },
+        {
+          "name": "Cá tuyết muối",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Salt Cod"
+        }
+      ],
+      "originalName": "Salt cod tortilla",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53177",
+      "name": "Mì spaghetti kiểu Tây Ban Nha",
+      "category": "Pork",
+      "area": "Spanish",
+      "image": "https://www.themealdb.com/images/media/meals/vpcqn01763335688.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/spaghetti-spanish-flavours",
+      "ingredients": [
+        {
+          "name": "Xúc xích chorizo",
+          "measure": "80g",
+          "quantity": 80,
+          "unit": "g",
+          "sourceName": "Chorizo"
+        },
+        {
+          "name": "Mì spaghetti",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Spaghetti"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "20g",
+          "quantity": 20,
+          "unit": "g",
+          "sourceName": "Parsley"
+        },
+        {
+          "name": "Ớt chuông đỏ",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Red Pepper"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tbsp",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Phô mai parmesan",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Parmesan Cheese"
+        }
+      ],
+      "originalName": "Spaghetti with Spanish flavours",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53195",
+      "name": "Mì nước cà ri Thái",
+      "category": "Seafood",
+      "area": "Thai",
+      "image": "https://www.themealdb.com/images/media/meals/118oj61763423896.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/thai-curry-noodle-soup",
+      "ingredients": [
+        {
+          "name": "Dầu thực vật",
+          "measure": "1 teaspoon",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Sốt cà ri xanh Thái",
+          "measure": "1 tbsp",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Thai Green Curry Paste"
+        },
+        {
+          "name": "Rau củ xào hỗn hợp",
+          "measure": "220g",
+          "quantity": 220,
+          "unit": "g",
+          "sourceName": "Stir-fry Vegetables"
+        },
+        {
+          "name": "Tôm lớn sống",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Raw King Prawns"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Nước dùng rau",
+          "measure": "225ml",
+          "quantity": 225,
+          "unit": "ml",
+          "sourceName": "Vegetable Stock"
+        },
+        {
+          "name": "Mì udon",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Udon Noodles"
+        },
+        {
+          "name": "Ngò rí",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Coriander"
+        },
+        {
+          "name": "Húng quế",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Basil"
+        },
+        {
+          "name": "Ớt đỏ",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Red Chilli"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        }
+      ],
+      "originalName": "Thai curry noodle soup",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53196",
+      "name": "Canh tôm chua cay Tom Yum",
+      "category": "Seafood",
+      "area": "Thai",
+      "image": "https://www.themealdb.com/images/media/meals/9c5nlx1763424766.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/tom-yum-hot-sour-soup-prawns",
+      "ingredients": [
+        {
+          "name": "Nước dùng gà",
+          "measure": "700ml",
+          "quantity": 700,
+          "unit": "ml",
+          "sourceName": "Chicken Stock"
+        },
+        {
+          "name": "Sả",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Lemongrass"
+        },
+        {
+          "name": "Riềng",
+          "measure": "5 Slices",
+          "quantity": 5,
+          "unit": "lát",
+          "sourceName": "Galangal"
+        },
+        {
+          "name": "Ngò rí",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Coriander"
+        },
+        {
+          "name": "Lá chanh Thái",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "makrut lime leaves"
+        },
+        {
+          "name": "Tôm lớn",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "King Prawns"
+        },
+        {
+          "name": "Nước mắm",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Fish Sauce"
+        },
+        {
+          "name": "Ớt xanh",
+          "measure": "6 small",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Green Chilli"
+        },
+        {
+          "name": "Nước chanh",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Lime juice"
+        }
+      ],
+      "originalName": "Tom yum (hot & sour) soup with prawns",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53221",
+      "name": "Bánh quy Mamoul",
+      "category": "Dessert",
+      "area": "Saudi Arabian",
+      "image": "https://www.themealdb.com/images/media/meals/35kejr1763599712.jpg",
+      "source": "https://cookpad.com/eng/recipes/16901544?ref=search&search_term=saudi+arabia",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Bột semolina",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Semolina"
+        },
+        {
+          "name": "Dầu hướng dương",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Sunflower Oil"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Unsalted Butter"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "50 ml",
+          "quantity": 50,
+          "unit": "ml",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Đường bột",
+          "measure": "60g",
+          "quantity": 60,
+          "unit": "g",
+          "sourceName": "Icing Sugar"
+        }
+      ],
+      "originalName": "Mamoul (Eid biscuits)",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53223",
+      "name": "Bánh nhồi thịt Mutabbaq",
+      "category": "Miscellaneous",
+      "area": "Saudi Arabian",
+      "image": "https://www.themealdb.com/images/media/meals/i5o2b61763739053.jpg",
+      "source": "https://cookpad.com/eng/recipes/14701273?ref=search&search_term=saudi+arabia",
+      "ingredients": [
+        {
+          "name": "Nhân trái cây khô mincemeat",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Mincemeat"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1.5 tbs minced",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Gừng",
+          "measure": "1.5 tbs minced",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "sourceName": "Ginger"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Tomato"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Vỏ bánh filo",
+          "measure": "12",
+          "quantity": 12,
+          "unit": "cái",
+          "sourceName": "Filo Pastry"
+        },
+        {
+          "name": "Bơ đun chảy",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Melted Butter"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Ớt bột paprika",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Paprika"
+        },
+        {
+          "name": "Bột thì là Ai Cập",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Cumin"
+        },
+        {
+          "name": "Tiêu Jamaica",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Allspice"
+        },
+        {
+          "name": "Nghệ",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Turmeric"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Mutabbaq",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53239",
+      "name": "Salad tôm sốt cay Bang Bang",
+      "category": "Seafood",
+      "area": "Vietnamese",
+      "image": "https://www.themealdb.com/images/media/meals/4xcfai1763765676.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/bang-bang-prawn-salad",
+      "ingredients": [
+        {
+          "name": "Bún gạo",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Rice Noodles"
+        },
+        {
+          "name": "Bơ đậu phộng",
+          "measure": "3 tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Peanut Butter"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Tương ớt ngọt",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "sweet chilli sauce"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "3 sliced thinly",
+          "quantity": 3,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Dưa leo",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Cucumber"
+        },
+        {
+          "name": "Giá đỗ",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Bean Sprouts"
+        },
+        {
+          "name": "Tôm",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Prawns"
+        }
+      ],
+      "originalName": "Bang bang prawn salad",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53248",
+      "name": "Cuốn cá hồi và mì",
+      "category": "Seafood",
+      "area": "Vietnamese",
+      "image": "https://www.themealdb.com/images/media/meals/prrirc1763781360.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/salmon-noodle-wraps",
+      "ingredients": [
+        {
+          "name": "Bún gạo",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Rice Noodles"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "3 sliced thinly",
+          "quantity": 3,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Đậu Hà Lan non",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Petit Pois"
+        },
+        {
+          "name": "Ớt",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Chilli"
+        },
+        {
+          "name": "Ngò rí",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Coriander"
+        },
+        {
+          "name": "Chanh",
+          "measure": "85g",
+          "quantity": 85,
+          "unit": "g",
+          "sourceName": "Lime"
+        },
+        {
+          "name": "Cá hồi",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Salmon"
+        }
+      ],
+      "originalName": "Salmon noodle wraps",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53252",
+      "name": "Cơm sợi mì kiểu Thổ Nhĩ Kỳ",
+      "category": "Miscellaneous",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/xw1ruy1763786501.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/turkish-rice-vermicelli-rice",
+      "ingredients": [
+        {
+          "name": "Gạo",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Mì vermicelli",
+          "measure": "70g",
+          "quantity": 70,
+          "unit": "g",
+          "sourceName": "Vermicelli Pasta"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "30g",
+          "quantity": 30,
+          "unit": "g",
+          "sourceName": "Unsalted Butter"
+        },
+        {
+          "name": "Nước dùng gà",
+          "measure": "600ml",
+          "quantity": 600,
+          "unit": "ml",
+          "sourceName": "Chicken Stock"
+        }
+      ],
+      "originalName": "Turkish rice (vermicelli rice)",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53254",
+      "name": "Rau củ băm sốt cay Ezme",
+      "category": "Vegetarian",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/pb6mj11763788331.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/ezme",
+      "ingredients": [
+        {
+          "name": "Cà chua",
+          "measure": "3 Large",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Tomato"
+        },
+        {
+          "name": "Ớt Romano",
+          "measure": "1 medium",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Romano Pepper"
+        },
+        {
+          "name": "Ớt xanh",
+          "measure": "1 medium",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Green Chilli"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 small",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves minced",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Parsley"
+        },
+        {
+          "name": "Sốt ớt đỏ",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Red Pepper Paste"
+        },
+        {
+          "name": "Cà chua cô đặc",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Tomato Puree"
+        },
+        {
+          "name": "Mật lựu",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Pomegranate Molasses"
+        },
+        {
+          "name": "Ớt Aleppo",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Pul Biber"
+        },
+        {
+          "name": "Gia vị sumac",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Sumac"
+        },
+        {
+          "name": "Bạc hà khô",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Dried Mint"
+        },
+        {
+          "name": "Dầu ô liu nguyên chất",
+          "measure": "60 ml",
+          "quantity": 60,
+          "unit": "ml",
+          "sourceName": "Extra Virgin Olive Oil"
+        }
+      ],
+      "originalName": "Ezme",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53256",
+      "name": "Dưa leo sữa chua Cacik",
+      "category": "Side",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/16zbeu1763789342.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/cacik",
+      "ingredients": [
+        {
+          "name": "Sữa chua không đường",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Natural Yoghurt"
+        },
+        {
+          "name": "Nước chanh vàng",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Lemon Juice"
+        },
+        {
+          "name": "Dầu ô liu nguyên chất",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Extra Virgin Olive Oil"
+        },
+        {
+          "name": "Bạc hà khô",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Dried Mint"
+        },
+        {
+          "name": "Dưa leo",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Cucumber"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves minced",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        }
+      ],
+      "originalName": "Cacik",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53258",
+      "name": "Bánh cuốn thịt cừu thì là và rau",
+      "category": "Lamb",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/jyylmo1763790808.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/hot-cumin-lamb-wrap-crunchy-slaw-spicy-mayo",
+      "ingredients": [
+        {
+          "name": "Đùi cừu",
+          "measure": "4 small",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Lamb Leg"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Bột thì là Ai Cập",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Ground Cumin"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Giấm vang trắng",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "White Wine Vinegar"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "2 sliced",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Bắp cải trắng",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "White Cabbage"
+        },
+        {
+          "name": "Ớt ngọt Peppadew",
+          "measure": "5",
+          "quantity": 5,
+          "unit": "quả",
+          "sourceName": "Sweet Peppadew Peppers"
+        },
+        {
+          "name": "Sốt mayonnaise",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Mayonnaise"
+        },
+        {
+          "name": "Bánh mì pita",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Pita Bread"
+        }
+      ],
+      "originalName": "Hot cumin lamb wrap with crunchy slaw & spicy mayo",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53262",
+      "name": "Thịt cừu nướng Adana Kebab",
+      "category": "Lamb",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/04axct1763793018.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/adana-kebab",
+      "ingredients": [
+        {
+          "name": "Ớt Romano",
+          "measure": "2 large",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Romano Pepper"
+        },
+        {
+          "name": "Thịt cừu xay",
+          "measure": "800g",
+          "quantity": 800,
+          "unit": "g",
+          "sourceName": "Lamb Mince"
+        },
+        {
+          "name": "Sốt ớt đỏ",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Red Pepper Paste"
+        },
+        {
+          "name": "Ớt Aleppo",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Pul Biber"
+        },
+        {
+          "name": "Dầu hướng dương",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Sunflower Oil"
+        }
+      ],
+      "originalName": "Adana kebab",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53272",
+      "name": "Bánh mì dẹt áp chảo",
+      "category": "Side",
+      "area": "Turkish",
+      "image": "https://www.themealdb.com/images/media/meals/8825lo1763815264.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/griddled-flatbreads",
+      "ingredients": [
+        {
+          "name": "Bột mì nguyên cám",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Strong Wholemeal Flour"
+        },
+        {
+          "name": "Bột mì làm bánh mì",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Strong white bread flour"
+        },
+        {
+          "name": "Men nở",
+          "measure": "15g",
+          "quantity": 15,
+          "unit": "g",
+          "sourceName": "Yeast"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        }
+      ],
+      "originalName": "Griddled flatbreads",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53282",
+      "name": "Cà rốt kiểu Algeria",
+      "category": "Side",
+      "area": "Algerian",
+      "image": "https://www.themealdb.com/images/media/meals/o2cd4r1764113576.jpg",
+      "source": "https://www.allrecipes.com/recipe/99244/algerian-carrots/",
+      "ingredients": [
+        {
+          "name": "Nước lọc",
+          "measure": "1 1/2 cup",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Cà rốt",
+          "measure": "2 Lbs",
+          "quantity": 907.18,
+          "unit": "g",
+          "sourceName": "Carrots"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "5 tablespoons",
+          "quantity": 5,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1/2 teaspoon",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Bột quế",
+          "measure": "1/2 teaspoon",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Ground Cinnamon"
+        },
+        {
+          "name": "Bột thì là Ai Cập",
+          "measure": "1/2 teaspoon",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Ground Cumin"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "3 Cloves Crushed",
+          "quantity": 3,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Húng tây",
+          "measure": "1/2 teaspoon",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Thyme"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Nước chanh vàng",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Lemon Juice"
+        }
+      ],
+      "originalName": "Algerian Carrots",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53293",
+      "name": "Bánh hạt dẻ cười",
+      "category": "Dessert",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/xvgpng1764121726.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/pistachio-cake",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Hạt dẻ cười",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Pistachio"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "80g",
+          "quantity": 80,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "225g",
+          "quantity": 225,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Đường bột",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Icing Sugar"
+        },
+        {
+          "name": "Phô mai mascarpone",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Mascarpone"
+        },
+        {
+          "name": "Kem béo double cream",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "Double Cream"
+        },
+        {
+          "name": "Bơ hạt dẻ cười",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Pistachio Paste"
+        },
+        {
+          "name": "Mâm xôi",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Raspberries"
+        },
+        {
+          "name": "Chanh",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Unwaxed Lime"
+        }
+      ],
+      "originalName": "Pistachio cake",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53297",
+      "name": "Salad lựu",
+      "category": "Vegetarian",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/fqpqml1764359125.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/pomegranate-salad",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "60 ml",
+          "quantity": 60,
+          "unit": "ml",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Nước chanh vàng",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Lemon Juice"
+        },
+        {
+          "name": "Mật ong",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Honey"
+        },
+        {
+          "name": "Húng tây",
+          "measure": "2 sprigs",
+          "quantity": 2,
+          "unit": "nhánh",
+          "sourceName": "Thyme"
+        },
+        {
+          "name": "Xà lách non",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Baby Lettuce Leaves"
+        },
+        {
+          "name": "Cà chua bi",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Cherry Tomatoes"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "3 chopped",
+          "quantity": 3,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Ớt đỏ",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Red Chilli"
+        },
+        {
+          "name": "Lựu",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Pomegranate"
+        },
+        {
+          "name": "Phô mai feta",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Feta"
+        }
+      ],
+      "originalName": "Pomegranate salad",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53300",
+      "name": "Thịt hầm bắp cải Bigos",
+      "category": "Beef",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/fl4brj1764361323.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/bigos",
+      "ingredients": [
+        {
+          "name": "Bắp cải trắng",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "White Cabbage"
+        },
+        {
+          "name": "Nước dùng bò",
+          "measure": "250ml",
+          "quantity": 250,
+          "unit": "ml",
+          "sourceName": "Beef Stock"
+        },
+        {
+          "name": "Nấm",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Mushrooms"
+        },
+        {
+          "name": "Mỡ heo",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Lard"
+        },
+        {
+          "name": "Xúc xích Đức",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "German Sausages"
+        },
+        {
+          "name": "Thịt xông khói",
+          "measure": "250g",
+          "quantity": 250,
+          "unit": "g",
+          "sourceName": "Bacon"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Thịt bò",
+          "measure": "750g",
+          "quantity": 750,
+          "unit": "g",
+          "sourceName": "Beef"
+        },
+        {
+          "name": "Mận khô",
+          "measure": "200g",
+          "quantity": 200,
+          "unit": "g",
+          "sourceName": "Prunes"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Bay Leaf"
+        },
+        {
+          "name": "Đinh hương",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "cái",
+          "sourceName": "Cloves"
+        },
+        {
+          "name": "Tiêu hạt",
+          "measure": "12",
+          "quantity": 12,
+          "unit": "quả",
+          "sourceName": "Peppercorns"
+        },
+        {
+          "name": "Quả bách xù",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Juniper Berries"
+        },
+        {
+          "name": "Hạt tiêu Jamaica",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Allspice Berries"
+        },
+        {
+          "name": "Vang đỏ",
+          "measure": "90 ml",
+          "quantity": 90,
+          "unit": "ml",
+          "sourceName": "Red Wine"
+        },
+        {
+          "name": "Cà chua cô đặc",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Tomato Puree"
+        }
+      ],
+      "originalName": "Bigos (Polish hunter's stew)",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53301",
+      "name": "Thịt heo hầm bắp cải chua",
+      "category": "Pork",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/cyuhwp1764362103.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/pork-sauerkraut-goulash",
+      "ingredients": [
+        {
+          "name": "Mỡ heo",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Lard"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "4 Chopped",
+          "quantity": 4,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Hạt thì là Ai Cập",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Cumin Seeds"
+        },
+        {
+          "name": "Nạc vai heo",
+          "measure": "800g",
+          "quantity": 800,
+          "unit": "g",
+          "sourceName": "Pork Shoulder"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "4 Cloves Crushed",
+          "quantity": 4,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Ớt bột paprika",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Paprika"
+        },
+        {
+          "name": "Nước dùng bò",
+          "measure": "1 1/2 L",
+          "quantity": 1.5,
+          "unit": "l",
+          "sourceName": "Beef Stock"
+        },
+        {
+          "name": "Lá nguyệt quế",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Bay Leaves"
+        },
+        {
+          "name": "Bắp cải muối chua",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "White Sauerkraut"
+        },
+        {
+          "name": "Kem whipping",
+          "measure": "200ml",
+          "quantity": 200,
+          "unit": "ml",
+          "sourceName": "Whipping Cream"
+        },
+        {
+          "name": "Kem chua",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Sour Cream"
+        }
+      ],
+      "originalName": "Pork & sauerkraut goulash",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53304",
+      "name": "Bánh bundt nhỏ",
+      "category": "Dessert",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/tzt3it1764363293.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/mini-bundt-cakes",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "150g",
+          "quantity": 150,
+          "unit": "g",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "175g",
+          "quantity": 175,
+          "unit": "g",
+          "sourceName": "Plain Flour"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "125g",
+          "quantity": 125,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Bột cacao",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Cocoa Powder"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Đường bột",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Icing Sugar"
+        }
+      ],
+      "originalName": "Mini bundt cakes",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53305",
+      "name": "Bắp cải cuộn thịt hầm",
+      "category": "Vegetarian",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/z267f71764364072.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/braised-stuffed-cabbage",
+      "ingredients": [
+        {
+          "name": "Lá bắp cải",
+          "measure": "6 large",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Cabbage Leaves"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Hương thảo",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Rosemary"
+        },
+        {
+          "name": "Cần tây",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "cây",
+          "sourceName": "Celery"
+        },
+        {
+          "name": "Gạo basmati",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Basmati Rice"
+        },
+        {
+          "name": "Hạt dẻ chín",
+          "measure": "140g",
+          "quantity": 140,
+          "unit": "g",
+          "sourceName": "Cooked Chestnut"
+        },
+        {
+          "name": "Nam việt quất",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Cranberry"
+        },
+        {
+          "name": "Nước dùng rau",
+          "measure": "300ml",
+          "quantity": 300,
+          "unit": "ml",
+          "sourceName": "Vegetable Stock"
+        },
+        {
+          "name": "Giấm balsamic",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Balsamic Vinegar"
+        },
+        {
+          "name": "Mật ong",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Clear Honey"
+        }
+      ],
+      "originalName": "Braised stuffed cabbage",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53307",
+      "name": "Củ dền và bắp cải đỏ muối chua",
+      "category": "Vegetarian",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/ra2k8a1764365055.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/beetroot-red-cabbage-sauerkraut",
+      "ingredients": [
+        {
+          "name": "Củ dền",
+          "measure": "320g",
+          "quantity": 320,
+          "unit": "g",
+          "sourceName": "Beetroot"
+        },
+        {
+          "name": "Bắp cải đỏ",
+          "measure": "450g",
+          "quantity": 450,
+          "unit": "g",
+          "sourceName": "Red Cabbage"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 small",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Hạt caraway",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Caraway Seed"
+        },
+        {
+          "name": "Muối biển",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sea Salt"
+        }
+      ],
+      "originalName": "Beetroot & red cabbage sauerkraut",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53310",
+      "name": "Bánh mì tết Challah",
+      "category": "Side",
+      "area": "Polish",
+      "image": "https://www.themealdb.com/images/media/meals/fm01ky1764366365.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/challah",
+      "ingredients": [
+        {
+          "name": "Bột mì làm bánh mì",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Strong white bread flour"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "70g",
+          "quantity": 70,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Men nở",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Yeast"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2 Beaten",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Egg"
+        },
+        {
+          "name": "Dầu hướng dương",
+          "measure": "70 ml",
+          "quantity": 70,
+          "unit": "ml",
+          "sourceName": "Sunflower Oil"
+        },
+        {
+          "name": "Hạt poppy",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Poppy Seeds"
+        }
+      ],
+      "originalName": "Challah",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53325",
+      "name": "Bánh ngô Arepas Venezuela",
+      "category": "Side",
+      "area": "Venezuela",
+      "image": "https://www.themealdb.com/images/media/meals/3hcy191764376285.jpg",
+      "source": "https://familiakitchen.com/how-to-make-arepas/",
+      "ingredients": [
+        {
+          "name": "Bột ngô xay",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Cornmeal"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "2 1/2 cups",
+          "quantity": 2.5,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Venezuelan Arepas",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53346",
+      "name": "Kem ngũ cốc Grape-Nuts",
+      "category": "Dessert",
+      "area": "Jamaican",
+      "image": "https://www.themealdb.com/images/media/meals/1xscby1764790242.jpg",
+      "source": "https://www.myforkinglife.com/grape-nut-ice-cream-recipe/#recipe",
+      "ingredients": [
+        {
+          "name": "Kem béo heavy cream",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Heavy Cream"
+        },
+        {
+          "name": "Sữa đặc",
+          "measure": "1 1/4 oz",
+          "quantity": 35.44,
+          "unit": "g",
+          "sourceName": "Condensed Milk"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Ngũ cốc Grape-Nuts",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Grape Nut Cereal"
+        }
+      ],
+      "originalName": "Grape Nut Ice Cream",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53352",
+      "name": "Cơm đậu kiểu Jamaica",
+      "category": "Vegetarian",
+      "area": "Jamaican",
+      "image": "https://www.themealdb.com/images/media/meals/11bvtm1764795135.jpg",
+      "source": "https://www.myforkinglife.com/jamaican-instant-pot-rice-and-beans/#recipe",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 clove finely chopped",
+          "quantity": 1,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "2 chopped",
+          "quantity": 2,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Gạo",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "3/4 cup",
+          "quantity": 0.75,
+          "unit": "cup",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "3/4 cup",
+          "quantity": 0.75,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 1/2 tsp",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tiêu Jamaica",
+          "measure": "1/2 tsp",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "sourceName": "Allspice"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1/4 tsp",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Đậu đỏ kidney",
+          "measure": "450g",
+          "quantity": 450,
+          "unit": "g",
+          "sourceName": "Kidney Beans"
+        },
+        {
+          "name": "Húng tây",
+          "measure": "2 sprigs",
+          "quantity": 2,
+          "unit": "nhánh",
+          "sourceName": "Thyme"
+        }
+      ],
+      "originalName": "Jamaican Instant Pot Rice and Beans",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53360",
+      "name": "Kẹo me Caribbean",
+      "category": "Dessert",
+      "area": "Jamaican",
+      "image": "https://www.themealdb.com/images/media/meals/z1hz7z1765316430.jpg",
+      "source": "https://www.myforkinglife.com/tamarind-balls/#recipe",
+      "ingredients": [
+        {
+          "name": "Thịt me",
+          "measure": "16 ounces",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Tamarind Pulp"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 1/2 cups",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Caribbean Tamarind balls",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53369",
+      "name": "Đậu hũ non sốt mè tương",
+      "category": "Vegetarian",
+      "area": "Chinese",
+      "image": "https://www.themealdb.com/images/media/meals/j9nray1765657692.jpg",
+      "source": "https://www.simplyrecipes.com/silken-tofu-with-sesame-soy-sauce-recipe-6979877",
+      "ingredients": [
+        {
+          "name": "Đậu hũ non",
+          "measure": "16 ounces",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Silken Tofu"
+        },
+        {
+          "name": "Nước tương",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Soy Sauce"
+        },
+        {
+          "name": "Sốt mè Trung Hoa",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Chinese Sesame Sauce"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Scallions"
+        },
+        {
+          "name": "Hạt mè",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Sesame Seed"
+        }
+      ],
+      "originalName": "Silken Tofu with Sesame Soy Sauce",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53393",
+      "name": "Bánh doughnut Hà Lan",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/cz1d6v1777627421.jpg",
+      "source": "https://insimoneskitchen.com/dutch-doughnuts/#recipe",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "500ml",
+          "quantity": 500,
+          "unit": "ml",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Men nở instant",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Instant Yeast"
+        },
+        {
+          "name": "Muối",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Đường",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Dutch doughnuts",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53396",
+      "name": "Bánh baklava kiểu Afghanistan",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/bjtjyl1779552068.jpg",
+      "source": "https://www.afghanaid.org.uk/baghlaw-e-khanagi-recipe",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "600g",
+          "quantity": 600,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "450ml",
+          "quantity": 450,
+          "unit": "ml",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "75 ml",
+          "quantity": 75,
+          "unit": "ml",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Óc chó xay",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Ground Walnuts"
+        },
+        {
+          "name": "Bạch đậu khấu",
+          "measure": "10g",
+          "quantity": 10,
+          "unit": "g",
+          "sourceName": "Cardamom"
+        },
+        {
+          "name": "Đường",
+          "measure": "300g",
+          "quantity": 300,
+          "unit": "g",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "1 L",
+          "quantity": 1,
+          "unit": "l",
+          "sourceName": "Water"
+        }
+      ],
+      "originalName": "Baghlaw-e-Khanagi",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53403",
+      "name": "Mứt bí đỏ",
+      "category": "Miscellaneous",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/ug6bwk1779556566.jpg",
+      "source": "https://www.afghanaid.org.uk/muraba-e-kadu-recipe",
+      "ingredients": [
+        {
+          "name": "Bí đỏ",
+          "measure": "1 kg",
+          "quantity": 1,
+          "unit": "kg",
+          "sourceName": "Pumpkin"
+        },
+        {
+          "name": "Cam",
+          "measure": "1 kg",
+          "quantity": 1,
+          "unit": "kg",
+          "sourceName": "Orange"
+        },
+        {
+          "name": "Đường",
+          "measure": "750g",
+          "quantity": 750,
+          "unit": "g",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Bạch đậu khấu",
+          "measure": "60g",
+          "quantity": 60,
+          "unit": "g",
+          "sourceName": "Cardamom"
+        }
+      ],
+      "originalName": "Muraba-E-Kadu (Pumpkin Jam)",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53406",
+      "name": "Quả sung nhồi óc chó và siro sung",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/dokbyt1779645030.jpg",
+      "source": "https://www.myalbanianfood.com/recipe/arra-te-mbushura-me-fik-walnut-stuffed-figs/",
+      "ingredients": [
+        {
+          "name": "Quả sung",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Figs"
+        },
+        {
+          "name": "Óc chó",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Walnuts"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "150ml",
+          "quantity": 150,
+          "unit": "ml",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Đường",
+          "measure": "60g",
+          "quantity": 60,
+          "unit": "g",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Arra të Mbushura me Fik Walnut Stuffed Figs (with Fig Syrup)",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53423",
+      "name": "Nem thịt kiểu Lào Meang Nem",
+      "category": "Seafood",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/5rk8vc1779740302.jpg",
+      "source": "https://www.chefnak.com/meang-nem",
+      "ingredients": [
+        {
+          "name": "Tôm khô",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Dried Shrimp"
+        },
+        {
+          "name": "Gạo",
+          "measure": "40g",
+          "quantity": 40,
+          "unit": "g",
+          "sourceName": "Rice"
+        },
+        {
+          "name": "Cơm dừa",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Coconut"
+        },
+        {
+          "name": "Vỏ cam bào",
+          "measure": "20g",
+          "quantity": 20,
+          "unit": "g",
+          "sourceName": "Orange Zest"
+        },
+        {
+          "name": "Ớt",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Chilli"
+        },
+        {
+          "name": "Đậu phộng",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Peanuts"
+        },
+        {
+          "name": "Củ kiệu ngâm",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Pickled Scallion Heads"
+        },
+        {
+          "name": "Nước ngâm củ kiệu",
+          "measure": "30 ml",
+          "quantity": 30,
+          "unit": "ml",
+          "sourceName": "Pickled Scallion Head Brine"
+        },
+        {
+          "name": "Riềng",
+          "measure": "25g",
+          "quantity": 25,
+          "unit": "g",
+          "sourceName": "Galangal"
+        },
+        {
+          "name": "Hành tím",
+          "measure": "30g",
+          "quantity": 30,
+          "unit": "g",
+          "sourceName": "Shallots"
+        },
+        {
+          "name": "Nước cam",
+          "measure": "20 ml",
+          "quantity": 20,
+          "unit": "ml",
+          "sourceName": "Orange Juice"
+        },
+        {
+          "name": "Nước chanh",
+          "measure": "50 ml",
+          "quantity": 50,
+          "unit": "ml",
+          "sourceName": "Lime juice"
+        },
+        {
+          "name": "Nước mắm",
+          "measure": "50 ml",
+          "quantity": 50,
+          "unit": "ml",
+          "sourceName": "Fish Sauce"
+        },
+        {
+          "name": "Đường thốt nốt",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Palm Sugar"
+        }
+      ],
+      "originalName": "Meang Nem",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53424",
+      "name": "Bánh chuối dừa kiểu Lào",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/x7cbsp1779811798.jpg",
+      "source": "https://cookingwithlane.com/laos-plantain-coconut-bake/",
+      "ingredients": [
+        {
+          "name": "Kem dừa",
+          "measure": "450ml",
+          "quantity": 450,
+          "unit": "ml",
+          "sourceName": "Coconut Cream"
+        },
+        {
+          "name": "Chuối plantain",
+          "measure": "4 large",
+          "quantity": 4,
+          "unit": "cái",
+          "sourceName": "Plantain"
+        },
+        {
+          "name": "Đường",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        }
+      ],
+      "originalName": "Laos Plantain Coconut Bake (Flourless Muffin)",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53426",
+      "name": "Bắp cải muối kiểu Lào",
+      "category": "Side",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/44pjrn1779814409.jpg",
+      "source": "https://cookingwithlane.com/som-pak-thai-and-lao-pickled-fermented-cabbage/",
+      "ingredients": [
+        {
+          "name": "Bắp cải",
+          "measure": "1 large",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Cabbage"
+        },
+        {
+          "name": "Hành lá",
+          "measure": "10",
+          "quantity": 10,
+          "unit": "củ",
+          "sourceName": "Spring Onions"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "16 oz",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Muối",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Salt"
+        }
+      ],
+      "originalName": "Lao Som Pak Pickled Cabbage",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53438",
+      "name": "Viên phô mai chiên Bolita di Keshi",
+      "category": "Miscellaneous",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/skzd0x1780091674.jpg",
+      "source": "https://www.visitaruba.com/aruba-recipes/bolita-di-keshi/",
+      "ingredients": [
+        {
+          "name": "Phô mai cheddar",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Cheddar Cheese"
+        },
+        {
+          "name": "Phô mai feta",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Feta"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "1 beaten",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Tinh bột ngô",
+          "measure": "5 tablespoons",
+          "quantity": 5,
+          "unit": "tbsp",
+          "sourceName": "Cornstarch"
+        }
+      ],
+      "originalName": "Bolita di Keshi",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53439",
+      "name": "Bánh ngô Arepa",
+      "category": "Side",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/ejht7k1780092390.jpg",
+      "source": "https://www.visitaruba.com/aruba-recipes/arepa/",
+      "ingredients": [
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Bột ngô",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Corn Flour"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "1 1/4 cup",
+          "quantity": 1.25,
+          "unit": "cup",
+          "sourceName": "Warm Water"
+        }
+      ],
+      "originalName": "Arepa",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53441",
+      "name": "Chuối nướng Banana den Forno",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/6v583k1780093743.jpg",
+      "source": "https://www.visitaruba.com/aruba-recipes/banana-den-forno/",
+      "ingredients": [
+        {
+          "name": "Chuối",
+          "measure": "4",
+          "quantity": 4,
+          "unit": "quả",
+          "sourceName": "Banana"
+        },
+        {
+          "name": "Bột quế",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Ground Cinnamon"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "4 cups",
+          "quantity": 4,
+          "unit": "cup",
+          "sourceName": "Water"
+        }
+      ],
+      "originalName": "Banana den Forno",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53471",
+      "name": "Bánh mì dẹt Phaphatha",
+      "category": "Side",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/um1phx1782504510.jpg",
+      "source": "https://kosherworldkitchen.com/phaphatha/#recipe",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "500g",
+          "quantity": 500,
+          "unit": "g",
+          "sourceName": "Flour"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 1/2 tsp",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Đường",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Milk"
+        }
+      ],
+      "originalName": "Phaphatha Flatbreads",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53472",
+      "name": "Bánh hấp Madombi",
+      "category": "Miscellaneous",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/bjeq6g1782505296.jpg",
+      "source": "https://kosherworldkitchen.com/madombi-dumplings-from-botswana/#recipe",
+      "ingredients": [
+        {
+          "name": "Nước lọc",
+          "measure": "1 1/4 cup",
+          "quantity": 1.25,
+          "unit": "cup",
+          "sourceName": "Warm Water"
+        },
+        {
+          "name": "Đường",
+          "measure": "2 tsp",
+          "quantity": 2,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Men nở",
+          "measure": "2 1/2 Tsp",
+          "quantity": 2.5,
+          "unit": "tsp",
+          "sourceName": "Yeast"
+        },
+        {
+          "name": "Bột mì",
+          "measure": "3 Cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "All purpose flour"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 1/2 tsp",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        }
+      ],
+      "originalName": "Madombi: Dumplings from Botswana",
+      "dishType": "STAPLE"
+    },
+    {
+      "id": "53475",
+      "name": "Kẹo sô-cô-la Brazil Brigadeiro",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/dg7tad1782588053.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/brazilian-chocolate-truffles-brigadeiro",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "3  tablespoons",
+          "quantity": 3,
+          "unit": "tbsp",
+          "sourceName": "Unsalted Butter"
+        },
+        {
+          "name": "Sữa đặc",
+          "measure": "400g",
+          "quantity": 400,
+          "unit": "g",
+          "sourceName": "Condensed Milk"
+        },
+        {
+          "name": "Bột cacao",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Cocoa Powder"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        },
+        {
+          "name": "Hạt dẻ cười",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Pistachio"
+        },
+        {
+          "name": "Hạnh nhân",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Almonds"
+        },
+        {
+          "name": "Dừa sấy",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Desiccated Coconut"
+        }
+      ],
+      "originalName": "Brazilian chocolate truffles - brigadeiro",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53477",
+      "name": "Bánh dừa trứng Quindim",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/46uazv1782588877.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/coconut-quindim",
+      "ingredients": [
+        {
+          "name": "Bơ lạt",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Lòng đỏ trứng",
+          "measure": "10",
+          "quantity": 10,
+          "unit": "quả",
+          "sourceName": "Egg Yolks"
+        },
+        {
+          "name": "Đường mịn",
+          "measure": "100g",
+          "quantity": 100,
+          "unit": "g",
+          "sourceName": "Caster Sugar"
+        },
+        {
+          "name": "Nước cốt dừa",
+          "measure": "300ml",
+          "quantity": 300,
+          "unit": "ml",
+          "sourceName": "Coconut Milk"
+        },
+        {
+          "name": "Dừa sấy",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Desiccated Coconut"
+        },
+        {
+          "name": "Tinh chất vani",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Vanilla Extract"
+        }
+      ],
+      "originalName": "Coconut quindim",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53478",
+      "name": "Ngô nướng sốt tỏi và phô mai",
+      "category": "Vegetarian",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/k1if4d1782589892.jpg",
+      "source": "https://www.bbcgoodfood.com/recipes/grilled-corn-garlic-mayo-grated-cheese",
+      "ingredients": [
+        {
+          "name": "Bắp nguyên trái",
+          "measure": "6",
+          "quantity": 6,
+          "unit": "cái",
+          "sourceName": "Corn On The Cob"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "2 cloves minced",
+          "quantity": 2,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Sốt mayonnaise",
+          "measure": "6 tablespoons",
+          "quantity": 6,
+          "unit": "tbsp",
+          "sourceName": "Mayonnaise"
+        },
+        {
+          "name": "Phô mai parmesan",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Parmesan"
+        },
+        {
+          "name": "Ngò rí",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Coriander"
+        },
+        {
+          "name": "Chanh",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Lime"
+        }
+      ],
+      "originalName": "Grilled corn with garlic mayo & grated cheese",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53491",
+      "name": "Salad Shopska",
+      "category": "Vegetarian",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/bqx8mc1782684286.jpg",
+      "source": "https://cookinglsl.com/shopska-salad-recipe-bulgarian-tomato-and-cucumber-salad/#wprm-recipe-container-35244",
+      "ingredients": [
+        {
+          "name": "Dưa leo",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Cucumber"
+        },
+        {
+          "name": "Cà chua",
+          "measure": "3 Cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "Tomatoes"
+        },
+        {
+          "name": "Hành tây đỏ",
+          "measure": "1/4",
+          "quantity": 0.25,
+          "unit": "củ",
+          "sourceName": "Red Onions"
+        },
+        {
+          "name": "Ớt chuông xanh",
+          "measure": "1 chopped",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Green Pepper"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Dầu ô liu",
+          "measure": "1/4 cup",
+          "quantity": 0.25,
+          "unit": "cup",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Phô mai feta",
+          "measure": "1/3 cup",
+          "quantity": 0.33,
+          "unit": "cup",
+          "sourceName": "Feta"
+        },
+        {
+          "name": "Ngò tây",
+          "measure": "2 tbs chopped",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Parsley"
+        }
+      ],
+      "originalName": "Shopska Salad",
+      "dishType": "SALAD"
+    },
+    {
+      "id": "53497",
+      "name": "Bún nước cá Nom Banh Chok",
+      "category": "Chicken",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/6g9gif1782688663.jpg",
+      "source": "https://recipes-for-life.com/cambodian-recipes/",
+      "ingredients": [
+        {
+          "name": "Nước lọc",
+          "measure": "8 cups",
+          "quantity": 8,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Đùi gà",
+          "measure": "1lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Chicken Thighs"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "4 Cloves Crushed",
+          "quantity": 4,
+          "unit": "tép",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Nước mắm",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Fish Sauce"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Bún gạo",
+          "measure": "8 oz",
+          "quantity": 226.8,
+          "unit": "g",
+          "sourceName": "Rice Noodles"
+        },
+        {
+          "name": "Giá đỗ",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Bean Sprouts"
+        },
+        {
+          "name": "Bạc hà",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Mint"
+        },
+        {
+          "name": "Chanh",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Lime"
+        },
+        {
+          "name": "Ớt đỏ",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Red Chilli"
+        }
+      ],
+      "originalName": "Nom Banh Chok – Cambodian Noodle Soup",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53503",
+      "name": "Canh chua thịt kiểu Campuchia",
+      "category": "Chicken",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/bmbvjk1782770310.jpg",
+      "source": "https://recipes-for-life.com/cambodian-recipes/",
+      "ingredients": [
+        {
+          "name": "Đùi gà",
+          "measure": "1 lb",
+          "quantity": 453.59,
+          "unit": "g",
+          "sourceName": "Chicken Thighs"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "4 cups",
+          "quantity": 4,
+          "unit": "cup",
+          "sourceName": "Water"
+        },
+        {
+          "name": "Cốt me",
+          "measure": "2 tablespoons",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Tamarind Paste"
+        },
+        {
+          "name": "Nước mắm",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Fish Sauce"
+        },
+        {
+          "name": "Đường",
+          "measure": "1 tsp",
+          "quantity": 1,
+          "unit": "tsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Dứa cắt miếng",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Pineapple Chunks"
+        },
+        {
+          "name": "Cà chua bi",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Cherry Tomatoes"
+        },
+        {
+          "name": "Đậu que",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Green Beans"
+        },
+        {
+          "name": "Sả",
+          "measure": "1 Stalk",
+          "quantity": 1,
+          "unit": "cây",
+          "sourceName": "Lemongrass"
+        },
+        {
+          "name": "Lá chanh Thái",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Kaffir Lime Leaves"
+        },
+        {
+          "name": "Ớt",
+          "measure": "1 sliced",
+          "quantity": 1,
+          "unit": "cái",
+          "sourceName": "Chilli"
+        }
+      ],
+      "originalName": "Samlar Machu Kreung – Cambodian Sour Stew",
+      "dishType": "SOUP"
+    },
+    {
+      "id": "53521",
+      "name": "Đậu hầm rau củ Chile",
+      "category": "Miscellaneous",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/nimml81782855200.jpg",
+      "source": "https://www.allrecipes.com/recipe/188282/porotos-granados-chilean-bean-stew/",
+      "ingredients": [
+        {
+          "name": "Dầu ô liu",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Olive Oil"
+        },
+        {
+          "name": "Hành tây",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "củ",
+          "sourceName": "Onion"
+        },
+        {
+          "name": "Bí hồ lô",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Butternut Squash"
+        },
+        {
+          "name": "Đậu trắng Great Northern",
+          "measure": "1 Can",
+          "quantity": 1,
+          "unit": "lon",
+          "sourceName": "Great Northern Beans"
+        },
+        {
+          "name": "Đậu ngự",
+          "measure": "1 cup",
+          "quantity": 1,
+          "unit": "cup",
+          "sourceName": "Lima Beans"
+        },
+        {
+          "name": "Nước dùng gà",
+          "measure": "3 Cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "Chicken Stock"
+        },
+        {
+          "name": "Ngô ngọt",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Sweetcorn"
+        },
+        {
+          "name": "Húng quế",
+          "measure": "2 tbs chopped",
+          "quantity": 2,
+          "unit": "tbsp",
+          "sourceName": "Basil"
+        },
+        {
+          "name": "Ớt chuối",
+          "measure": "1",
+          "quantity": 1,
+          "unit": "quả",
+          "sourceName": "Banana Pepper"
+        }
+      ],
+      "originalName": "Porotos Granados (Chilean Bean Stew)",
+      "dishType": "VEGETABLE"
+    },
+    {
+      "id": "53527",
+      "name": "Dầu hạt điều màu Achiote",
+      "category": "Miscellaneous",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/iuws3q1783801530.jpg",
+      "source": "https://www.mycolombianrecipes.com/achiote-oil-aceite-de-achiote/#recipe",
+      "ingredients": [
+        {
+          "name": "Dầu thực vật",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Vegetable Oil"
+        },
+        {
+          "name": "Hạt điều màu",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Achiote Seeds"
+        }
+      ],
+      "originalName": "Achiote Oil (Aceite Achiotado) Recipe",
+      "dishType": "OTHER"
+    },
+    {
+      "id": "53558",
+      "name": "Chuối chiên hình cốc nhồi nhân",
+      "category": "Side",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/s5d8ha1784666032.jpg",
+      "source": "https://dominicagourmet.com/stuffed-plantain-cups/",
+      "ingredients": [
+        {
+          "name": "Chuối plantain",
+          "measure": "3",
+          "quantity": 3,
+          "unit": "cái",
+          "sourceName": "Plantain"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "3 Cups",
+          "quantity": 3,
+          "unit": "cup",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Stuffed plantain cups",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53565",
+      "name": "Cánh gà chiên Lollipop",
+      "category": "Chicken",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/nz0lg71784671684.jpg",
+      "source": "https://dominicagourmet.com/chicken-lollipop-recipe/",
+      "ingredients": [
+        {
+          "name": "Cánh gà",
+          "measure": "2 Lbs",
+          "quantity": 907.18,
+          "unit": "g",
+          "sourceName": "Chicken Wings"
+        },
+        {
+          "name": "Tiêu đen",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Black Pepper"
+        },
+        {
+          "name": "Ớt bột paprika",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Paprika"
+        },
+        {
+          "name": "Tỏi",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Garlic"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Tinh bột ngô",
+          "measure": "4 tablespoons",
+          "quantity": 4,
+          "unit": "tbsp",
+          "sourceName": "Cornstarch"
+        }
+      ],
+      "originalName": "Chicken Lollipop",
+      "dishType": "SAVORY"
+    },
+    {
+      "id": "53567",
+      "name": "Bánh chiên Dominican Bakes",
+      "category": "Starter",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/cbfy1c1784672521.jpg",
+      "source": "https://dominicagourmet.com/how-to-make-simple-dominican-bakes/",
+      "ingredients": [
+        {
+          "name": "Bột mì",
+          "measure": "4 cups",
+          "quantity": 4,
+          "unit": "cup",
+          "sourceName": "All purpose flour"
+        },
+        {
+          "name": "Bột nở",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Baking Powder"
+        },
+        {
+          "name": "Muối",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Salt"
+        },
+        {
+          "name": "Đường",
+          "measure": "1/2 tbs",
+          "quantity": 0.5,
+          "unit": "tbsp",
+          "sourceName": "Sugar"
+        },
+        {
+          "name": "Sữa tươi",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Milk"
+        },
+        {
+          "name": "Bơ lạt",
+          "measure": "1 ½ tbsp",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "sourceName": "Butter"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "2 cups",
+          "quantity": 2,
+          "unit": "cup",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Dominican Bakes",
+      "dishType": "SNACK"
+    },
+    {
+      "id": "53572",
+      "name": "Chuối Cocoy chiên",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/u6wbby1784832845.jpg",
+      "source": "https://dominicagourmet.com/fried-cocoy-banana-with-coconut-ice-cream/",
+      "ingredients": [
+        {
+          "name": "Bột quế",
+          "measure": "1 tablespoon",
+          "quantity": 1,
+          "unit": "tbsp",
+          "sourceName": "Cinnamon"
+        },
+        {
+          "name": "Chuối Cocoy",
+          "measure": "7",
+          "quantity": 7,
+          "unit": "quả",
+          "sourceName": "Cocoy Banana"
+        },
+        {
+          "name": "Trứng gà",
+          "measure": "2",
+          "quantity": 2,
+          "unit": "quả",
+          "sourceName": "Eggs"
+        },
+        {
+          "name": "Bột chiên xù",
+          "measure": "1 1/2 cup",
+          "quantity": 1.5,
+          "unit": "cup",
+          "sourceName": "Breadcrumbs"
+        },
+        {
+          "name": "Dầu thực vật",
+          "measure": "5 Cups",
+          "quantity": 5,
+          "unit": "cup",
+          "sourceName": "Vegetable Oil"
+        }
+      ],
+      "originalName": "Fried cocoy banana",
+      "dishType": "DESSERT"
+    },
+    {
+      "id": "53579",
+      "name": "Bánh quy mật ong",
+      "category": "Dessert",
+      "area": null,
+      "image": "https://www.themealdb.com/images/media/meals/yleo1y1784839077.jpg",
+      "source": "https://estoniancuisine.com/2020/12/02/very-simple-honey-cookies-meekakud/",
+      "ingredients": [
+        {
+          "name": "Mật ong",
+          "measure": "50g",
+          "quantity": 50,
+          "unit": "g",
+          "sourceName": "Honey"
+        },
+        {
+          "name": "Bột lúa mạch đen",
+          "measure": "300ml",
+          "quantity": 300,
+          "unit": "ml",
+          "sourceName": "Rye Flour"
+        },
+        {
+          "name": "Nước lọc",
+          "measure": "100ml",
+          "quantity": 100,
+          "unit": "ml",
+          "sourceName": "Water"
+        }
+      ],
+      "originalName": "Honey Cookies",
+      "dishType": "DESSERT"
+    }
+  ]
+}

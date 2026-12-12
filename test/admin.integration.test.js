@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 const adminApp = require("../admin-server");
 const userApp = require("../server");
 const pool = require("../src/config/database");
-const { recordAiUsage } = require("../src/services/analyticsService");
+const { recordAiUsage } = require("../src/modules/admin/analyticsService");
 
 const prefix = `adm-${randomUUID()}`;
 const ids = { users: [], recipes: [], ingredients: [], regions: [] };
@@ -77,9 +77,9 @@ test("21 endpoint đều bắt buộc đăng nhập ADMIN theo role hiện tại
   }
   assert.equal((await call("/api/admin/regions", "GET", undefined, adminToken)).status, 200);
   assert.equal((await call("/api/admin/regions", "GET", undefined, userToken, userUrl)).status, 404);
-  const spec = require("../src/config/adminSwagger");
+  const spec = require("../src/docs/openapi/adminSwagger");
   assert.equal(Object.entries(spec.paths).filter(([path]) => path.startsWith("/api/admin/"))
-    .reduce((sum, [, operations]) => sum + Object.keys(operations).length, 0), 21);
+    .reduce((sum, [, operations]) => sum + Object.keys(operations).length, 0), 28);
 });
 
 test("CRUD vùng miền: phân trang, tìm kiếm, trùng tên, dữ liệu và ID lỗi", async () => {

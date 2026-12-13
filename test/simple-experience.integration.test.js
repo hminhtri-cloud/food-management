@@ -71,6 +71,34 @@ test('Simple: pantry assumption has no fake stock, skips shopping and can be swi
  assert.equal((await api(u,`/api/recipes/${recipe}`)).data.recipe.canCook,false);
  const needed=await api(u,`/api/shopping-list/from-recipe/${recipe}`,'POST',{});assert.equal(needed.data.items.length,1);
 });
+test('Cooking: allowMissing records partial/empty stock without negative quantities, expired use or duplicate retries',async()=>{
+ const u=await user(false);
+ assert.equal((await api(u,'/api/cooking-sessions','POST',{recipeId:dish},randomUUID())).status,409);
+ const fresh=await api(u,'/api/fridge','POST',{ingredientId:fruit,quantity:0.5,unit:'kg'});
+ const expired=(await pool.query("INSERT INTO user_ingredients(user_id,ingredient_id,quantity,unit,expires_at) VALUES($1,$2,9,'kg',CURRENT_DATE-1) RETURNING id",[u.id,fruit])).rows[0].id;
+ const command={recipeId:dish,allowMissing:true},key=randomUUID();
+ const cooked=await api(u,'/api/cooking-sessions','POST',command,key);assert.equal(cooked.status,201);
+ assert.equal(cooked.data.session.consumptions.length,1);assert.equal(cooked.data.session.consumptions[0].quantity,0.5);
+ const replay=await api(u,'/api/cooking-sessions','POST',command,key);assert.equal(replay.status,200);assert.equal(replay.data.session.id,cooked.data.session.id);
+ assert.equal(Number((await pool.query('SELECT quantity FROM user_ingredients WHERE id=$1',[fresh.data.ingredient.id])).rows[0].quantity),0);
+ assert.equal(Number((await pool.query('SELECT quantity FROM user_ingredients WHERE id=$1',[expired])).rows[0].quantity),9);
+ const empty=await api(u,'/api/cooking-sessions','POST',{recipeId:dish,allowMissing:true,consumptions:[]},randomUUID());assert.equal(empty.status,201);assert.deepEqual(empty.data.session.consumptions,[]);
+});
+test('Cooking: missing plan stock can still be cooked; unknown source amounts never invent consumption',async()=>{
+ const u=await user(false),plan=await api(u,'/api/meal-plans','POST',{recipeId:dish,plannedDate:addDays(today,1),meal:'DINNER',servings:1});
+ assert.equal(plan.status,201);
+ const cooked=await api(u,'/api/cooking-sessions','POST',{recipeId:dish,planId:plan.data.plan.id,allowMissing:true},randomUUID());
+ assert.equal(cooked.status,201);assert.deepEqual(cooked.data.session.consumptions,[]);
+ assert.ok((await api(u,'/api/meal-plans/day?date='+addDays(today,1))).data.plans[0].cookingSessionId);
+ await pool.query("UPDATE recipe_ingredients SET quantity=NULL,measure_text='Theo khẩu vị, nguồn chưa ghi lượng' WHERE recipe_id=$1",[dish]);
+ try{assert.equal((await api(u,'/api/cooking-sessions','POST',{recipeId:dish,allowMissing:true},randomUUID())).status,201);}
+ finally{await pool.query('UPDATE recipe_ingredients SET quantity=2,measure_text=NULL WHERE recipe_id=$1',[dish]);}
+});
+test('Pantry seed covers Vietnamese and English white sugar and basic seasoning aliases',()=>{
+ const {staples}=require('../scripts/seed-simple-experience.cjs'),{normalize}=require('../src/modules/ai/geminiService');
+ for(const name of ['Đường trắng','Đường cát trắng','White Sugar','Granulated Sugar','Garlic','Nước mắm'])assert.ok(staples.has(normalize(name)),name);
+ for(const name of ['Khoai lang','Chicken','Táo'])assert.equal(staples.has(normalize(name)),false,name);
+});
 test('Simple: seven-day random preview writes nothing; confirmation and shopping are atomic and idempotent',async()=>{
  const u=await user(true),start=addDays(today,30);
  const preview=await api(u,'/api/meal-plans/generate','POST',{startDate:start,days:7,meals:['BREAKFAST','LUNCH','DINNER'],mode:'ANY',includeDessert:true,servings:1});

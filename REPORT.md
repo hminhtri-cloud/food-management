@@ -1,5 +1,34 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Bản 1.3.0 — nấu linh hoạt và lịch tuần, 13/12/2026
+
+- Quyết định đầy đủ: [`docs/usability-1.3.md`](docs/usability-1.3.md).
+- Nấu thiếu kho với `allowMissing:true`, chỉ trừ lượng thật; không âm kho,
+  không dùng lô hết hạn hoặc đoán lượng nguồn. Retry không đếm nấu hai lần.
+- Mở rộng alias pantry, gồm đường trắng tiếng Việt/Anh. Scan chọn dòng nào
+  mới thêm dòng đó; mặc định không chọn hết. List món gọn, tìm bằng icon,
+  một nút kiểu món, checkbox phân loại ngang, tự phân trang; lịch 7 ô ngày.
+- Backend **98/98 tests pass**, Admin Web **16/16** browser journeys pass lại.
+  Bằng chứng `.verification/ux13-backend-junit.xml`, `ux13-backend-summary.json`.
+- **Đã deploy production** `usability-20261213-1`, digest
+  `sha256:04f4893286f6068139f71f29421653bb90190bd9d9aa0dd120e67c39d3f98b9f`.
+  Đây là cập nhật mới hơn các blocker AWS/SSH được ghi ở các mục lịch sử bên dưới.
+- Backup `/home/ubuntu/food-backup-before-usability13-20261213`.
+  Users 22→22, nguyên liệu 440→446, công thức 193→205.
+  Toàn bộ **89 lô tủ lạnh** có snapshot hash trước/sau giống nhau
+  `e71aea7a082c8a10052837375de8aa9b`; không ghi đè/xóa dữ liệu user.
+- User/Admin healthy; public health/Web/Swagger 200. Xác minh qua HTTPS thật
+  nấu thiếu kho 201, generate 200, confirm 201, retry 200; test account đã xóa.
+  `.verification/ux13-public-verification.txt`, `ux13-public-health.json`.
+  API xếp tự động không còn bị thiếu trên server.
+- Android: **33/33** bài instrumentation pass trên emulator với HTTP/PostgreSQL
+  thật và Gemini giả lập; sau sửa mũi tên/lưu thứ khi chuyển tuần, bài lịch tuần
+  pass lại **1/1**. Unit Android **39/39**, build debug/release và lint pass.
+  Contract checker: **109** khai báo Retrofit/**117** method-path khớp.
+- Giới hạn giữ nguyên: chưa kiểm tra máy Android vật lý, chưa có khóa ký release
+  của chủ sở hữu; Harbor public DNS chưa sửa (pull qua private route); SMTP,
+  Twilio và FCM không được xác nhận mới trong đợt này.
+
 ## Chỉnh theo phản hồi dùng thật — 13/12/2026, bản 1.2.0
 
 - Chi tiết phạm vi/lý do: [`docs/usability-1.2.md`](docs/usability-1.2.md).

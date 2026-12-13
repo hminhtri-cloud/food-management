@@ -27,7 +27,7 @@ const schema = {
 const { parseModelJson } = ai;
 
 const catalog = async () => (await pool.query(
-  `SELECT i.id, i.name, c.name AS category_name
+  `SELECT i.id, i.name, i.default_unit,i.selection_tip,c.name AS category_name
    FROM ingredients i LEFT JOIN ingredient_categories c ON c.id=i.category_id
    ORDER BY i.name`
 )).rows;
@@ -36,7 +36,8 @@ const matchCatalog = (name, rows) => {
   const value = normalize(name);
   if (!value) return null;
   // Never map a generic/ambiguous substring to the first catalog record.
-  return rows.find(row => normalize(row.name) === value) || null;
+  const aliases={'thom':'dua','trai thom':'dua','qua thom':'dua','dua hau':'dua hau','apple':'tao','banana':'chuoi','pineapple':'dua'};
+  return rows.find(row => normalize(row.name) === value) || rows.find(row=>normalize(row.name)===(aliases[value]||'')) || null;
 };
 
 const recognize = async req => {
@@ -65,6 +66,7 @@ Danh mục nguyên liệu chuẩn hiện có để ưu tiên khớp tên: ${cata
       detectedName: String(item.name || '').trim().slice(0, 100), confidence,
       ingredientId: matched?.id || null, ingredientName: matched?.name || null,
       categoryName: matched?.category_name || null,
+      defaultUnit:matched?.default_unit||null,selectionTip:matched?.selection_tip||null,
       quantity: Number.isFinite(item.quantity) && item.quantity > 0 && item.quantity <= 99999999.99 ? Number(item.quantity.toFixed(2)) || null : null,
       unit: typeof item.unit === 'string' && item.unit.trim() ? item.unit.trim().slice(0, 30) : null,
       quantityNote: typeof item.quantityNote === 'string' ? item.quantityNote.trim().slice(0, 200) : null,

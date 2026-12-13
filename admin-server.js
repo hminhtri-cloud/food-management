@@ -25,6 +25,9 @@ const adminRouter = express.Router();
 adminRouter.use(authMiddleware, roleMiddleware("ADMIN"));
 adminRouter.use(managementRoutes);
 app.use("/api/admin", adminRouter);
+// Web cùng origin; chỉ shell công khai, dữ liệu vẫn qua JWT + quyền ADMIN.
+app.get(/^\/admin$/, (req, res) => res.redirect(308, '/admin/'));
+app.use('/admin', require('./src/modules/admin/webRoutes'));
 
 app.use("/api", (req, res) => res.status(404).json({ message: "API không tồn tại trên cổng admin" }));
 app.use("/", swaggerUi.serveFiles(swaggerSpec), swaggerUi.setup(swaggerSpec));

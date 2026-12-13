@@ -30,7 +30,7 @@ const create = endpoint(async (req, res) => {
   const data = body(req.body);
   const ingredientId = id(data.ingredientId, "ingredientId");
   const amount = quantity(data.quantity);
-  const unit = text(data.unit, "unit", 30);
+  const unit = await require('../catalog/ingredientDefaults').resolveUnit(pool,ingredientId,data.unit);
   const item = await transaction(async (client) => {
     await lockUser(client, req.user.userId);
     await exists(client, "ingredients", ingredientId, "ingredientId");
@@ -75,8 +75,9 @@ const fromRecipe = endpoint(async (req, res) => {
     const stock = (await client.query(`SELECT ingredient_id, quantity, unit FROM user_ingredients
       WHERE user_id = $1 AND quantity > 0 AND (expires_at IS NULL OR expires_at >= CURRENT_DATE)`, [req.user.userId])).rows;
     const shopping = (await client.query("SELECT ingredient_id, quantity, unit FROM shopping_items WHERE user_id = $1 AND moved_at IS NULL", [req.user.userId])).rows;
-    const items = [], warnings = [];
+    const items = [], warnings = [],pantry=await require('../catalog/ingredientDefaults').pantryEnabled(client,req.user.userId);
     for (const ingredient of dish.ingredients) {
+      if(pantry&&ingredient.isPantryStaple)continue;
       if(ingredient.quantity==null){warnings.push({ingredientId:ingredient.ingredientId,message:'Nguồn chưa ghi lượng: '+(ingredient.measureText||ingredient.name)});continue;}
       const info = unitInfo(ingredient.unit, units);
       let available = 0;
@@ -119,7 +120,7 @@ const move = endpoint(async (req, res) => {
 
 const moveMany=endpoint(async(req,res)=>{
   const entries=body(req.body).items;
-  if(!Array.isArray(entries)||!entries.length||entries.length>100)fail(400,'Chọn từ 1 đến 100 mục để chuyển');
+  if(!Array.isArray(entries)||!entries.length||entries.length>500)fail(400,'Chọn từ 1 đến 500 mục để chuyển');
   const values=entries.map(value=>{const item=body(value);return{id:id(item.id),quantity:item.quantity===undefined?undefined:quantity(item.quantity),expiresAt:date(item.expiresAt??null)};});
   if(new Set(values.map(item=>item.id)).size!==values.length)fail(400,'Danh sách có ID lặp');
   const items=await transaction(async client=>{

@@ -15,10 +15,12 @@ if [ -n "$previous_container" ] && [ "$(sudo -n docker inspect -f '{{.State.Runn
   previous_running=1
 fi
 candidate="food-user-check-$(date +%s)"
+admin_candidate="$candidate-admin"
 cleanup() {
   code=$?
   trap - EXIT
   sudo -n docker rm -f "$candidate" >/dev/null 2>&1 || true
+  sudo -n docker rm -f "$admin_candidate" >/dev/null 2>&1 || true
   if [ "$code" -ne 0 ] && [ "$stopped" -eq 1 ]; then
     if [ "$previous_running" -eq 1 ] && [ -f .env.compose.previous ]; then
       printf 'Deployment failed; restoring previous pinned Docker image.\n' >&2
@@ -77,6 +79,30 @@ node <<'JS'
 })().catch(error=>{console.error(error.message);process.exitCode=1});
 JS
 sudo -n docker rm -f "$candidate" >/dev/null
+sudo -n docker run -d --name "$admin_candidate" --network host --read-only \
+  --tmpfs /tmp:size=64m,mode=1777 --env-file "$APP_ENV_FILE" \
+  -e NODE_ENV=production -e DB_HOST=127.0.0.1 -e BIND_HOST=127.0.0.1 \
+  -e ADMIN_PORT=13010 -e UPLOAD_DIR=/app/var/uploads \
+  --mount "type=bind,src=$UPLOADS_PATH,dst=/app/var/uploads" \
+  "$BACKEND_IMAGE" node admin-server.js >/dev/null
+node <<'JS'
+(async()=>{
+ for(let n=0;n<30;n++){
+  try{
+   const response=await fetch('http://127.0.0.1:13010/admin/',{signal:AbortSignal.timeout(3000)});
+   const html=await response.text();
+   const script=await fetch('http://127.0.0.1:13010/admin/assets/app.mjs');
+   const protectedRoute=await fetch('http://127.0.0.1:13010/api/admin/users');
+   if(response.ok&&html.includes('Bếp Nhà')&&script.ok&&protectedRoute.status===401&&response.headers.get('content-security-policy')){
+    console.log('Candidate admin: web, CSP, module assets and API auth OK');return;
+   }
+  }catch{}
+  await new Promise(resolve=>setTimeout(resolve,500));
+ }
+ throw new Error('Candidate admin web not ready; production was not changed');
+})().catch(error=>{console.error(error.message);process.exitCode=1});
+JS
+sudo -n docker rm -f "$admin_candidate" >/dev/null
 stopped=1
 pm2 stop food-user food-admin
 compose up -d --wait --wait-timeout 120 user admin
@@ -86,7 +112,11 @@ node <<'JS'
   const response=await fetch(`http://127.0.0.1:${port}/api/health`);
   const health=await response.json();
   if(!response.ok||health.portal!==portal||!health.aiConfigured)throw new Error('Post-cutover health failed');
-  if(portal==='user'&&!health.capabilities?.includes('ai-receipts-v1'))throw new Error('Wrong backend release');
+   if(portal==='user'&&!health.capabilities?.includes('ai-receipts-v1'))throw new Error('Wrong backend release');
+   if(portal==='admin'){
+    const web=await fetch(`http://127.0.0.1:${port}/admin/`);
+    if(!web.ok||!(await web.text()).includes('Bếp Nhà'))throw new Error('Admin web post-cutover check failed');
+   }
   console.log('Container health:',JSON.stringify(health));
  }
 })().catch(error=>{console.error(error.message);process.exitCode=1});

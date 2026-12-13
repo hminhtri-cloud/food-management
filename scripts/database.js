@@ -11,7 +11,7 @@ const setup=async()=>{
  for(const [table,file]of[['users','schema.sql'],['refresh_tokens','refresh_tokens.sql'],['ingredient_categories','fridge.sql'],['user_preferences','user_preferences.sql'],['password_reset_otps','password_reset_otps.sql']]){
   if(!(await pool.query('SELECT to_regclass($1) AS name',[`public.${table}`])).rows[0].name){await pool.query(await fs.readFile(path.join(root,'database',file),'utf8'));console.log('Applied',file);}
  }
-  for(const file of['user_contacts.sql','recipes.sql','admin_statistics.sql','daily_workflows.sql','backend_completion.sql','households.sql','meal_composer.sql','planning_reservations.sql','vietnamese_catalog.sql','ai_imports.sql']){
+  for(const file of['user_contacts.sql','recipes.sql','admin_statistics.sql','daily_workflows.sql','backend_completion.sql','households.sql','meal_composer.sql','planning_reservations.sql','vietnamese_catalog.sql','ai_imports.sql','simple_experience.sql']){
   await pool.query(await fs.readFile(path.join(root,'database',file),'utf8'));console.log('Applied',file);
  }
 };
@@ -48,7 +48,7 @@ const restore=async(folder,database,uploadTarget,{onCreated}={})=>{
  try{const actual=await counts(restored);if(JSON.stringify(actual)!==JSON.stringify(manifest.counts))throw new Error('Số bản ghi khác manifest; kiểm tra ghi dữ liệu đồng thời khi backup');console.log('Restore verified:',{database,uploads:uploadTarget,counts:actual});}finally{await restored.end();}
 };
 if(require.main===module){const [command,...args]=process.argv.slice(2);(async()=>{
-  if(command==='migrate')await setup();else if(command==='seed'){for(const file of['seed.sql','seed_recipes.sql','seed_catalog.sql','seed_meal_types.sql'])await pool.query(await fs.readFile(path.join(root,'database',file),'utf8'));await require('./seed-catalog.cjs').seedCatalog(pool);await require('./seed-vietnamese.cjs').seedVietnamese(pool);console.log('Seed complete');}
+  if(command==='migrate')await setup();else if(command==='seed'){for(const file of['seed.sql','seed_recipes.sql','seed_catalog.sql','seed_meal_types.sql'])await pool.query(await fs.readFile(path.join(root,'database',file),'utf8'));await require('./seed-catalog.cjs').seedCatalog(pool);await require('./seed-vietnamese.cjs').seedVietnamese(pool);await require('./seed-simple-experience.cjs').seedSimple(pool);console.log('Seed complete');}
  else if(command==='backup')await backup();else if(command==='restore')await restore(...args);else throw new Error('Lệnh: migrate | seed | backup | restore');
 })().catch(error=>{console.error(error.message);process.exitCode=1;}).finally(()=>pool.end());}
 module.exports={setup,backup,restore};

@@ -10,7 +10,7 @@ const expiry = (value) => {
 const addIngredient = endpoint(async (req, res) => {
   const data = body(req.body);
   const ingredientId = id(data.ingredientId, "ingredientId");
-  const unit = text(data.unit, "unit", 30);
+  const unit = await require('../catalog/ingredientDefaults').resolveUnit(pool,ingredientId,data.unit);
   const amount = quantity(data.quantity === undefined ? 0 : data.quantity, "quantity", true);
   const expiresAt = data.expiresAt === undefined ? null : expiry(data.expiresAt);
   if (!(await pool.query("SELECT id FROM ingredients WHERE id = $1", [ingredientId])).rows.length) fail(404, "Không tìm thấy nguyên liệu");
@@ -24,6 +24,12 @@ const addIngredient = endpoint(async (req, res) => {
 const getFridgeIngredients = endpoint(async (req, res) => {
   const params = [req.user.userId];
   let where = "WHERE ui.user_id = $1";
+  if(req.query.includeEmpty!=='true')where+=' AND ui.quantity > 0';
+  if(req.query.group!==undefined){
+    const groups=['FRUIT','VEGETABLE','MEAT','SEAFOOD','DAIRY','STAPLE','OTHER'];
+    if(!groups.includes(req.query.group))fail(400,'Nhóm thực phẩm không hợp lệ');
+    params.push(req.query.group);where+=` AND i.display_group=$${params.length}`;
+  }
   if (req.query.categoryId !== undefined) {
     params.push(id(req.query.categoryId, "categoryId"));
     where += ` AND i.category_id = $${params.length}`;
@@ -38,7 +44,7 @@ const getFridgeIngredients = endpoint(async (req, res) => {
   }
   const result = await pool.query(
     `SELECT ui.id, ui.quantity, ui.unit, ui.expires_at::text AS expires_at, i.id AS ingredient_id,
-     i.name, i.category_id, c.name AS category_name,
+     i.name, i.category_id, c.name AS category_name,i.display_group,i.selection_tip,i.default_unit,
      CASE WHEN ui.expires_at IS NULL THEN 'NO_EXPIRY' WHEN ui.expires_at < CURRENT_DATE THEN 'EXPIRED'
           WHEN ui.expires_at <= CURRENT_DATE + 3 THEN 'EXPIRING_SOON' ELSE 'FRESH' END AS expiry_status
      FROM user_ingredients ui JOIN ingredients i ON i.id = ui.ingredient_id

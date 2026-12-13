@@ -73,6 +73,18 @@ Deploy-hook chép cert mới vào `/data/secret/cert` và reload nginx. Xem REPO
 
 ## Vận hành sau khi đã chuyển sang Docker
 
+Release hiện hành bổ sung Admin Web: `admin-web-20261212-1`, digest
+`sha256:07c4df13dcc9463f4d58a15efe1b4e472bf33ea37b6e4dada98f9b9cdff1caf4`.
+Web ở `https://admin-api.hminhtri.cloud/admin/`, Swagger giữ `/`.
+Xem `admin-web.md` cho chức năng và bảo mật; các tag completion ở ví dụ trước
+là lịch sử, không phải release mới nhất.
+
+Hai EC2 đã dùng mapping registry nội bộ `harbor.hminhtri.cloud → 172.31.33.97`
+trong `/etc/hosts` với marker `food-managed-private-registry`; file gốc có backup.
+Không tắt kiểm tra TLS. DNS public Harbor vẫn cần cập nhật khi public IP EC2 đổi;
+ở lượt 12/12/2026 IP mới là `54.81.47.148`. Xác nhận lại IP trước khi sửa DNS,
+không giả định IP public sẽ luôn giữ nguyên.
+
 Thư mục deploy EC2: `/home/ubuntu/food-container-deploy`. Database/SMTP/Gemini vẫn
 ở `/home/ubuntu/food-management/.env`; image không chứa file này.
 

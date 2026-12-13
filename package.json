@@ -16,15 +16,20 @@
     "db:verify-backup": "node scripts/verify-backup.js",
     "maintenance": "node scripts/maintenance.js",
     "smoke": "node scripts/smoke.js",
-    "test:docker": "node scripts/docker-smoke.cjs"
+    "test:docker": "node scripts/docker-smoke.cjs",
+    "test:admin-web": "node scripts/test-admin-web.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "overrides": {
-    "swagger-jsdoc": { "glob": "^15.0.0" },
+    "swagger-jsdoc": {
+      "glob": "^15.0.0"
+    },
     "minimatch": "^11.0.10"
   },
   "dependencies": {
@@ -41,6 +46,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "playwright": "^1.66.0"
   }
 }

@@ -34,4 +34,4 @@ const save=endpoint(async(req,res)=>{
     return response(day,await read(client,req.user.userId,day));
   });res.json(result);
 });
-module.exports={get,save};
+module.exports={get,save,read,revision};

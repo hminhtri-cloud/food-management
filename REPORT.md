@@ -1,5 +1,29 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Chỉnh theo phản hồi dùng thật — 13/12/2026, bản 1.2.0
+
+- Chi tiết phạm vi/lý do: [`docs/usability-1.2.md`](docs/usability-1.2.md).
+- Android bỏ back ở Home; chat lưu mã hóa theo tài khoản/thiết bị, bong bóng
+  Anh/Bếp hai phía; header soạn bữa cuộn cùng món, bộ lọc nâng cao thu gọn;
+  hạn dùng chọn số ngày +/−; checkbox đi chợ; bỏ thao tác/form bị trùng.
+- Backend source đã có API soạn ngày/preview/generate/confirm. Thêm test route
+  và deployment gate để không đưa image thiếu API xếp tuần vào vận hành.
+- Backend lượt mới **95/95 pass**, không failure/error/skip:
+  `.verification/ux-backend-junit.xml`, `.verification/ux-backend-summary.json`.
+  Admin Web **16/16** Chrome/HTTP/PostgreSQL thật pass lại.
+- Kiểm tra live: health 200, release `admin-web-20261212-1`; day/preview 401
+  khi không token, generate/confirm **404**. Không giả lỗi này đã sửa trên server.
+- AWS MCP hiện token expired; SSH địa chỉ backend cũ timeout. Cần khôi phục
+  quyền truy cập/IP hiện tại để backup + deploy API mới. Chưa tác động production.
+- Android **30/30 instrumentation pass**, gồm 4 bài mới; đã xem ảnh chat hai
+  phía, checkbox, hạn dùng số ngày và màn món sau khi header cuộn khỏi màn hình.
+  Bằng chứng `../food-completion-android/.emulator/ux-full-instrumentation.txt`.
+  Unit **39/39**, lint 0 errors (443 warnings), debug + release R8 build thành công.
+  HTTP/PostgreSQL thật trong integration; AI transport giả lập, chưa test Gemini live mới.
+- Chốt bảo vệ xóa chat lúc request đang chạy: **2/2 targeted chat tests pass** lại.
+  APK public 1.2.0 (debug signed) ở `../food-delivery-1.2.0-20261213/`;
+  SHA-256 `ff3e9048b970ac9bba3123391390db89639434cb855971d975e127f1fd055b8c`.
+
 ## Cập nhật Git — 13/12/2026
 
 - Theo yêu cầu push của anh, đã kiểm tra lại: thư mục repo gốc và metadata Git

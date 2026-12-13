@@ -67,9 +67,13 @@ node <<'JS'
   try{
    const response=await fetch('http://127.0.0.1:13000/api/health',{signal:AbortSignal.timeout(3000)});
    const health=await response.json();
-   if(response.ok&&health.capabilities?.includes('day-plans-v1')&&health.aiConfigured){
+    if(response.ok&&['day-plans-v1','random-plans-v1','ingredient-defaults-v1'].every(value=>health.capabilities?.includes(value))&&health.aiConfigured){
     const route=await fetch('http://127.0.0.1:13000/api/meal-plans/day?date=2099-01-01');
-    if(route.status!==401)throw new Error('Unexpected day-plan routing/authentication');
+     if(route.status!==401)throw new Error('Unexpected day-plan routing/authentication');
+     for(const path of ['/api/meal-plans/preview','/api/meal-plans/generate','/api/meal-plans/generate/confirm']){
+      const check=await fetch('http://127.0.0.1:13000'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      if(check.status!==401)throw new Error('Missing protected composer route: '+path);
+     }
     console.log('Candidate container: database, day-plan routing and AI config OK');return;
    }
   }catch{}
@@ -112,7 +116,7 @@ node <<'JS'
   const response=await fetch(`http://127.0.0.1:${port}/api/health`);
   const health=await response.json();
   if(!response.ok||health.portal!==portal||!health.aiConfigured)throw new Error('Post-cutover health failed');
-   if(portal==='user'&&!health.capabilities?.includes('ai-receipts-v1'))throw new Error('Wrong backend release');
+    if(portal==='user'&&!['ai-receipts-v1','random-plans-v1','ingredient-defaults-v1'].every(value=>health.capabilities?.includes(value)))throw new Error('Wrong backend release; composer API missing');
    if(portal==='admin'){
     const web=await fetch(`http://127.0.0.1:${port}/admin/`);
     if(!web.ok||!(await web.text()).includes('Bếp Nhà'))throw new Error('Admin web post-cutover check failed');

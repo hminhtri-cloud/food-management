@@ -34,6 +34,14 @@ after(async()=>{
   await pool.query('DELETE FROM ingredients WHERE id=ANY($1::int[])',[ingredients]);
  }finally{await pool.end();}
 });
+test('Composer API: all Android day/random routes exist and require authentication',async()=>{
+ const health=await (await fetch(base+'/api/health')).json();
+ for(const capability of ['day-plans-v1','random-plans-v1','ingredient-defaults-v1'])assert.ok(health.capabilities.includes(capability),capability);
+ for(const [method,path] of [['GET','/api/meal-plans/day?date='+today],['PUT','/api/meal-plans/day'],['POST','/api/meal-plans/preview'],['POST','/api/meal-plans/generate'],['POST','/api/meal-plans/generate/confirm']]){
+  const response=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},body:method==='GET'?undefined:'{}'});
+  assert.equal(response.status,401,method+' '+path+' must not be a missing route');
+ }
+});
 test('Simple: omitted/empty units use catalog default, idempotent import preserves the resolved unit',async()=>{
  const u=await user(),key=randomUUID();
  const body={items:[{ingredientId:fruit,quantity:3,unit:''}]};

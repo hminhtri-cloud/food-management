@@ -1,5 +1,29 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Azure dựng mới — 14/12/2026 (trạng thái hiện hành)
+
+- Theo quyết định của chủ dự án: **không cần dữ liệu cũ**, dựng database mới.
+  Không tuyên bố đã chuyển/khôi phục dữ liệu AWS. Các mục AWS bên dưới là lịch sử.
+- Đã triển khai source 1.3.0 trên Ubuntu 24.04 x64 Azure; Docker build tại VM,
+  không còn phụ thuộc Harbor/AWS. Quy trình: [Azure runbook](docs/azure-fresh-deployment.md).
+- Hai API và PostgreSQL chỉ bind loopback. Docker/PostgreSQL/cloudflared
+  enabled + active; User/Admin containers healthy.
+- Public health cả hai domain xác nhận **`azure-fresh-20261214-1`**.
+  Hai Swagger và Admin Web đều 200; APK giữ nguyên hai URL public.
+- Database sau dọn smoke test: **0 tài khoản, 446 nguyên liệu, 205 món, 0 lô kho**.
+  Phải đăng ký tài khoản mới. Không có admin/mật khẩu mặc định.
+- Smoke cả local và HTTPS public pass đăng ký/đăng nhập, soạn bữa GET/PUT,
+  retry không trùng, nấu thiếu kho, generate/confirm/retry và phân quyền User/Admin.
+  Evidence: `.verification/azure-local-smoke.txt`, `azure-public-smoke.txt`,
+  `azure-public-health.json`, `azure-runtime.txt`.
+- Backup đã tải riêng ra Mac ngoài repo; **restore thử thành công** vào DB tạm,
+  có kết quả `.verification/azure-restore.txt`. Không đưa env/backup riêng lên Git.
+- Chuyển riêng cấu hình Gemini/SMTP hiện có nhưng chưa gọi sinh AI/gửi mail;
+  không xác nhận Gemini, SMTP, SMS hoặc FCM live trong lần này.
+- APK public 1.3.0 cũng đã smoke đăng nhập User/Admin trên emulator với backend
+  Azure: nhận đúng phản hồi HTTPS từ chối tài khoản không tồn tại. Contract
+  checker pass 109 khai báo/117 method-path, structure checker pass.
+
 ## Bản 1.3.0 — nấu linh hoạt và lịch tuần, 13/12/2026
 
 - Quyết định đầy đủ: [`docs/usability-1.3.md`](docs/usability-1.3.md).

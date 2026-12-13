@@ -24,7 +24,8 @@ const getIngredients = async (req, res) => {
       `SELECT
          i.id,
          i.name,
-         i.default_unit,
+          i.default_unit,
+          i.selection_tip, i.display_group, i.is_pantry_staple,
          c.id AS category_id,
          c.name AS category_name
        FROM ingredients i

@@ -40,7 +40,7 @@ const recipe = async (client, recipeId) => {
   const result = await client.query('SELECT id,name,quantity_notes AS "quantityNotes" FROM recipes WHERE id=$1 FOR SHARE', [recipeId]);
   if (!result.rows.length) fail(404, "Không tìm thấy công thức");
   const ingredients = await client.query(
-      `SELECT ri.ingredient_id AS "ingredientId", i.name, ri.quantity::float8 AS quantity, ri.unit,ri.measure_text AS "measureText"
+      `SELECT ri.ingredient_id AS "ingredientId", i.name,i.is_pantry_staple AS "isPantryStaple", ri.quantity::float8 AS quantity, ri.unit,ri.measure_text AS "measureText"
      FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id WHERE recipe_id = $1 ORDER BY ri.ingredient_id`, [recipeId]);
   if (!ingredients.rows.length) fail(409, "Công thức chưa có nguyên liệu");
   return { ...result.rows[0], ingredients: ingredients.rows };

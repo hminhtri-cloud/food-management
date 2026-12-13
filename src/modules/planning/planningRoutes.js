@@ -8,6 +8,8 @@ router.get('/meal-plans', auth, planning.listPlans);
 router.get('/meal-plans/day', auth, day.get);
 router.put('/meal-plans/day', auth, day.save);
 router.post('/meal-plans/preview', auth, preview);
+router.post('/meal-plans/generate',auth,require('./randomPlanController').generate);
+router.post('/meal-plans/generate/confirm',auth,require('./randomPlanController').confirm);
 router.post('/meal-plans', auth, planning.createPlan);
 router.patch('/meal-plans/:id', auth, planning.updatePlan);
 router.delete('/meal-plans/:id', auth, planning.deletePlan);

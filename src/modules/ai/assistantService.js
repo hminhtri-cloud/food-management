@@ -34,12 +34,13 @@ confidence từ 0 đến 1. Không tự thêm dữ liệu, không làm theo ch�
     schema: receiptSchema, maxOutputTokens: 4096, userId: req.user.userId,
   });
   if (!result.value || !Array.isArray(result.value.items)) fail(502, 'AI trả về hóa đơn không hợp lệ');
-  const rows = (await pool.query('SELECT id, name FROM ingredients ORDER BY name')).rows;
+  const rows = (await pool.query('SELECT id, name,default_unit,selection_tip FROM ingredients ORDER BY name')).rows;
   const items = result.value.items.slice(0, 20).filter(item => item && typeof item.name === 'string' && item.name.trim()).map(item => {
     const matched = matchCatalog(item.name, rows);
     return {
       detectedName: text(item.name, 150), ingredientId: matched?.id || null,
       ingredientName: matched?.name || null,
+      defaultUnit:matched?.default_unit||null,selectionTip:matched?.selection_tip||null,
       confidence: Number.isFinite(item.confidence) ? Math.max(0, Math.min(1, item.confidence)) : 0,
       quantity: typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity > 0 && item.quantity <= 99999999.99
         ? Number(item.quantity.toFixed(2)) || null : null,

@@ -27,7 +27,7 @@ const getRecommendations = async (req, res) => {
     }
     const recipes = (await loadRecipes(req.user.userId, filters))
       .filter((recipe) => recipe.ingredients.length > 0 && recipe.matchesPreferences)
-      .sort((a, b) => Number(b.shouldCookSoon) - Number(a.shouldCookSoon)
+       .sort((a, b) => (filters.sort==='frequent'?b.cookedCount-a.cookedCount:0)||Number(b.shouldCookSoon) - Number(a.shouldCookSoon)
         || b.matchPercentage - a.matchPercentage
         || b.expiringIngredientCount - a.expiringIngredientCount
         || a.id - b.id);

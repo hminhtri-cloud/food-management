@@ -29,7 +29,8 @@ const parseFilters = (query) => {
   if (query.canCook !== undefined && !["true","false"].includes(query.canCook)) throw Object.assign(new Error("canCook phải là true/false"), {status:400});
   const dishType=query.dishType===undefined?undefined:require('../catalog/dishTypes').validate(query.dishType);
   const cuisine=query.cuisine===undefined||query.cuisine==='ALL'?undefined:require('../catalog/cuisines').validate(query.cuisine);
-  return { page, limit, search: query.search || "", regionIds, dishType, cuisine, servings, canCook: query.canCook === undefined ? undefined : query.canCook === "true" };
+  if(query.sort!==undefined&&!['name','frequent','match'].includes(query.sort))throw Object.assign(new Error('Cách sắp xếp không hợp lệ'),{status:400});
+  return { page, limit, search: query.search || "", regionIds, dishType, cuisine, servings,sort:query.sort, canCook: query.canCook === undefined ? undefined : query.canCook === "true" };
 };
 
 const paginate = (items, { page, limit }) => ({
@@ -56,15 +57,17 @@ const matchRecipe = (recipe, ingredients, stock, preferences = {}, units = [], s
   const avoided = [...(preferences.excluded_ingredients || []), ...(preferences.allergies || [])]
     .filter((value) => typeof value === "string").map(normalize);
   const matched = ingredients.map((ingredient) => {
+    const assumedPantry=ingredient.isPantryStaple===true&&preferences.pantry_enabled!==false;
     const batches = stock.filter((item) => item.ingredient_id === ingredient.id);
     const info = unitInfo(ingredient.unit,units);
     const comparable = batches.filter((item) => unitInfo(item.unit,units).group === info.group);
     const availableQuantity = comparable.reduce((total,item) => total + Number(item.quantity)*unitInfo(item.unit,units).factor/info.factor,0);
     return {
       ...ingredient,
-      available: batches.length > 0,
+      available: assumedPantry||batches.length > 0,
+      assumedPantry,
       availableQuantity,
-       quantitySufficient: ingredient.quantity==null?null:batches.length === 0 ? false
+       quantitySufficient: assumedPantry?true:ingredient.quantity==null?null:batches.length === 0 ? false
          : comparable.length === 0 ? null : availableQuantity >= ingredient.quantity*servings,
       expiringSoon: batches.some((item) => item.expiring_soon),
       avoided: avoided.includes(normalize(ingredient.name)) ||
@@ -73,7 +76,8 @@ const matchRecipe = (recipe, ingredients, stock, preferences = {}, units = [], s
   });
   const missingIngredients = matched.filter((item) => !item.available);
   const expiringIngredientCount = matched.filter((item) => item.expiringSoon).length;
-  const plan = planConsumption(ingredients,stock,units,servings);
+  const plan = planConsumption(ingredients.filter(i=>!(i.isPantryStaple&&preferences.pantry_enabled!==false)),stock,units,servings);
+  if(ingredients.length&&ingredients.every(i=>i.isPantryStaple&&preferences.pantry_enabled!==false))plan.canCook=true;
   if(recipe.quantityNotes){plan.canCook=false;plan.missing.push({ingredientId:null,name:'Ghi chú định lượng theo nguồn',reason:'UNSPECIFIED',measureText:recipe.quantityNotes,missingQuantity:null});}
   return {
     ...recipe,
@@ -95,7 +99,8 @@ const loadRecipes = async (userId, filters = {}) => {
             r.region_id AS "regionId", rg.name AS "regionName",r.dish_type AS "dishType",r.cuisine,r.quantity_notes AS "quantityNotes",
              EXISTS(SELECT 1 FROM favorites f WHERE f.recipe_id = r.id AND f.user_id = $1) AS "isFavorite",
              (SELECT ROUND(AVG(rv.rating),2)::float8 FROM recipe_reviews rv WHERE rv.recipe_id=r.id AND rv.visible) AS "averageRating",
-             (SELECT COUNT(*)::int FROM recipe_reviews rv WHERE rv.recipe_id=r.id AND rv.visible) AS "reviewCount"
+              (SELECT COUNT(*)::int FROM recipe_reviews rv WHERE rv.recipe_id=r.id AND rv.visible) AS "reviewCount",
+              (SELECT COUNT(*)::int FROM cooking_sessions cs WHERE cs.recipe_id=r.id AND cs.user_id=$1) AS "cookedCount"
      FROM recipes r JOIN regions rg ON rg.id = r.region_id
      WHERE ($2::int IS NULL OR r.id = $2)
        AND ($3::text = '' OR r.name ILIKE '%' || $3 || '%')
@@ -109,17 +114,19 @@ const loadRecipes = async (userId, filters = {}) => {
   if (!result.rows.length) return [];
   const [ingredients, context] = await Promise.all([
     pool.query(
-      `SELECT ri.recipe_id, i.id, i.name, c.name AS "categoryName",
+      `SELECT ri.recipe_id, i.id, i.name,i.is_pantry_staple AS "isPantryStaple",i.selection_tip AS "selectionTip", c.name AS "categoryName",
               ri.quantity::float8 AS quantity, ri.unit,ri.measure_text AS "measureText"
        FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
        LEFT JOIN ingredient_categories c ON c.id = i.category_id
        WHERE ri.recipe_id = ANY($1::int[]) ORDER BY i.name`, [result.rows.map((r) => r.id)]),
     getContext(userId),
   ]);
-  return result.rows.map((recipe) => matchRecipe(recipe,
+  const recipes=result.rows.map((recipe) => matchRecipe(recipe,
     ingredients.rows.filter((item) => item.recipe_id === recipe.id).map(({ recipe_id, ...item }) => item),
      context.stock, context.preferences,context.units,filters.servings || 1))
     .filter((recipe) => filters.canCook === undefined || recipe.canCook === filters.canCook);
+  if(filters.sort==='frequent')recipes.sort((a,b)=>b.cookedCount-a.cookedCount||a.name.localeCompare(b.name,'vi')||a.id-b.id);
+  return recipes;
 };
 
 module.exports = { positiveId, parseFilters, paginate, getContext, matchRecipe, loadRecipes };

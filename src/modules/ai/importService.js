@@ -14,7 +14,7 @@ async function importIngredients(req) {
     return {
       ingredientId: id(item.ingredientId, 'ingredientId'),
       quantity: quantity(item.quantity),
-      unit: text(item.unit, 'unit', 30),
+      unit: item.unit==null||item.unit===''?null:text(item.unit, 'unit', 30),
       expiresAt: item.expiresAt == null ? null : date(item.expiresAt),
     };
   });
@@ -31,9 +31,10 @@ async function importIngredients(req) {
     for (const item of items) {
       if (!(await client.query('SELECT id FROM ingredients WHERE id=$1 FOR KEY SHARE', [item.ingredientId])).rows.length)
         fail(404, 'Không tìm thấy nguyên liệu chuẩn');
+      const resolvedUnit=await require('../catalog/ingredientDefaults').resolveUnit(client,item.ingredientId,item.unit);
       const record = await client.query(`INSERT INTO user_ingredients(user_id,ingredient_id,quantity,unit,expires_at)
         VALUES($1,$2,$3,$4,$5) RETURNING id, ingredient_id, quantity::float8, unit, expires_at::text`,
-      [req.user.userId, item.ingredientId, item.quantity, item.unit, item.expiresAt]);
+      [req.user.userId, item.ingredientId, item.quantity, resolvedUnit, item.expiresAt]);
       ingredients.push(record.rows[0]);
     }
     const result = { message: 'Đã thêm các nguyên liệu đã xác nhận vào tủ', ingredients };

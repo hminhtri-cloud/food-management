@@ -47,6 +47,8 @@ const create = endpoint(async (req, res) => {
       return { session: await detail(client, req.user.userId, previous.id), replayed: true };
     }
     const dish = await recipe(client, recipeId);
+    const pantry=await require('../catalog/ingredientDefaults').pantryEnabled(client,req.user.userId);
+    const tracked=dish.ingredients.filter(i=>!(pantry&&i.isPantryStaple));
     if(planId){const plan=(await client.query('SELECT recipe_id,servings,cooking_session_id FROM meal_plans WHERE id=$1 AND user_id=$2 FOR UPDATE',[planId,req.user.userId])).rows[0];if(!plan)fail(404,'Không tìm thấy món trong thực đơn của bạn');if(plan.cooking_session_id)fail(409,'Món thực đơn này đã ghi nhận nấu');if(plan.recipe_id!==recipeId||plan.servings!==multiplier)fail(409,'Món hoặc số phần trong thực đơn đã thay đổi. Mở lại thực đơn trước khi nấu');}
     const units = await getUnits(client);
     // Khóa theo ID trước; FEFO thực hiện sau để thứ tự khóa luôn nhất quán.
@@ -65,11 +67,12 @@ const create = endpoint(async (req, res) => {
         consumed.push({ ...batch, used: entry.quantity });
       }
     } else {
-      if(dish.quantityNotes||dish.ingredients.some(item=>item.quantity==null))fail(409,'Nguồn chưa ghi đủ lượng của mọi nguyên liệu. Chọn chế độ lượng thực tế đã dùng hoặc bổ sung định lượng trước khi nấu tự động');
+      if(dish.quantityNotes||tracked.some(item=>item.quantity==null))fail(409,'Nguồn chưa ghi đủ lượng của mọi nguyên liệu. Chọn chế độ lượng thực tế đã dùng hoặc bổ sung định lượng trước khi nấu tự động');
       const allocation=planId?await require('../planning/reservationService').allocate(req.user.userId,{client}):null;
       const reserved=allocation?.allocations.find(item=>item.planId===planId);
       if(reserved){if(!reserved.canCook)fail(409,'Phần nguyên liệu dành cho món này chưa đủ; kiểm tra thực đơn và mua bổ sung');for(const used of reserved.used){const batch=stock.find(item=>item.id===used.fridgeItemId);if(!batch)fail(409,'Lô giữ chỗ đã thay đổi');consumed.push({...batch,used:used.quantity});}}
-      else{const plan = planConsumption(dish.ingredients,stock,units,multiplier);
+      else{const plan = planConsumption(tracked,stock,units,multiplier);
+        if(!tracked.length&&dish.ingredients.length)plan.canCook=true;
         if (!plan.canCook) fail(409,"Không đủ nguyên liệu hoặc không thể trừ chính xác theo đơn vị hiện có");
         consumed.push(...plan.consumed);}
     }

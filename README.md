@@ -3,11 +3,15 @@
 ## Bản completion 11/12/2026
 
 Worktree độc lập; xem [REPORT.md](REPORT.md) để biết quyết định, bằng chứng kiểm thử
-và các bước còn bị chặn. Backend production đã triển khai Docker revision 2 từ
+và các bước còn bị chặn. Backend production đã triển khai Docker `admin-web-20261212-1` từ
 Harbor; cập nhật code tiếp theo cần build/push/pull image, không chỉ git pull.
 
 - [AI ảnh, hóa đơn, chat và import xác nhận](docs/ai-features.md)
 - [Docker image → Harbor → EC2 và rollback](docs/container-deployment.md)
+- [Admin Web: giao diện quản trị, bảo mật và kiểm thử](docs/admin-web.md)
+- Web quản trị: `/admin/` trên cổng Admin; Swagger tại `/` được giữ nguyên.
+- Truy cập web: **https://admin-api.hminhtri.cloud/admin/**, dùng tài khoản ADMIN hiện có.
+- `npm run test:admin-web`: 16 luồng trình duyệt với database test trên localhost.
 - `npm run test:docker`: smoke bằng PostgreSQL/container riêng, không dùng DB thật.
 - `node scripts/check-android-contract.cjs <ApiService.java>`: đối chiếu toàn bộ
   method/path Android với Swagger.

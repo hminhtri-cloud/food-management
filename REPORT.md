@@ -1,5 +1,170 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Cập nhật Git — 13/12/2026
+
+- Theo yêu cầu push của anh, đã kiểm tra lại: thư mục repo gốc và metadata Git
+  hiện truy cập được. Không reinitialize Git hoặc viết lại lịch sử.
+- Tiếp tục nhánh `completion/20261211-backend` của
+  `https://github.com/hminhtri-cloud/food-management`, không ghi trực tiếp main.
+- Fetch xác nhận nhánh local không lệch upstream trước commit. Kiểm tra thay đổi
+  không chứa file bí mật, APK/build hay chữ ký credential phổ biến; môi trường
+  và bằng chứng local vẫn được gitignore. Push Git không đồng nghĩa deploy server.
+- Các ghi chú mất metadata bên dưới mô tả tình trạng ngày 12/12, không còn là
+  blocker Git hiện tại; blocker hạ tầng production chưa được xác nhận đã hết.
+
+## Đơn giản hóa ứng dụng — 12/12/2026
+
+**Chưa triển khai production bản này.** AWS DescribeInstances bị explicit deny
+qua policy `voc-cancel-cred`; SSH đến địa chỉ backend đã biết timeout, URL
+`https://api.hminhtri.cloud/api/health` trả HTTP 530 khi kiểm tra lại.
+Không thay quyền IAM, không khởi tạo hạ tầng mới, không ghi đè dữ liệu production.
+Các kết quả triển khai ở mục lịch sử bên dưới không chứng minh server hiện còn hoạt động.
+
+### Quyết định và phạm vi
+
+- Chi tiết lý do chọn giao diện và quy tắc dữ liệu ở
+  [`docs/simple-experience.md`](docs/simple-experience.md).
+- Camera thành nút Thêm mặc định, pet Hỏi Bếp mở chat, scan dùng dòng ngắn và
+  sửa riêng từng nguyên liệu trước một lần xác nhận chung. Không tự nhập kho.
+- Tủ dùng dòng gọn, tab nhóm, ẩn lượng 0; chỉ một mục Bỏ khỏi tủ phân biệt
+  đã dùng/bỏ đi. Mẹo chọn thực phẩm nằm trong chi tiết, không thêm khung thông tin.
+- Đơn vị bỏ trống lấy mặc định danh mục. Không chuyển đổi tồn kho cũ hoặc đoán
+  trọng lượng từ số quả. Tên người dùng giữ dấu tiếng Việt; nút auth màu nhẹ.
+- Gạo/gia vị cơ bản mặc định có sẵn bằng preference có thể tắt, không tạo kho giả.
+- Lập ngẫu nhiên 1–14 ngày, chọn bữa, theo tủ hoặc tự do; ưu tiên món Việt khi
+  có lựa chọn phù hợp. Preview không ghi; confirm kiểm tra revision và lưu
+  lịch + shopping atomic. Giữ ngày đã lên lịch, dị ứng và không dùng kho hai lần.
+- Đã mua đủ thu thập snapshot phân trang, xác nhận chung rồi chuyển atomic,
+  tối đa 500 mục; retry không tạo lô trùng. Hay nấu đếm phiên nấu của riêng user.
+- Migration `simple_experience.sql` và seed được nối vào `scripts/database.js`.
+  Bổ sung 12 món trái cây, giữ công thức cũ. 200 g là khẩu phần Bếp Nhà gợi ý,
+  không phải số đo trích nguồn; không sửa tồn kho cá nhân.
+
+### Kiểm chứng local
+
+- Database mới cách ly `food_simple_test_20261212_03491a`: migration + seed
+  thành công; 105 món quốc tế + 81 món Việt + 12 tráng miệng được nạp.
+- Backend **94/94 pass**, không skip/error; Admin Web **16/16** Chrome/HTTP/
+  PostgreSQL thật pass. Bằng chứng `.verification/simple-backend-junit.xml`,
+  `.verification/simple-backend-summary.json`, `.verification/admin-web/`.
+- Database test cũ chạm rate limit sau chạy lặp; không tắt bảo vệ production,
+  chuyển database mới để chạy cuối.
+- Android lượt cuối **26/26 instrumentation pass** với danh mục thật trên
+  database mới cách ly. Đã sửa test chờ debounce/HTTP, tìm nguyên liệu dưới vùng
+  hiển thị và chọn dòng trái cây đang hiển thị (không sửa app để giả kết quả).
+  Bằng chứng `.emulator/instrumentation.txt` và 24 ảnh trong
+  `../food-completion-android/.emulator/screenshots/`. Đã xem ảnh tủ 40 món,
+  scan gọn và preview tuần: nhãn Sửa không vỡ dòng, pet không đè thanh điều hướng.
+- Build cuối 1.1.0: **39/39 unit pass**, debug + release R8 thành công;
+  lint 0 errors, còn 440 warnings (không tuyên bố lint sạch hoàn toàn).
+  APK đã build lại với hai URL public, kiểm tra trong DEX không còn hai URL
+  emulator `10.0.2.2:3000/3010`; chữ ký debug được apksigner xác minh.
+  Bản cài thử:
+  `/Users/huynhminhtri/project/food-delivery-1.1.0-20261212/BepNha-1.1.0-public-debug.apk`.
+  SHA-256 `2256619b708fbcf0b72c97d45828eaf32fd0289f029b6042eaef5a8c5ac11289`.
+  Release unsigned cùng thư mục chỉ dành để owner ký, không cài trực tiếp.
+- AI trong instrumentation là transport giả lập; HTTP/PostgreSQL và Camera
+  emulator thật. Không gọi đây là lượt kiểm thử Gemini production mới.
+
+### Chưa hoàn thành do môi trường
+
+- Chưa backup/deploy migration/seed/image mới lên production vì server không
+  truy cập được. Chưa thể kiểm tra dữ liệu live được giữ hoặc APK nối server mới.
+- Git metadata của repo gốc mất; không tự tạo Git mới, không commit/push.
+- Vẫn cần owner signing key để phát hành release có chữ ký; chưa thử thiết bị thật.
+
+## Bổ sung Admin Web — 12/12/2026
+
+### Tài khoản Admin theo yêu cầu bổ sung của anh
+
+- Đã tạo `admin.web@hminhtri.cloud`, role ADMIN/status ACTIVE trên production.
+- Không ghi đè hoặc reset tài khoản có sẵn; mật khẩu ngẫu nhiên mạnh, bcrypt
+  cost 12. Không ghi mật khẩu vào source, báo cáo, image hoặc file cấu hình.
+- Đăng nhập cổng Admin thành công; phiên dùng để kiểm chứng đã logout/thu hồi.
+- Không dùng credential công khai kiểu admin/admin; khuyến nghị anh đổi mật
+  khẩu trong mục Tài khoản quản trị sau lần đăng nhập đầu.
+
+### Quyết định và lý do
+
+1. Phong cách công cụ quản trị: trắng ngà/xám và một xanh trầm, font hệ thống,
+   bảng và khoảng trắng; không gradient, màu sặc sỡ, số liệu mẫu hoặc hiệu ứng
+   trang trí. Bám yêu cầu giao diện đơn giản, chuyên nghiệp của anh.
+2. Web ở `/admin/` trên cổng Admin hiện có, Swagger vẫn ở `/`. Dùng ES modules
+   tự host, không thêm server/CDN/framework runtime, tránh thêm tài nguyên AWS,
+   CORS hoặc quy trình build frontend không cần thiết. Dockerfile đã copy src.
+3. Không tạo backend thứ hai hoặc sửa hợp đồng Android. Web dùng đúng endpoints
+   Admin hiện có: tổng quan, CRUD catalog, người dùng, reviews, thống kê AI.
+4. Không tự tạo Admin mặc định. JWT/refresh chỉ trong bộ nhớ tab, không browser
+   storage; reload cần login lại. Có refresh đồng bộ, logout thu hồi token, chặn
+   kết quả trả chậm của phiên cũ. Đánh đổi tiện lợi reload để không lưu token lâu.
+5. CSP strict không inline/eval; escape dữ liệu, chặn URL ảnh không an toàn,
+   không truyền JWT cho ảnh bên ngoài. Mọi quyền vẫn kiểm tra ở server.
+6. Công thức giữ lượng null + nguyên văn nguồn nếu chưa biết; không bịa lượng,
+   không lặp nguyên liệu. Upload ảnh theo cơ chế 5 MB/WebP đã có; ảnh bỏ dở
+   dùng maintenance hiện hành, không tự xóa ảnh được tham chiếu.
+7. Xóa/khóa/duyệt phải xác nhận; lỗi tham chiếu hiển thị và giữ modal. Không tự
+   retry mutation khi lỗi mạng và không giả đã lưu. Hỗ trợ tải/rỗng/lỗi/retry,
+   debounce tìm kiếm, phân trang, bàn phím, menu mobile và bảng cuộn ngang.
+
+### Kiểm chứng
+
+- Backend **87/87 pass**, không skip/error: 81 cũ + 6 bài mới về escape, URL,
+  CSP/static assets, logout, refresh đồng thời, lỗi mạng và cách ly phiên.
+  Đã cập nhật `.verification/backend-junit.xml` và `backend-summary.json`.
+- Playwright chạy Chrome thật, HTTP/Express và PostgreSQL local test thật:
+  **16/16 browser journeys pass**. Không dùng mock API hoặc Gemini.
+- Bao gồm chặn USER login Admin, CRUD nhóm/nguyên liệu/vùng miền/công thức,
+  upload ảnh thật và lượng null/0.75, XSS text, tìm/lọc/phân trang/rỗng,
+  lỗi mạng/retry, xóa đang tham chiếu, khóa/mở khóa fixture user (không tự khóa),
+  review moderation, thống kê AI/ngày sai, responsive 390px và logout revoke.
+- Bằng chứng: `.verification/admin-web/result.json` và 7 screenshot.
+  Ảnh dùng database test và tài khoản kiểm thử riêng, không phải số liệu production.
+- Đã trực tiếp đọc ảnh desktop và mobile sau khi tải dữ liệu, không chỉ chụp
+  màn loading. Có 58 Activities Android cũ không liên quan, không sửa Android.
+
+### Hạ tầng và image
+
+- AWS xác nhận hai EC2 vẫn running nhưng IP đổi: backend `54.237.232.162`,
+  Harbor `54.81.47.148`; private IP Harbor giữ `172.31.33.97`.
+- DNS công khai Harbor vẫn trỏ `3.93.62.207` nên không thể pull/push qua IP cũ.
+  Không mua EIP/EC2 và không dùng khóa Cloudflare chưa được cấp.
+- Trên đúng hai máy Food đã thêm `/etc/hosts` entry có marker
+  `food-managed-private-registry`, trỏ hostname Harbor về private IP VPC.
+  File gốc backup `/etc/hosts.food-admin-web-20261212.bak`; không ghi đè mapping
+  không thuộc lượt làm này. TLS vẫn xác minh hostname/cert, không insecure registry.
+  Chỉ sửa đường truy cập registry nội bộ, không tuyên bố DNS public đã được sửa.
+- Harbor 9 container runtime đều healthy. Build/push `admin-web-20261212-1`
+  thành công, reuse robot pull-only hiện có, không tạo thêm quyền/credential.
+- Image digest:
+  `sha256:07c4df13dcc9463f4d58a15efe1b4e472bf33ea37b6e4dada98f9b9cdff1caf4`.
+- Context curated không chứa .env/key/Git/uploads; `npm ci --omit=dev` trên
+  image báo 0 vulnerabilities. Playwright chỉ devDependency, không vào runtime.
+- Deploy helper bổ sung candidate Admin port 13010: web/CSP/assets/API 401
+  phải đúng trước cutover; post-cutover kiểm tra web, giữ rollback revision 2.
+- Đã backup PostgreSQL consistent và config image cũ tại
+  `/home/ubuntu/food-backup-before-adminweb-20261212` trước cutover.
+- **Triển khai thành công:** user/admin healthy, pin digest trên, release
+  `admin-web-20261212-1`. Candidate web/CSP/module/API-auth đều pass trước cutover.
+  Migration/seed chạy lặp báo 0 món mới, không thay schema mới cho web.
+- Chrome qua **domain public thật**: `/admin/` HTTP 200, CSS/modules hoạt động,
+  login tài khoản không tồn tại trả đúng 401 và hiển thị lỗi; không tạo fixture
+  account production. API `/api/admin/users` chưa xác thực vẫn 401, Swagger `/`
+  HTTP 200. Health hai cổng đúng release, Admin có `admin-web-v1`.
+- `.verification/admin-web/production.json` và `08-production-login.png` là bằng
+  chứng public. Phép thử này không giả thành đăng nhập thành công production;
+  16 bài có đăng nhập/CRUD chạy trên database test, được ghi riêng.
+- Cloudflare tự chèn beacon analytics; CSP self-only **chặn đúng** script bên
+  thứ ba đó. Không nới CSP để chạy tracking. 0 lỗi JavaScript/CSP của ứng dụng;
+  production evidence ghi rõ cảnh báo beacon bị chặn, không che giấu console.
+- Production sau triển khai: **21 users, 440 ingredients, 193 recipes,
+  10 user_ingredients**, UID 1000, không có `/app/.env`. Không tuyên bố users
+  vẫn 20 vì có thể anh đã thêm tài khoản sau lượt cũ; không đọc/xóa tài khoản đó.
+- PM2 vẫn saved stopped cho rollback, PostgreSQL/tunnel vẫn trên host. Public
+  Harbor DNS vẫn cần sửa A record về IP hiện tại; private pull/push đã hoạt động.
+  Web Admin public qua tunnel không bị phụ thuộc lỗi DNS registry.
+- Source vẫn không commit/push được vì metadata repo gốc bị mất; không tự tạo
+  lại Git. Tài liệu sử dụng/phạm vi: `docs/admin-web.md`.
+
 > **Cập nhật Android sau cùng:** đã đủ ổ đĩa và chạy emulator thành công:
 > **21/21 instrumentation tests**, gồm Camera hệ thống và 5 bài AI; **37/37 unit
 > tests**, lint/debug/release R8 pass. UI dùng backend/DB local thật, riêng Gemini

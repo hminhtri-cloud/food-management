@@ -20,23 +20,28 @@ const savePlan=update=>endpoint(async(req,res)=>{const data=body(req.body),planI
  return getPlan(client,req.user.userId,result.rows[0].id);});res.status(update?200:201).json({plan:item});
 });
 const deletePlan=endpoint(async(req,res)=>{await transaction(async client=>{await lockUser(client,req.user.userId);const result=await client.query("DELETE FROM meal_plans WHERE id=$1 AND user_id=$2 RETURNING id",[id(req.params.id),req.user.userId]);if(!result.rows.length)fail(404,"Không tìm thấy thực đơn");});res.json({message:"Đã xóa thực đơn"});});
-const planShopping=endpoint(async(req,res)=>{
- const data=body(req.body);if(data.from===undefined||data.to===undefined)fail(400,"Cần from và to");const period=range(data,31);
- const warnings=[];const items=await transaction(async client=>{await lockUser(client,req.user.userId);
- const plans=(await client.query("SELECT * FROM meal_plans WHERE user_id=$1 AND cooking_session_id IS NULL AND planned_date BETWEEN $2 AND $3 ORDER BY planned_date,id",[req.user.userId,period.from,period.to])).rows;
+const buildShopping=async(client,userId,period)=>{
+ const warnings=[];
+ const pantry=await require('../catalog/ingredientDefaults').pantryEnabled(client,userId);
+ const plans=(await client.query("SELECT * FROM meal_plans WHERE user_id=$1 AND cooking_session_id IS NULL AND planned_date BETWEEN $2 AND $3 ORDER BY planned_date,id",[userId,period.from,period.to])).rows;
  if(plans.some(p=>!p.recipe_id))fail(409,"Có món trong thực đơn đã bị xóa");
  const units=await getUnits(client),pools=(await client.query(`SELECT ingredient_id,quantity::float8 AS quantity,unit,expires_at::text AS expiry FROM user_ingredients
  WHERE user_id=$1 AND quantity>0 AND(expires_at IS NULL OR expires_at>=CURRENT_DATE)
- UNION ALL SELECT ingredient_id,quantity::float8,unit,NULL::text FROM shopping_items WHERE user_id=$1 AND moved_at IS NULL`,[req.user.userId])).rows
+ UNION ALL SELECT ingredient_id,quantity::float8,unit,NULL::text FROM shopping_items WHERE user_id=$1 AND moved_at IS NULL`,[userId])).rows
  .map(row=>({...row,info:unitInfo(row.unit,units),remaining:cents(row.quantity)*unitInfo(row.unit,units).factor})).sort((a,b)=>(a.expiry||'9999-12-31').localeCompare(b.expiry||'9999-12-31'));
  const needs=new Map();
  for(const plan of plans){const dish=await recipe(client,plan.recipe_id),plannedDate=typeof plan.planned_date==='string'?plan.planned_date:(await client.query("SELECT planned_date::text AS date FROM meal_plans WHERE id=$1",[plan.id])).rows[0].date;
  if(dish.quantityNotes)warnings.push({recipeId:dish.id,message:dish.quantityNotes});
- for(const ingredient of dish.ingredients){if(ingredient.quantity==null){warnings.push({recipeId:dish.id,ingredientId:ingredient.ingredientId,message:ingredient.measureText||'Chưa có định lượng'});continue;}const info=unitInfo(ingredient.unit,units);let missing=cents(ingredient.quantity)*plan.servings*info.factor;
+  for(const ingredient of dish.ingredients){if(pantry&&ingredient.isPantryStaple)continue;if(ingredient.quantity==null){warnings.push({recipeId:dish.id,ingredientId:ingredient.ingredientId,message:ingredient.measureText||'Chưa có định lượng'});continue;}const info=unitInfo(ingredient.unit,units);let missing=cents(ingredient.quantity)*plan.servings*info.factor;
  for(const available of pools.filter(p=>p.ingredient_id===ingredient.ingredientId&&p.info.group===info.group&&(!p.expiry||p.expiry>=plannedDate))){const used=Math.min(missing,available.remaining);missing-=used;available.remaining-=used;}
  if(missing){const k=JSON.stringify([ingredient.ingredientId,info.group]);const entry=needs.get(k)||{ingredientId:ingredient.ingredientId,unit:info.group==='mass'?'g':info.group==='volume'?'ml':info.code,base:0};entry.base+=missing;needs.set(k,entry);}
  }}
- const added=[];for(const need of needs.values()){const amount=quantity(Math.ceil(need.base)/100);const inserted=(await client.query(`INSERT INTO shopping_items(user_id,ingredient_id,quantity,unit) VALUES($1,$2,$3,$4) RETURNING id,ingredient_id AS "ingredientId",quantity::float8 AS quantity,unit`,[req.user.userId,need.ingredientId,amount,need.unit])).rows[0];added.push(inserted);}return added;
- });res.status(items.length?201:200).json({items,period,warnings});
+ const added=[];for(const need of needs.values()){const amount=quantity(Math.ceil(need.base)/100);const inserted=(await client.query(`INSERT INTO shopping_items(user_id,ingredient_id,quantity,unit) VALUES($1,$2,$3,$4) RETURNING id,ingredient_id AS "ingredientId",quantity::float8 AS quantity,unit`,[userId,need.ingredientId,amount,need.unit])).rows[0];added.push(inserted);}
+ return{items:added,period,warnings};
+};
+const planShopping=endpoint(async(req,res)=>{
+ const data=body(req.body);if(data.from===undefined||data.to===undefined)fail(400,"Cần from và to");const period=range(data,31);
+ const result=await transaction(async client=>{await lockUser(client,req.user.userId);return buildShopping(client,req.user.userId,period);});
+ res.status(result.items.length?201:200).json(result);
 });
-module.exports={listPlans,createPlan:savePlan(false),updatePlan:savePlan(true),deletePlan,planShopping,range};
+module.exports={listPlans,createPlan:savePlan(false),updatePlan:savePlan(true),deletePlan,planShopping,range,buildShopping};

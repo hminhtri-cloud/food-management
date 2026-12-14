@@ -9,6 +9,11 @@ VM cần có Internet, khoảng 2 vCPU/4 GiB RAM và ít nhất 6 GiB disk trố
 đề xuất cho lần build này, không phải cam kết công suất. Không tự tạo thêm VM
 hoặc gói cloud trả phí nào. Mở SSH22 theo cấu hình Azure của anh trước.
 
+Script thử `sudo -n true` trước. Nếu tài khoản Azure có sudo không cần mật khẩu
+thì không gọi `sudo -v`, vì một số chính sách có thể khiến riêng lệnh này hỏi
+mật khẩu dù các lệnh sudo thực tế đã được cho phép. Chỉ khi cần xác thực script
+mới hỏi mật khẩu Ubuntu; đây không phải mật khẩu app/Azure hoặc file PEM.
+
 ## 2. Chạy
 
 Ngay trong SSH Ubuntu:

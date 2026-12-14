@@ -1,5 +1,18 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Sửa bước kiểm tra sudo của installer — 14/12/2026
+
+- VM mới có `sudo -n true` thành công nhưng `sudo -v` vẫn hỏi mật khẩu.
+  Installer trước đây gọi `sudo -v` vô điều kiện, gây chặn cài đặt không cần thiết.
+- Thử lệnh sudo không tương tác trước; nếu được phép thì không gọi `sudo -v`.
+  Chỉ xác thực tương tác khi kiểm tra đầu thất bại, sau đó xác nhận lại quyền.
+  Không sửa sudoers, đặt lại mật khẩu hay thay đổi quyền tài khoản Ubuntu.
+- **38/38 installer tests pass**, gồm 3 test mới cho sudo không mật khẩu,
+  sudo cần xác thực và xác thực thất bại dừng trước khi cài. Python compile và
+  `git diff --check` pass. Không chạy installer trên VM Azure thật trong lượt sửa.
+- Có thể tải script mới và chạy lại cùng `--source-ref`/thư mục cũ để tiếp tục;
+  không xóa marker, `.env` hoặc database để xử lý lỗi sudo.
+
 ## Gộp các nhánh backend vào main — 14/12/2026
 
 - Nền `origin/main` tại `775a41f` đã bao gồm admin-roles qua PR #4.

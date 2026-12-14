@@ -26,6 +26,40 @@ class FakeInstaller(setup.Installer):
 
 
 class SetupTests(unittest.TestCase):
+    def test_passwordless_sudo_does_not_prompt_for_validation_password(self):
+        args = setup.parser().parse_args([])
+        instance = FakeInstaller(args)
+        instance.authorize_sudo()
+        self.assertEqual(instance.commands, [
+            (["sudo", "-n", "true"], {"capture": True})
+        ])
+
+    def test_password_required_sudo_validates_once_then_checks_noninteractive_access(self):
+        instance = FakeInstaller(setup.parser().parse_args([]))
+        calls = []
+        def run(command, **kwargs):
+            calls.append(command)
+            if len(calls) == 1:
+                raise setup.SetupError("password required")
+            return ""
+        instance.run = run
+        instance.authorize_sudo()
+        self.assertEqual(calls, [
+            ["sudo", "-n", "true"], ["sudo", "-v"], ["sudo", "-n", "true"]
+        ])
+
+    def test_failed_sudo_authentication_stops_before_installation(self):
+        instance = FakeInstaller(setup.parser().parse_args([]))
+        calls = []
+        def run(command, **kwargs):
+            calls.append(command)
+            raise setup.SetupError("authentication failed")
+        instance.run = run
+        instance.guard_runtime = lambda: self.fail("Must not inspect/install after auth failure")
+        with self.assertRaises(setup.SetupError):
+            instance.dependencies()
+        self.assertEqual(calls, [["sudo", "-n", "true"], ["sudo", "-v"]])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "runtime"

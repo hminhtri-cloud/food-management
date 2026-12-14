@@ -222,9 +222,21 @@ class Installer:
         except BlockingIOError:
             raise SetupError("Một lần setup khác đang chạy ở thư mục này.")
 
+    def authorize_sudo(self):
+        # Azure can allow NOPASSWD commands while `sudo -v` still prompts
+        # because of a different verifypw policy. Try the actual capability.
+        try:
+            self.run(["sudo", "-n", "true"], capture=True)
+            return
+        except SetupError:
+            pass
+        print("Sudo yêu cầu xác thực: nhập mật khẩu tài khoản Ubuntu nếu đã đặt.", flush=True)
+        self.run(["sudo", "-v"])
+        self.run(["sudo", "-n", "true"], capture=True)
+
     def dependencies(self):
         print("[1/8] Cài Docker, Compose và PostgreSQL 16...", flush=True)
-        self.run(["sudo", "-v"])
+        self.authorize_sudo()
         # Refuse busy ports/foreign projects before apt can upgrade their services.
         self.guard_runtime()
         self.run(["sudo", "-n", "apt-get", "update"])

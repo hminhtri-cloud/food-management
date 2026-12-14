@@ -17,7 +17,8 @@
     "maintenance": "node scripts/maintenance.js",
     "smoke": "node scripts/smoke.js",
     "test:docker": "node scripts/docker-smoke.cjs",
-    "test:admin-web": "node scripts/test-admin-web.cjs"
+    "test:admin-web": "node scripts/test-admin-web.cjs",
+    "test:user-web": "node scripts/test-user-web.cjs"
   },
   "keywords": [],
   "author": "",

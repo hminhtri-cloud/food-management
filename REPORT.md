@@ -1,5 +1,47 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## User Web — 14/12/2026 (trạng thái hiện hành)
+
+- **Web người dùng đã deploy:** https://api.hminhtri.cloud/app/ .
+  Admin giữ https://admin-api.hminhtri.cloud/admin/ ; Swagger ở `/` hai portal.
+- Dùng cùng USER/API/database với Android, không nhân đôi business logic.
+  `src/user-web/` chứa HTML/CSS/ES modules, Express route ở
+  `src/modules/account/userWebRoutes.js`; không cần npm build frontend riêng.
+- Home/tủ/món/lịch 7 ngày/soạn nhiều bữa/random/đi chợ/checkbox/nấu/lịch sử,
+  scan có review/import chọn lọc, chat hai phía, gia đình/tủ chung, khẩu vị,
+  hồ sơ, bảo mật, nhắc hạn và hao hụt. Chi tiết: [User Web](docs/user-web.md).
+- Desktop sidebar, mobile bottom navigation; bộ lọc cuộn theo list, search icon,
+  auto-pagination, expiry day steppers; không có Back ở Home.
+- Chat AES-GCM trong IndexedDB, non-extractable key, tách origin/tài khoản.
+  Không đồng bộ lịch sử local Android. Session token chỉ ở memory tab, không
+  lưu localStorage/sessionStorage; reload toàn trang cần login lại.
+- **107/107 backend tests**, không skipped/error/failure:
+  `.verification/user-web-backend-junit.xml`, `user-web-backend-summary.json`.
+- **25/25 User Web browser checks** HTTP/PostgreSQL thật, viewport desktop/mobile:
+  gồm scan 5→2, chat mã hóa/tách tài khoản/XSS, nấu nhận response bị đứt rồi retry
+  cùng UUID không trừ hai lần, revision 409 giữ draft/không ghi đè thiết bị khác.
+  `.verification/test-user-web-final.txt`, `user-web/result.json`, ảnh cùng thư mục.
+  AI transport là stub trong tiến trình test, không phải provider live.
+- **16/16 Admin Web journeys** pass lại; contract Android vẫn **109/117** khớp.
+- Production image local `food-management/backend:user-web-20261214-2`,
+  ID `sha256:6074595cb29ea6dd61360d8c577eef1bfa9d198cc4ec4acc59b03c8aca0ff691`.
+  Candidate được kiểm tra trước cutover; hai container healthy, release
+  `user-web-20261214-2`, capability `user-web-v1`. Không migrate/seed lại production.
+- Backup trước deploy `backups/before-userweb-20261214` trên Azure và bản dump
+  riêng `~/food-azure-private-backups/before-userweb-20261214.dump` trên Mac.
+  Sau deploy/public smoke: **1 user gốc, 0 lô giữ nguyên**, hash snapshot bằng nhau.
+  Không in/export danh tính, mật khẩu hay token thật.
+- Public HTTPS browser đã pass đăng ký/login, Home/kho/món/lịch/chat rỗng/account,
+  mobile viewport và logout; tài khoản test đã xóa. Hai health/Web/Swagger 200,
+  SHA-256 module public khớp source local. `.verification/user-web-public/`,
+  `user-web-public-health.json`, `user-web-retention.txt`.
+- Có phát hiện Cloudflare auto-inject analytics bị CSP chặn ở bản deploy đầu;
+  bản cuối dùng `no-store, no-transform` cho HTML, không nới script-src sang bên
+  thứ ba. Public browser test cuối không có lỗi runtime/CSP.
+- Giới hạn: chưa Web Push nền (không giả browser là Android); timer cần tab còn
+  hoạt động, camera tùy browser; AI/OTP/mail/SMS/FCM live chưa được xác nhận mới.
+  Không tuyên bố tương đương tuyệt đối native/đã kiểm toán bảo mật.
+
 ## Azure dựng mới — 14/12/2026 (trạng thái hiện hành)
 
 - Theo quyết định của chủ dự án: **không cần dữ liệu cũ**, dựng database mới.

@@ -30,6 +30,8 @@ app.use((req, res, next) => {
   next();
 });
 app.use('/api', userRoutes);
+app.get(/^\/app$/, (req, res) => res.redirect(308, '/app/'));
+app.use('/app', require('./src/modules/account/userWebRoutes'));
 app.use("/api", (req, res) =>
   res.status(404).json({ message: "API không tồn tại trên cổng user" }),
 );

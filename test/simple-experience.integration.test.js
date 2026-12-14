@@ -144,3 +144,50 @@ test('Simple: cooking frequency is user-scoped and random settings reject unsafe
   {startDate:today,days:1,meals:['LUNCH'],mode:'UNKNOWN'},
  ])assert.equal((await api(a,'/api/meal-plans/generate','POST',body)).status,400);
 });
+test('Random customization: cuisine/region/favorites/history filters and precise meal counts are strict',async()=>{
+ const u=await user(true),other=await user(true),region=(await pool.query('SELECT region_id FROM recipes WHERE id=$1',[dish])).rows[0].region_id;
+ const own=[];
+ for(const [type,cuisine] of [['SAVORY','INTERNATIONAL'],['SAVORY','INTERNATIONAL'],['SOUP','INTERNATIONAL'],['DESSERT','INTERNATIONAL']]){
+  const key=prefix+'-custom-'+recipes.length;
+  const row=(await pool.query("INSERT INTO recipes(slug,name,region_id,dish_type,cuisine,source_url) VALUES($1,$1,$2,$3,$4,'https://example.invalid/test') RETURNING id",[key,region,type,cuisine])).rows[0];recipes.push(row.id);own.push(row.id);
+  await pool.query("INSERT INTO recipe_ingredients(recipe_id,ingredient_id,quantity,unit) VALUES($1,$2,1,'kg')",[row.id,staple]);
+  await pool.query('INSERT INTO favorites(user_id,recipe_id) VALUES($1,$2)',[u.id,row.id]);
+ }
+ const command={startDate:addDays(today,100),days:2,meals:['BREAKFAST','DINNER'],mode:'ANY',cuisine:'INTERNATIONAL',regionIds:[region],source:'FAVORITES',mealCourses:{BREAKFAST:{DESSERT:1},DINNER:{SAVORY:2,SOUP:1,DESSERT:1}}};
+ const result=await api(u,'/api/meal-plans/generate','POST',command);assert.equal(result.status,200);
+ for(const day of result.data.days){assert.equal(day.plans.length,5);assert.equal(day.plans.filter(p=>p.meal==='DINNER'&&p.dishType==='SAVORY').length,2);assert.ok(day.plans.every(p=>own.includes(p.recipeId)));}
+ assert.equal((await api(other,'/api/meal-plans/generate','POST',command)).status,422);
+ assert.equal((await api(u,'/api/meal-plans/generate','POST',{...command,source:'COOKED'})).status,422);
+ await api(u,'/api/cooking-sessions','POST',{recipeId:own[0],allowMissing:true},randomUUID());
+ const history=await api(u,'/api/meal-plans/generate','POST',{...command,source:'COOKED',meals:['DINNER'],mealCourses:{DINNER:{SAVORY:1}}});
+ assert.equal(history.status,200);assert.ok(history.data.days.every(d=>d.plans[0].recipeId===own[0]));
+});
+test('Random reroll excludes prior dishes, preserves neighboring preview reservations and writes nothing',async()=>{
+ const u=await user(false),region=(await pool.query('SELECT region_id FROM recipes WHERE id=$1',[dish])).rows[0].region_id;
+ const second=recipes[1];
+ await pool.query('INSERT INTO favorites(user_id,recipe_id) VALUES($1,$2),($1,$3)',[u.id,dish,second]);
+ await pool.query("INSERT INTO user_ingredients(user_id,ingredient_id,quantity,unit) VALUES($1,$2,4,'kg'),($1,$3,4,'kg')",[u.id,fruit,staple]);
+ const command={startDate:addDays(today,110),days:1,meals:['DINNER'],mode:'FRIDGE',regionIds:[region],source:'FAVORITES',mealCourses:{DINNER:{SAVORY:1}}};
+ const first=await api(u,'/api/meal-plans/generate','POST',command);assert.equal(first.status,200);
+ const old=first.data.days[0].plans[0].recipeId;
+ const reroll=await api(u,'/api/meal-plans/generate','POST',{...command,excludeRecipeIds:[old]});
+ assert.equal(reroll.status,200);assert.notEqual(reroll.data.days[0].plans[0].recipeId,old);
+ const blocked=await api(u,'/api/meal-plans/generate','POST',{...command,excludeRecipeIds:[second],previewReservations:[{date:addDays(today,111),recipeId:dish,servings:2}]});
+ assert.equal(blocked.status,422);
+ assert.equal((await pool.query('SELECT count(*)::int n FROM meal_plans WHERE user_id=$1',[u.id])).rows[0].n,0);
+});
+test('Clear fridge is account-scoped, snapshot-checked, atomic and replay-safe; later batches survive',async()=>{
+ const u=await user(false),other=await user(false);
+ const add=async who=>(await api(who,'/api/fridge','POST',{ingredientId:fruit,quantity:1,unit:'kg'})).data.ingredient;
+ const a=await add(u),b=await add(u),foreign=await add(other),command={items:[a,b].map(i=>({id:i.id,quantity:1,unit:'kg',expiresAt:null}))};
+ await api(u,'/api/fridge/'+b.id,'PUT',{quantity:2});
+ assert.equal((await api(u,'/api/fridge/clear','POST',command)).status,409);
+ assert.equal((await api(u,'/api/fridge')).data.ingredients.length,2);
+ command.items[1].quantity=2;const later=await add(u);
+ const clear=await api(u,'/api/fridge/clear','POST',command);assert.equal(clear.status,200);assert.equal(clear.data.removed,2);
+ assert.equal((await api(u,'/api/fridge/clear','POST',command)).data.removed,0);
+ assert.deepEqual((await api(u,'/api/fridge')).data.ingredients.map(i=>i.id),[later.id]);
+ await api(u,'/api/fridge/clear','POST',{items:[{id:foreign.id,quantity:1,unit:'kg',expiresAt:null}]});
+ assert.equal((await api(other,'/api/fridge')).data.ingredients[0].id,foreign.id);
+ assert.equal((await fetch(base+'/api/fridge/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"items":[]}'})).status,401);
+});

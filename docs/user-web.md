@@ -1,5 +1,54 @@
 # Bếp Nhà User Web
 
+## Bản chỉnh giao diện theo góp ý 14/12/2026
+
+- Công thức: nguyên liệu chính từng dòng, lượng bên dưới; gia vị gom một mục
+  **Gia vị** với tên ngắn gọn. Mở “Xem lượng và tình trạng gia vị” khi cần lượng
+  và tình trạng từng thứ. Bỏ ghi chú “Gia vị: …” bị lặp, không xóa dữ liệu nguồn,
+  không sửa thuật toán pantry, dị ứng hay trừ kho.
+- Đổi nhãn thành **Phần ăn**. Một phần vẫn bằng lượng công thức gốc, chưa phải
+  số người vì nhiều nguồn không có suất/người đáng tin.
+- Tủ lạnh: nút **+** cạnh tiêu đề mở Chụp nguyên liệu / Scan hóa đơn / Thêm thủ
+  công. Nhóm Đồ sống, Rau/trái cây tươi, Gia vị, Đồ khô, Sữa/trứng, Khác chỉ là
+  cách trình bày, không đổi catalog dùng chung với Android.
+- Có nút quay lại trên trang Đi chợ và góc trái modal ảnh/hóa đơn. Từ review quay
+  lại cần xác nhận bỏ bản chưa nhập; không tự lưu khi quay lại.
+- Xếp món: món Việt/nước ngoài, vùng miền, tất cả/yêu thích/đã nấu; từng bữa bật
+  hoặc tắt và đặt số món từng loại (0–4/loại, tối đa 12/ngày). Ví dụ sáng 1 ăn nhẹ,
+  trưa tắt, tối 2 mặn + 1 canh + 1 tráng miệng.
+- Nút **↻ cạnh ngày trong bản gợi ý chưa lưu** đổi riêng ngày đó và tránh chọn lại
+  các món cũ của ngày. Giữ nguyên các ngày còn lại. Với FRIDGE còn giữ kho cho
+  những ngày xem trước khác. Không lặng lẽ ghi đè ngày đã lưu/nấu. Các ngày đã lưu
+  vẫn chỉnh qua Soạn ngày có revision; chưa có nút ghi đè ngẫu nhiên lịch đã lưu.
+- Cuối danh sách Đi chợ có **Đã mua đủ — thêm tất cả vào tủ**: chọn sẵn mọi dòng,
+  không bắt tick từng mục; vẫn có một bước xem lượng/hạn, bỏ chọn nếu thực tế thiếu.
+  Không lấy lượng mới do AI đoán. Endpoint move giữ chống thêm trùng khi retry.
+- Tủ có **Dọn hết tủ lạnh**, phải gõ XÓA. Gửi snapshot các lô hiện đang xem: không
+  xóa lô mới thêm sau đó, từ chối nguyên transaction nếu lô có lượng/đơn vị/hạn
+  thay đổi. Chỉ tác động tủ cá nhân, không xóa lịch sử/lịch ăn/tủ chung.
+- Trái cây có **Đã ăn hết**: xác nhận trừ lượng và ghi USED, không bắt “đã nấu”.
+  Không tự xóa trái cây sau 48 giờ hoặc tự suy đoán đã ăn.
+- Hạn lô mới được gợi ý có điều kiện, chỉnh được trước khi lưu; không áp dụng hồi
+  tố. [Bảng gợi ý và nguồn FoodSafety.gov/Extension](food-storage.md).
+- Regression: 114/114 backend, 31/31 User Web, 16/16 Admin Web; Android contract
+  109 khai báo / 117 method-path khớp. AI trong local suite vẫn là stub tách biệt.
+- Release đã chạy `user-web-20261214-3`. Public HTTPS mobile browser đã thử menu +,
+  hạn gợi ý/đã ăn hết, mua tất cả 2 dòng chưa tick, dọn tủ bằng tài khoản riêng,
+  công thức thật và đổi riêng ngày giữa của preview. Không gọi AI; xóa tài khoản
+  kiểm thử sau đó và so hash dữ liệu gốc không đổi.
+
+### Ảnh bản tinh gọn
+
+Ảnh public dùng tài khoản kiểm thử riêng; ảnh cấu hình bữa là fixture local.
+
+![Menu thêm nguyên liệu qua domain public](user-web-evidence/refinement-plus-public.png)
+
+![Công thức thật, thịt/tôm tách lượng và gia vị gom một mục](user-web-evidence/refinement-recipe-public.png)
+
+![Số món từng bữa — viewport browser mobile với dữ liệu fixture](user-web-evidence/refinement-counts-fixture.png)
+
+![Preview công thức thật, nút đổi cạnh riêng từng ngày](user-web-evidence/refinement-reroll-public.png)
+
 Web người dùng ở **`/app/` trên cổng User**, không phải `/admin/`.
 Swagger vẫn giữ nguyên ở `/`. Không có dự án frontend thứ ba cần build:
 Express phục vụ HTML/CSS/ES modules từ `src/user-web/`, cùng origin với API.

@@ -74,6 +74,7 @@ router.post("/", authMiddleware, addIngredient);
  *         description: Chưa đăng nhập hoặc không có quyền
  */
 router.get("/", authMiddleware, getFridgeIngredients);
+router.post("/clear",authMiddleware,require('./fridgeController').clearFridge);
 
 /**
  * @swagger

@@ -1,6 +1,43 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
-## User Web — 14/12/2026 (trạng thái hiện hành)
+## User Web tinh gọn theo ảnh góp ý — 14/12/2026
+
+- Gia vị gom một mục, mô tả tên gọn; giữ lượng/tình trạng trong mục mở rộng.
+  Nguyên liệu chính vẫn hiển thị lượng riêng. Không đổi logic pantry/dị ứng.
+- Nhãn “Phần ăn”, nút + cạnh Tủ lạnh mở 3 cách nhập; nhóm đồ sống/tươi/gia vị/khô.
+  Quay lại ở Đi chợ và modal ảnh/hóa đơn; không có Back dư thừa ở Home.
+- Xếp món theo cuisine/vùng/tất cả-yêu thích-đã nấu, số món từng loại cho mỗi bữa.
+  Nút ↻ đổi riêng ngày **trong preview chưa lưu**, tránh lại món vừa bỏ, giữ ngày
+  khác; không ghi đè ngày đã lưu. FRIDGE giữ cả kho của các ngày preview còn lại.
+- Mua tất cả từ cuối list, chọn sẵn cả mục chưa tick và xem lại lượng/hạn một lần.
+  Dọn tủ phải gõ XÓA, snapshot-checked/atomic, lô mới và lịch sử giữ nguyên;
+  không tác động tủ người khác. Trái cây có “Đã ăn hết”, không cần ghi đã nấu.
+- Không tự xóa trái cây sau 48 giờ. Gợi ý hạn cho lô mới có điều kiện/sửa được:
+  thịt gia cầm/xay/hải sản 1 ngày, thịt nguyên miếng 3, rau nhắc kiểm tra 2,
+  cam/bưởi nguyên quả ngăn mát 14; không gán mọi gia vị 6 tháng.
+  Nguồn, điều kiện và khác biệt chất lượng/an toàn: [food-storage.md](docs/food-storage.md).
+- Kiểm thử cuối: **114/114 backend**, **31/31 User Web**, **16/16 Admin Web**;
+  Android **109 khai báo / 117 method-path** khớp. Browser có thêm menu +,
+  bulk mua chưa tick, grouping, phần ăn, cấu hình 2 mặn/1 canh/1 tráng miệng,
+  reroll không đổi ngày kề, back và default citrus/USED/dọn tủ.
+  `.verification/user-web-refinement-junit.xml`, `refinement-test-user-web.txt`,
+  `refinement-test-admin-web.txt`; viewport mobile 390px không tràn ngang.
+- Image `food-management/backend:user-web-20261214-3`,
+  ID `sha256:c9e462509becafaa28b0d9b46bfa92ff734437c7d4816f8324820a75d37068d1`.
+  Candidate User/Admin đạt health rồi cutover, hai container healthy; không
+  migrate/seed/reset. Snapshot ngay sau deploy giữ **2 users, 46 lô, 56 kế hoạch,
+  72 mục đi chợ**, hash nội dung bốn bảng không đổi.
+- Backup DB/uploads/env/compose trước deploy đã sao riêng off-host, không đưa vào
+  Git. Chi tiết hành vi và giới hạn: [User Web](docs/user-web.md).
+- Public HTTPS mobile browser pass: đăng ký/login tài khoản riêng, menu +,
+  cam gợi ý 14 ngày, USED không cần nấu, mua tất cả 2 dòng chưa tick, dọn tủ chỉ
+  tài khoản test, công thức thật gom gia vị và 3 ngày preview/đổi riêng ngày giữa
+  không ghi DB. Không gọi AI. Tài khoản test đã xóa. Sau smoke, snapshot 4 bảng
+  gốc vẫn không đổi; hai health đúng release, SHA-256 JS/CSS public khớp source,
+  hai Swagger và Admin Web 200. `.verification/refinement-public/`,
+  `refinement-public-health.json`, `refinement-retention.txt`.
+
+## User Web — 14/12/2026 (bản đầu, trước tinh gọn)
 
 - **Web người dùng đã deploy:** https://api.hminhtri.cloud/app/ .
   Admin giữ https://admin-api.hminhtri.cloud/admin/ ; Swagger ở `/` hai portal.
@@ -42,7 +79,7 @@
   hoạt động, camera tùy browser; AI/OTP/mail/SMS/FCM live chưa được xác nhận mới.
   Không tuyên bố tương đương tuyệt đối native/đã kiểm toán bảo mật.
 
-## Azure dựng mới — 14/12/2026 (trạng thái hiện hành)
+## Azure dựng mới — 14/12/2026 (triển khai ban đầu)
 
 - Theo quyết định của chủ dự án: **không cần dữ liệu cũ**, dựng database mới.
   Không tuyên bố đã chuyển/khôi phục dữ liệu AWS. Các mục AWS bên dưới là lịch sử.

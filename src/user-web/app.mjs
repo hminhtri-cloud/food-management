@@ -1,6 +1,7 @@
 import {esc, num, types, meals, groups, today, addDays, dayLabel, timestamp, safeUrl, createApi, intent, allPages} from './core.mjs';
 import {chatStore} from './chat-store.mjs';
 import {extras} from './extras.mjs';
+import {ingredientRows,stockGroups,stockGroup,storageSuggestion} from './food-display.mjs';
 
 const api=createApi(),root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const nav={home:['⌂','Trang chủ'],fridge:['▤','Tủ lạnh'],recipes:['♧','Món ngon'],plans:['▦','Thực đơn'],account:['○','Tài khoản']};
@@ -61,6 +62,14 @@ function updateExpiry() {
     $('.expiry-output',box).textContent=none?'Không lưu ngày hết hạn':`${Number(n.value)<0?'Đã hết hạn '+Math.abs(Number(n.value))+' ngày':'Còn '+n.value+' ngày'} · ${dayLabel(addDays(today(),n.value))}`;
   });
 }
+function suggestExpiry(ingredient,box) {
+  if(!box)return;
+  const suggestion=storageSuggestion(ingredient),none=$('input[type=checkbox]',box),days=$('input[type=number]',box);
+  none.checked=suggestion.days==null;days.value=suggestion.days??1;
+  let note=$('.storage-note',box);
+  if(!note){note=document.createElement('small');note.className='storage-note';box.append(note);}
+  note.textContent='Gợi ý: '+suggestion.note;updateExpiry();
+}
 function stockLabel(i) {
   const expired=i.expiry_status==='EXPIRED';
   return `<span class="pill ${expired?'expired':i.expiry_status==='EXPIRING_SOON'?'warn':''}">${expired?'Đã hết hạn':i.expires_at?dayLabel(i.expires_at):'Không ghi hạn'}</span>`;
@@ -116,16 +125,24 @@ async function fridge(remind=false) {
   title(remind?'Nhắc hạn':'Tủ lạnh',remind?'Còn trong tủ, cần anh xem lại.':'Chạm một dòng để sửa hoặc ghi nhận đã dùng.');
   const data=await get('/fridge');if(!content())return;
   let group='',term='',sort='expiry';
-  content().innerHTML=`<div class="actions">${button('Chụp nguyên liệu','scan','','data-kind="ingredients"')}${button('Thêm thủ công','stock-add')}${button('Scan hóa đơn','scan','secondary','data-kind="receipt"')}</div><div class="chips" id="food-groups">${Object.entries({'':'Tất cả',...groups}).map(([id,label])=>button(esc(label),'food-group','chip'+(!id?' active':''),`data-group="${id}"`)).join('')}</div><div class="filters"><label>Sắp xếp<select id="stock-sort"><option value="expiry">Hạn gần trước</option><option value="name">Tên A–Z</option><option value="new">Mới thêm</option></select></label></div><div id="stock-list"></div>`;
+  $('#page-title').insertAdjacentHTML('afterend',button('+','stock-menu','ghost icon title-add','aria-label="Thêm nguyên liệu"'));
+  content().innerHTML=`<div class="chips" id="food-groups">${Object.entries({'':'Tất cả',...stockGroups}).map(([id,label])=>button(esc(label),'food-group','chip'+(!id?' active':''),`data-group="${id}"`)).join('')}</div><div class="filters"><label>Sắp xếp<select id="stock-sort"><option value="expiry">Hạn gần trước</option><option value="name">Tên A–Z</option><option value="new">Mới thêm</option></select></label></div><div id="stock-list"></div><div class="actions">${button('Dọn hết tủ lạnh','stock-clear','ghost')}</div>`;
+  actions['stock-menu']=()=>openDialog('Thêm nguyên liệu',`<div class="grid-menu">${button('Chụp nguyên liệu','scan','','data-kind="ingredients"')}${button('Scan hóa đơn','scan','secondary','data-kind="receipt"')}${button('Thêm thủ công','stock-add')}</div>`);
+  actions['stock-clear']=()=>openDialog('Dọn hết tủ lạnh',`<p>Xóa ${data.ingredients.length} lô hiện có khỏi tủ cá nhân. Không xóa lịch nấu, thực đơn hay tủ gia đình. Lô mới được thêm sau khi anh mở trang này sẽ được giữ.</p>${field('Gõ XÓA để xác nhận','confirmation','','text','required')}`,async value=>{
+    if(value.confirmation!=='XÓA')throw Error('Anh gõ XÓA để xác nhận.');
+    await write('/fridge/clear',{items:data.ingredients.map(i=>({id:i.id,quantity:Number(i.quantity),unit:i.unit,expiresAt:i.expires_at}))});
+    closeDialog();await route();notify('Đã dọn các lô đã xác nhận.');
+  });
   const render=()=>{
-    let rows=data.ingredients.filter(i=>(!group||i.display_group===group)&&(!remind||['EXPIRED','EXPIRING_SOON'].includes(i.expiry_status))&&i.name.toLocaleLowerCase('vi').includes(term));
+    let rows=data.ingredients.filter(i=>(!group||stockGroup(i)===group)&&(!remind||['EXPIRED','EXPIRING_SOON'].includes(i.expiry_status))&&i.name.toLocaleLowerCase('vi').includes(term));
     if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'vi'));if(sort==='new')rows.sort((a,b)=>b.id-a.id);
-    $('#stock-list').innerHTML=rows.map(i=>`<div class="row"><button class="row-link grow" data-act="stock-edit" data-id="${i.id}"><h3>${esc(i.name)} · ${num(i.quantity)} ${esc(i.unit)}</h3><p>${esc(i.category_name||'')}${Number(i.reservedQuantity)>0?` · Đã dành ${num(i.reservedQuantity)}, tự do ${num(i.freeQuantity)}`:''}</p></button>${stockLabel(i)}</div>`).join('')||empty(remind?'Không có nguyên liệu cần nhắc hạn.':'Tủ đang trống hoặc chưa có nguyên liệu trong nhóm này.');
+    $('#stock-list').innerHTML=rows.map(i=>`<div class="row"><button class="row-link grow" data-act="stock-edit" data-id="${i.id}"><h3>${esc(i.name)} · ${num(i.quantity)} ${esc(i.unit)}</h3><p>${esc(i.category_name||'')}${Number(i.reservedQuantity)>0?` · Đã dành ${num(i.reservedQuantity)}, tự do ${num(i.freeQuantity)}`:''}</p></button>${i.display_group==='FRUIT'?button('Đã ăn hết','stock-used','ghost',`data-id="${i.id}"`):''}${stockLabel(i)}</div>`).join('')||empty(remind?'Không có nguyên liệu cần nhắc hạn.':'Tủ đang trống hoặc chưa có nguyên liệu trong nhóm này.');
   };
   actions['food-group']=el=>{group=el.dataset.group;$$('#food-groups button').forEach(b=>b.classList.toggle('active',b===el));render();};
   $('#stock-sort').onchange=e=>{sort=e.target.value;render();};
   $('#search').oninput=e=>{term=e.target.value.trim().toLocaleLowerCase('vi');render();};
   actions['stock-edit']=el=>stockForm(data.ingredients.find(i=>i.id===Number(el.dataset.id)));
+  actions['stock-used']=el=>{const i=data.ingredients.find(i=>i.id===Number(el.dataset.id)),send=intent(`/fridge/${i.id}/adjustments`);confirmAction('Đã ăn hết '+i.name+'?',`Ghi nhận đã dùng ${num(i.quantity)} ${i.unit}. Không cần đánh dấu đã nấu.`,()=>send(api,{quantity:Number(i.quantity),reason:'USED'}));};
   render();
 }
 function stockForm(item=null,household=null) {
@@ -174,9 +191,9 @@ async function detail(stamp) {
   title('Chi tiết món');const id=Number(params.get('id')),servings=Number(params.get('servings')||1);
   const [result,reviews,mine]=await Promise.all([get(`/recipes/${id}?servings=${servings}`),get(`/recipes/${id}/reviews?limit=30`),get(`/recipes/${id}/my-review`)]);
   if(stamp!==epoch)return;const r=result.recipe;
-  title(r.name,'Định lượng tính theo phần cơ sở của công thức.');
+  title(r.name);
   const image=safeUrl(r.imageUrl),url=safeUrl(r.sourceUrl);
-  content().innerHTML=`${image?`<img class="recipe-cover" src="${esc(image)}" alt="${esc(r.name)}">`:''}<div class="actions">${button('Ghi nhận đã nấu','cook','',`data-id="${id}"`)}${button(r.isFavorite?'Bỏ yêu thích':'♡ Yêu thích','favorite','secondary',`data-id="${id}" data-value="${!r.isFavorite}"`)}${button('Mua phần còn thiếu','missing','secondary',`data-id="${id}"`)}${button('Thêm vào thực đơn','add-plan','secondary',`data-id="${id}"`)}${button('Hẹn giờ','timer')}</div><div class="filters">${field('Hệ số phần cơ sở','servings',servings,'number','min="1" max="100" step="1"')}</div><h2>Nguyên liệu</h2>${r.ingredients.map(i=>`<div class="row"><div class="grow"><h3>${esc(i.name)}</h3><p>${i.quantity==null?esc(i.measureText||'Nguồn chưa ghi lượng'):num(i.quantity*servings)+' '+esc(i.unit)}${i.assumedPantry?' · Gia vị mặc định có sẵn':''}</p></div><small>${i.assumedPantry?'Có sẵn':`Trong tủ ${num(i.availableQuantity)} ${esc(i.unit)}`}</small></div>`).join('')}${r.quantityNotes?`<p class="notice">${esc(r.quantityNotes)}</p>`:''}${url?`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Mở hướng dẫn từ nguồn ↗</a></p>`:''}<h2>Đánh giá</h2>${button(mine.review?'Sửa đánh giá của anh':'Viết đánh giá','review','secondary',`data-id="${id}"`)}${(reviews.reviews||[]).map(i=>`<div class="row"><div><h3>${esc(i.userName||i.fullName||'Thành viên')} · ${num(i.rating)} / 5</h3><p>${esc(i.comment||'')}</p></div></div>`).join('')||empty('Chưa có đánh giá.')}`;
+  content().innerHTML=`${image?`<img class="recipe-cover" src="${esc(image)}" alt="${esc(r.name)}">`:''}<div class="actions">${button('Ghi nhận đã nấu','cook','',`data-id="${id}"`)}${button(r.isFavorite?'Bỏ yêu thích':'♡ Yêu thích','favorite','secondary',`data-id="${id}" data-value="${!r.isFavorite}"`)}${button('Mua phần còn thiếu','missing','secondary',`data-id="${id}"`)}${button('Thêm vào thực đơn','add-plan','secondary',`data-id="${id}"`)}${button('Hẹn giờ','timer')}</div><div class="filters">${field('Phần ăn','servings',servings,'number','min="1" max="100" step="1"')}<small>1 phần là lượng trong công thức gốc, không mặc định là 1 người.</small></div><h2>Nguyên liệu</h2>${ingredientRows(r.ingredients,servings)}${r.quantityNotes?`<p class="notice">${esc(r.quantityNotes)}</p>`:''}${url?`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Mở hướng dẫn từ nguồn ↗</a></p>`:''}<h2>Đánh giá</h2>${button(mine.review?'Sửa đánh giá của anh':'Viết đánh giá','review','secondary',`data-id="${id}"`)}${(reviews.reviews||[]).map(i=>`<div class="row"><div><h3>${esc(i.userName||i.fullName||'Thành viên')} · ${num(i.rating)} / 5</h3><p>${esc(i.comment||'')}</p></div></div>`).join('')||empty('Chưa có đánh giá.')}`;
   $('[name=servings]').onchange=e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>0)go('recipe',{id,servings:n});};
   actions.cook=()=>cookForm(r,servings,params.get('planId'));
   actions.review=()=>reviewForm(id,mine.review);
@@ -202,6 +219,8 @@ function reviewForm(id,review) {
 }
 async function shopping() {
   title('Đi chợ','Tick để nhớ đã lấy hàng. Chuyển vào tủ là bước riêng.');
+  $('.top',root).insertAdjacentHTML('afterbegin',button('←','back-fridge','ghost icon','aria-label="Quay lại"'));
+  actions['back-fridge']=()=>go('fridge');
   const rows=await allPages(api,'/shopping-list?status=OPEN','items');
   content().innerHTML=`<div class="actions">${button('Thêm món cần mua','shopping-add','')}${button('Đã mua đủ — thêm vào tủ','move-many')}${button('Chia sẻ','share-shopping')}</div><div id="shopping-list">${rows.map(i=>`<div class="row"><input type="checkbox" aria-label="Đã lấy ${esc(i.name)}" data-shopping="${i.id}" ${i.purchased?'checked':''}><button class="row-link grow" data-act="shopping-edit" data-id="${i.id}"><h3>${esc(i.name)}</h3><p>${num(i.quantity)} ${esc(i.unit)} · ${i.purchased?'Đã lấy':'Chưa lấy'}</p></button>${button('→ Tủ','move-one','ghost',`data-id="${i.id}"`)}</div>`).join('')||empty('Danh sách mua sắm đang trống.')}</div>`;
   $('#shopping-list').onchange=e=>run(async()=>{
@@ -211,7 +230,8 @@ async function shopping() {
   });
   actions['shopping-edit']=el=>shoppingForm(rows.find(i=>i.id===Number(el.dataset.id)));
   actions['move-one']=el=>moveForm(rows.filter(i=>i.id===Number(el.dataset.id)));
-  actions['move-many']=()=>moveForm(rows);
+  actions['move-many']=()=>moveForm(rows,true);
+  if(rows.length)content().insertAdjacentHTML('beforeend',`<div class="actions">${button('Đã mua đủ — thêm tất cả vào tủ','move-many','')}</div>`);
   actions['share-shopping']=()=>shareText('Danh sách đi chợ',rows.map(i=>`${i.purchased?'☑':'☐'} ${i.name}: ${num(i.quantity)} ${i.unit}`).join('\n'));
 }
 function shoppingForm(item=null) {
@@ -220,13 +240,14 @@ function shoppingForm(item=null) {
     closeDialog();notify('Đã lưu danh sách');await route();
   });
 }
-function moveForm(items) {
+function moveForm(items,all=false) {
   if(!items.length){notify('Chưa có mục nào để chuyển');return;}
-  openDialog('Kiểm tra hàng thực tế',`<p>Chỉ chuyển các dòng anh chọn. Kiểm tra lượng và hạn, không lấy lượng ước đoán.</p>${items.map((i,k)=>`<div class="move-item"><label class="check"><input type="checkbox" name="pick${k}" ${i.purchased?'checked':''}>${esc(i.name)} (${esc(i.unit)})</label>${field('Lượng thực tế','qty'+k,i.quantity,'number','min="0.01" step="0.01"')}${expiry(null,'exp'+k)}</div>`).join('')}`,async data=>{
+  openDialog('Kiểm tra hàng thực tế',`<p>${all?'Đã chọn tất cả. Bỏ chọn hàng chưa mua hoặc sửa lượng nếu mua khác danh sách.':'Chỉ chuyển các dòng anh chọn.'} Kiểm tra lượng và hạn trước khi lưu.</p>${items.map((i,k)=>`<div class="move-item"><label class="check"><input type="checkbox" name="pick${k}" ${all||i.purchased?'checked':''}>${esc(i.name)} (${esc(i.unit)})</label>${field('Lượng thực tế','qty'+k,i.quantity,'number','min="0.01" step="0.01"')}${expiry(null,'exp'+k)}</div>`).join('')}`,async data=>{
     const selected=items.flatMap((i,k)=>data['pick'+k]?[{id:i.id,quantity:Number(data['qty'+k]),expiresAt:expiryValue(data,'exp'+k)}]:[]);
     if(!selected.length)throw Error('Chọn ít nhất một mục anh đã mua.');
     await write('/shopping-list/move-to-fridge',{items:selected});closeDialog();notify('Đã chuyển hàng đã chọn vào tủ');await route();
   });
+  items.forEach((i,k)=>suggestExpiry(catalog.find(c=>c.id===i.ingredientId)||i,$(`.expiry[data-prefix="exp${k}"]`,dialog)));
 }
 function monday(date){const n=new Date(date+'T12:00:00Z').getUTCDay();return addDays(date,-((n+6)%7));}
 async function plans() {
@@ -272,7 +293,7 @@ async function compose() {
   actions['compose-retry']=()=>load();
   actions['selected-plan']=el=>{
     const index=Number(el.dataset.index),p=planner.plans[index];
-    openDialog(p.recipeName||'Món đã chọn',`${select('Bữa','meal',meals,p.meal)}${field('Hệ số phần cơ sở','servings',p.servings,'number','required min="1" max="100" step="1"')}${field('Ghi chú','note',p.note||'')}${button('Bỏ món này','draft-remove','ghost',`data-index="${index}"`)}`,async data=>{
+    openDialog(p.recipeName||'Món đã chọn',`${select('Bữa','meal',meals,p.meal)}${field('Phần ăn','servings',p.servings,'number','required min="1" max="100" step="1"')}${field('Ghi chú','note',p.note||'')}${button('Bỏ món này','draft-remove','ghost',`data-index="${index}"`)}`,async data=>{
       if(planner.plans.some((other,k)=>k!==index&&other.recipeId===p.recipeId&&other.meal===data.meal))throw Error('Món này đã được chọn trong bữa đó.');
       Object.assign(p,{meal:data.meal,servings:Number(data.servings),note:data.note||null});planner.dirty=true;closeDialog();selected();await load(true);
     });
@@ -285,15 +306,38 @@ async function compose() {
   await load();observer=new IntersectionObserver(e=>{if(e[0].isIntersecting)run(()=>load());},{rootMargin:'250px'});observer.observe($('#compose-end'));
 }
 function randomForm() {
-  openDialog('Để Bếp xếp món',`${field('Từ ngày','startDate',weekDay,'date','required')}${field('Số ngày','days',7,'number','required min="1" max="14" step="1"')}<label class="check"><input type="checkbox" name="LUNCH" checked>Bữa trưa</label><label class="check"><input type="checkbox" name="DINNER" checked>Bữa tối</label><label class="check"><input type="checkbox" name="BREAKFAST">Bữa sáng</label><label class="check"><input type="checkbox" name="SNACK">Bữa phụ</label>${select('Cách xếp','mode',{ANY:'Chọn tự do, gom danh sách cần mua',FRIDGE:'Dựa trên lượng còn trong tủ'})}${field('Hệ số phần cơ sở','servings',1,'number','required min="1" max="100" step="1"')}<label class="check"><input type="checkbox" name="dessert" checked>Thêm tráng miệng</label>`,async data=>{
-    const preview=await write('/meal-plans/generate',{startDate:data.startDate,days:Number(data.days),meals:Object.keys(meals).filter(m=>data[m]),servings:Number(data.servings),mode:data.mode,includeDessert:!!data.dessert});
-    const send=intent('/meal-plans/generate/confirm'),body={days:preview.days,mode:preview.mode};
-    openDialog('Thực đơn gợi ý',`${preview.days.map(d=>`<h3>${dayLabel(d.date)}${d.retained?' · Giữ lịch cũ':''}</h3>${d.plans.map(p=>`<p>${esc(meals[p.meal])}: ${esc(p.recipeName||'Món #'+p.recipeId)}</p>`).join('')}`).join('')}<p class="notice">Chưa lưu. Xác nhận mới tạo thực đơn và danh sách cần mua; ngày có lịch cũ được giữ nguyên.</p>${(preview.warnings||[]).map(w=>`<p>${esc(w.message)}</p>`).join('')}`,async()=>{
-      await send(api,body);weekDay=data.startDate;closeDialog();notify('Đã lưu thực đơn và danh sách mua');go('shopping');
-    },true);
-    $('button[type=submit]',dialog).textContent='Xác nhận thực đơn';
+  const defaults={BREAKFAST:{SNACK:1},LUNCH:{SAVORY:1,SOUP:1,DESSERT:1},DINNER:{SAVORY:1,SOUP:1,DESSERT:1},SNACK:{SNACK:1}};
+  openDialog('Để Bếp xếp món',`${field('Từ ngày','startDate',weekDay,'date','required')}${field('Số ngày','days',7,'number','required min="1" max="14" step="1"')}${select('Kiểu món','cuisine',{ALL:'Tất cả',VIETNAMESE:'Món Việt',INTERNATIONAL:'Món nước ngoài'})}${select('Vùng miền','region',{'all':'Tất cả vùng',...Object.fromEntries(regions.map(r=>[r.id,r.name]))},'all')}${select('Chọn từ','source',{ALL:'Tất cả món',FAVORITES:'Món yêu thích',COOKED:'Món đã nấu'})}${select('Cách xếp','mode',{ANY:'Chọn tự do, gom danh sách cần mua',FRIDGE:'Dựa trên lượng còn trong tủ'})}${field('Phần ăn','servings',1,'number','required min="1" max="100" step="1"')}<small>1 phần là lượng trong công thức gốc. Tối đa 12 món mỗi ngày.</small>${Object.entries(meals).map(([m,label])=>`<fieldset class="meal-courses"><legend><label class="check"><input type="checkbox" name="${m}" ${['LUNCH','DINNER'].includes(m)?'checked':''}>${label}</label></legend><div class="course-counts" data-course-meal="${m}" ${['LUNCH','DINNER'].includes(m)?'':'hidden'}>${Object.entries(types).map(([type,label])=>field(label,m+'_'+type,defaults[m][type]||0,'number','min="0" max="4" step="1" required')).join('')}</div></fieldset>`).join('')}`,async data=>{
+    const selectedMeals=Object.keys(meals).filter(m=>data[m]);
+    const config={startDate:data.startDate,days:Number(data.days),meals:selectedMeals,servings:Number(data.servings),mode:data.mode,cuisine:data.cuisine,regionIds:data.region==='all'?[]:[Number(data.region)],source:data.source,mealCourses:Object.fromEntries(selectedMeals.map(m=>[m,Object.fromEntries(Object.keys(types).map(t=>[t,Number(data[m+'_'+t])]))]))};
+    const preview=await write('/meal-plans/generate',config);
+    randomPreview(preview,config);
   });
+  dialog.querySelectorAll('.meal-courses input[type=checkbox]').forEach(input=>input.onchange=()=>{$(`[data-course-meal="${input.name}"]`,dialog).hidden=!input.checked;});
   $('button[type=submit]',dialog).textContent='Xếp món để xem trước';
+}
+function randomPreview(preview,config) {
+  const send=intent('/meal-plans/generate/confirm');let locked=false,rerolling=false;
+  const render=()=>preview.days.map(d=>`<section class="preview-day" data-date="${d.date}"><div class="section-title"><h3>${dayLabel(d.date)}${d.retained?' · Giữ lịch cũ':''}</h3>${d.retained?'':button('↻','reroll-day','ghost icon',`data-date="${d.date}" aria-label="Đổi món ngày ${d.date}"`)}</div>${d.plans.map(p=>`<p>${esc(meals[p.meal])}: ${esc(p.recipeName||'Món #'+p.recipeId)}</p>`).join('')||'<p>Chưa tìm được món phù hợp.</p>'}${(preview.warnings||[]).filter(w=>w.date===d.date).map(w=>`<small class="error">${esc(w.message)}</small>`).join('')}</section>`).join('');
+  openDialog('Thực đơn gợi ý',`<div id="random-days">${render()}</div><p class="notice">Chưa lưu. Bấm ↻ để đổi riêng ngày chưa lưu; các ngày khác giữ nguyên. Xác nhận mới lưu và gom đồ cần mua. Ngày đã có lịch không tự đổi.</p>`,async()=>{
+    if(rerolling)throw Error('Chờ xếp lại ngày xong nhé.');
+    locked=true;
+    await send(api,{days:preview.days,mode:preview.mode});weekDay=config.startDate;closeDialog();notify('Đã lưu thực đơn và danh sách mua');go('shopping');
+  },true);
+  $('button[type=submit]',dialog).textContent='Xác nhận thực đơn';
+  actions['reroll-day']=async el=>{
+    if(locked){notify('Đã gửi xác nhận. Kiểm tra kết quả hoặc thử lại đúng thực đơn này trước khi đổi.');return;}
+    if(rerolling)return;
+    const index=preview.days.findIndex(d=>d.date===el.dataset.date),old=preview.days[index];if(!old||old.retained)return;
+    rerolling=true;const form=$('form',dialog);form.dataset.busy='true';const buttons=$$('button',dialog);buttons.forEach(b=>b.disabled=true);
+    try {
+      const other=preview.days.filter(d=>d!==old&&!d.retained);
+      const result=await write('/meal-plans/generate',{...config,startDate:old.date,days:1,excludeRecipeIds:old.plans.map(p=>p.recipeId),previewReservations:other.flatMap(d=>d.plans.map(p=>({date:d.date,recipeId:p.recipeId,servings:p.servings})))});
+      if(result.days[0].retained)throw Error('Ngày này đã được lưu trên thiết bị khác. Đóng và tải lại lịch để kiểm tra.');
+      preview.days[index]=result.days[0];preview.warnings=[...(preview.warnings||[]).filter(w=>w.date!==old.date),...(result.warnings||[])];
+      $('#random-days',dialog).innerHTML=render();
+    }finally{rerolling=false;delete form.dataset.busy;buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}
+  };
 }
 async function chatView() {
   title('Hỏi Bếp','Tư vấn từ tủ lạnh cá nhân; không tự ghi hay trừ kho.');
@@ -330,13 +374,14 @@ function scanForm(kind='ingredients') {
     const file=form.elements.image.files[0];if(!file)throw Error('Chọn một ảnh trước nhé.');if(file.size>5*1024*1024)throw Error('Ảnh vượt 5 MB. Chọn ảnh nhỏ hơn nhé.');
     const body=new FormData();body.append('image',file);
     const d=await api.request(kind==='receipt'?'/ai/scan-receipt':'/ai/recognize-ingredients',{method:'POST',body});
-    scanReview(d.recognition.items);
+    scanReview(d.recognition.items,kind);
   });
   $('button[type=submit]',dialog).textContent='Đồng ý gửi ảnh để nhận diện';
+  $('.dialog-head',dialog).insertAdjacentHTML('afterbegin',button('←','close','ghost icon','aria-label="Quay lại"'));
 }
-function scanReview(items) {
+function scanReview(items,kind='receipt') {
   const send=intent('/ai/import');
-  openDialog('Kiểm tra trước khi thêm',`<p>Chỉ thêm những dòng anh tick. Không đoán lượng hoặc hạn dùng.</p><strong id="scan-count">Đã chọn 0/${items.length}</strong>${items.map((i,k)=>`<div class="scan-item"><label class="check"><input type="checkbox" name="pick${k}" data-scan-pick="${k}">${esc(i.detectedName)}</label><p class="muted">${esc(i.quantityNote||i.selectionTip||'Kiểm tra lại nguyên liệu và lượng thực tế.')}</p><details class="scan-details" ${!i.ingredientId?'open':''}><summary>Sửa thông tin dòng này</summary><label>Nguyên liệu chuẩn<select name="ingredient${k}"><option value="">Chọn nguyên liệu</option>${catalog.map(c=>`<option value="${c.id}" ${c.id===i.ingredientId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><div class="split">${field('Lượng thực tế','quantity'+k,i.quantity??'','number','min="0.01" step="0.01"')}${field('Đơn vị','unit'+k,i.unit||i.defaultUnit||'')}</div>${expiry(null,'scanexp'+k)}</details></div>`).join('')}`,async data=>{
+  openDialog('Kiểm tra trước khi thêm',`<p>Chỉ thêm những dòng anh tick. Xem lại lượng thực tế; ngày nhắc kiểm tra được gợi ý theo loại, chỉnh trong từng dòng. Đây không phải hạn đọc từ ảnh.</p><strong id="scan-count">Đã chọn 0/${items.length}</strong>${items.map((i,k)=>`<div class="scan-item"><label class="check"><input type="checkbox" name="pick${k}" data-scan-pick="${k}">${esc(i.detectedName)}</label><p class="muted">${esc(i.quantityNote||i.selectionTip||'Kiểm tra lại nguyên liệu và lượng thực tế.')}</p><details class="scan-details" ${!i.ingredientId?'open':''}><summary>Sửa thông tin dòng này</summary><label>Nguyên liệu chuẩn<select name="ingredient${k}"><option value="">Chọn nguyên liệu</option>${catalog.map(c=>`<option value="${c.id}" ${c.id===i.ingredientId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><div class="split">${field('Lượng thực tế','quantity'+k,i.quantity??'','number','min="0.01" step="0.01"')}${field('Đơn vị','unit'+k,i.unit||i.defaultUnit||'')}</div>${expiry(null,'scanexp'+k)}</details></div>`).join('')}`,async data=>{
     const selected=items.flatMap((_,k)=>data['pick'+k]?[{ingredientId:Number(data['ingredient'+k]),quantity:Number(data['quantity'+k]),unit:data['unit'+k],expiresAt:expiryValue(data,'scanexp'+k)}]:[]);
     if(!selected.length)throw Error('Anh chọn ít nhất một dòng nhé.');
     if(selected.some(i=>!i.ingredientId||!Number.isFinite(i.quantity)||i.quantity<=0))throw Error('Các dòng đã chọn cần nguyên liệu chuẩn và lượng lớn hơn 0.');
@@ -346,6 +391,9 @@ function scanReview(items) {
   // Only selected rows are validated; unfinished unselected drafts must not
   // prevent importing two reviewed rows out of five.
   $('form',dialog).noValidate=true;
+  $('.dialog-head',dialog).insertAdjacentHTML('afterbegin',button('←','scan-back','ghost icon','aria-label="Quay lại"'));
+  actions['scan-back']=()=>{if(window.confirm('Quay lại sẽ bỏ các dòng chưa thêm. Anh tiếp tục?'))scanForm(kind);};
+  items.forEach((i,k)=>suggestExpiry(catalog.find(c=>c.id===i.ingredientId),$(`.expiry[data-prefix="scanexp${k}"]`,dialog)));
 }
 async function history() {
   title('Lịch sử nấu','Số lượng thực tế đã trừ ở từng lô.');
@@ -381,7 +429,7 @@ const actions={
   'shopping-delete':el=>confirmAction('Xóa mục mua sắm?','Chỉ xóa mục đang chọn.',()=>write('/shopping-list/items/'+el.dataset.id,{},'DELETE')),
   favorite:async el=>{await write('/favorites/'+el.dataset.id,{},el.dataset.value==='true'?'POST':'DELETE');await route();},
   'review-delete':el=>confirmAction('Xóa đánh giá của anh?','Không ảnh hưởng đánh giá người khác.',()=>write(`/recipes/${el.dataset.id}/my-review`,{},'DELETE')),
-  'add-plan':el=>openDialog('Thêm vào thực đơn',`${field('Ngày','plannedDate',weekDay,'date','required')}${select('Bữa','meal',meals,'LUNCH')}${field('Hệ số phần cơ sở','servings',1,'number','required min="1" max="100" step="1"')}`,async data=>{await write('/meal-plans',{...data,recipeId:Number(el.dataset.id),servings:Number(data.servings)});closeDialog();notify('Đã thêm vào thực đơn');}),
+  'add-plan':el=>openDialog('Thêm vào thực đơn',`${field('Ngày','plannedDate',weekDay,'date','required')}${select('Bữa','meal',meals,'LUNCH')}${field('Phần ăn','servings',1,'number','required min="1" max="100" step="1"')}`,async data=>{await write('/meal-plans',{...data,recipeId:Number(el.dataset.id),servings:Number(data.servings)});closeDialog();notify('Đã thêm vào thực đơn');}),
   'pick-day':el=>{weekDay=el.dataset.date;return route();},week:el=>{weekDay=addDays(weekDay,Number(el.dataset.change));return route();},
   'plan-delete':el=>confirmAction('Xóa món khỏi thực đơn?','Chỉ bỏ kế hoạch, không thay đổi kho.',()=>write('/meal-plans/'+el.dataset.id,{},'DELETE')),
   'cooking-detail':async el=>{const d=(await get('/cooking-sessions/'+el.dataset.id)).session;openDialog(d.recipeName,`<p>${timestamp(d.createdAt)} · ${d.servings} phần</p><p>${esc(d.note||'')}</p>${d.consumptions.map(i=>`<div class="row">${esc(i.ingredientName)}: ${num(i.quantity)} ${esc(i.unit)}</div>`).join('')||'<p>Không trừ lô nào trong tủ.</p>'}`);},
@@ -397,7 +445,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.closest('.expiry'))updateExpiry();
-  if(e.target.name==='ingredientId'){const c=catalog.find(i=>i.id===Number(e.target.value)),unit=$('[name=unit]',e.target.closest('form'));if(c&&unit)unit.value=c.default_unit||'';}
+  if(e.target.name==='ingredientId'){const form=e.target.closest('form'),c=catalog.find(i=>i.id===Number(e.target.value)),unit=$('[name=unit]',form);if(c&&unit)unit.value=c.default_unit||'';if(c)suggestExpiry(c,$('.expiry',form));}
+  if(/^ingredient\d+$/.test(e.target.name)){const k=e.target.name.slice(10);suggestExpiry(catalog.find(c=>c.id===Number(e.target.value)),$(`.expiry[data-prefix="scanexp${k}"]`,dialog));}
   if(e.target.dataset.scanPick!==undefined){$('#scan-count').textContent=`Đã chọn ${$$('[data-scan-pick]:checked',dialog).length}/${$$('[data-scan-pick]',dialog).length}`;}
 });
 document.addEventListener('input',e=>{

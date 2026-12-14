@@ -1,5 +1,47 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Quyền quản trị và tài khoản demo — 14/12/2026
+
+- Làm trên nhánh/worktree riêng `completion/20261214-admin-roles`, kế thừa
+  `211b318` để giữ nguyên User Web vừa triển khai ở phiên khác.
+- Tài khoản demo do chủ dự án chỉ định đã tồn tại, ACTIVE và mật khẩu yêu cầu
+  khớp. Chỉ nâng đúng tài khoản đó lên ADMIN, không reset password hoặc ghi
+  credential vào source. Đã xác nhận đăng nhập public Admin 200, statistics 200.
+  Không tự tạo lại/reset admin sau mỗi seed/deploy.
+- Thêm **PATCH /api/admin/users/{id}/role** và Swagger. Chỉ ADMIN đổi quyền
+  user ACTIVE. Tăng token_version, revoke refresh sessions khi đổi role thật;
+  cùng role là no-op. Không lộ password/hash/token trong response.
+- Web-admin → Người dùng → Chuyển thành ADMIN/USER → Xác nhận; có hủy.
+  Tự hạ quyền khi còn admin khác thì về login; chặn admin hoạt động cuối cùng.
+- Role/status mutations dùng transaction, advisory lock chung và kiểm tra
+  quyền người thực hiện lần nữa sau khi chờ lock; test hai thay đổi đồng thời.
+- **Backend 116/116 pass**, không skip/error/failure, gồm 9 bài role mới.
+  **Admin Web 20/20 browser journeys pass**, **User Web 25/25 pass**;
+  có ảnh `.verification/admin-web/08-role-promoted.png`,
+  `09-last-admin-protection.png`. Chromium cached được truyền bằng CHROME_PATH.
+  Contract Android **109 khai báo/117 method-path** pass; không đổi API Android.
+- Đã deploy Azure image `food-management/backend:admin-roles-20261214-1`,
+  image ID `sha256:ddf993c2887edcfb80950d8a318b0cfacb09000d5e6d7cdcf6f71c51d64817b6`.
+  Hai container healthy; release public `admin-roles-20261214-1`;
+  health admin có `admin-user-roles-v1`. Không cần migration/seed mới.
+- Candidate xác minh DB/Swagger role route/User Web trước cutover; cấu hình
+  deploy có kiểm tra thay đổi đồng thời và rollback image/config cũ khi lỗi.
+  Backup trước deploy ở `backups/before-admin-roles-20261214`, đã tải riêng ra
+  Mac ngoài repo (có env bí mật, tuyệt đối không đưa vào bộ bàn giao/Git).
+- Public HTTPS đã thử bằng tài khoản tạm riêng: USER đổi quyền bị 403;
+  promote/demote 200; access token cũ 401; đăng nhập mới đúng portal 200.
+  Tài khoản tạm đã xóa, phiên xác minh admin đã logout.
+- Đã mở web-admin public bằng browser thật: tài khoản demo đăng nhập được,
+  trang Người dùng hiện đúng quyền/nút đổi role; logout xong. Ảnh riêng
+  `.verification/admin-web/live-demo-admin.png`, không commit thông tin đăng nhập.
+- User Web/Admin Web/hai Swagger/health/asset role đều 200. Trước/sau deploy
+  và dọn test: **2 users, 205 recipes, 446 ingredients, 0 fridge** không đổi.
+  Evidence `.verification/admin-roles-public.txt`, `admin-roles-public-health.json`,
+  `admin-roles-retention.txt`, `admin-roles-deploy.txt`.
+- Hướng dẫn: [docs/admin-user-roles.md](docs/admin-user-roles.md).
+  Mật khẩu yếu/mail dùng một lần là lựa chọn demo của chủ dự án, không phải
+  cấu hình an toàn cho dữ liệu thật. Không có cuộc gọi AI hoặc gửi mail/SMS mới.
+
 ## User Web — 14/12/2026 (trạng thái hiện hành)
 
 - **Web người dùng đã deploy:** https://api.hminhtri.cloud/app/ .

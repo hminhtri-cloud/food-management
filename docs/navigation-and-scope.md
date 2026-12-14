@@ -41,8 +41,10 @@ Web gom Rau/trái cây tươi; Android giữ chip Trái cây và Rau củ riêng
 - Hai lần test native đầu gặp selector trùng/debounce và rate limit do chạy lặp
   trên cùng DB. Đã sửa bộ chọn test, chờ debounce và chạy toàn suite trên DB test
   mới riêng; không nới rate limit production để làm test pass.
-- **Chưa deploy bản này lên Azure**: SSH VM timeout, HTTP/DNS từ máy chạy timeout.
-  Không reset/migrate/seed production hay sửa firewall để vượt lỗi mạng.
+- Đã deploy sau khi kết nối lại: release **user-web-20261214-4**, candidate hai
+  portal đạt health trước cutover, có backup off-host. Không migrate/seed/reset.
+  Public browser kiểm bằng tài khoản riêng rồi xóa, pass scope/back/nhãn/lọc.
+  Tài khoản người dùng đưa chỉ được xem, không dùng cho các test ghi dữ liệu.
 - Khi có mạng: backup DB/uploads/env off-host, kiểm tra candidate rồi cutover,
   smoke public với tài khoản riêng, đối chiếu dữ liệu gốc. Không suy ra server
   hỏng chỉ từ lỗi kết nối của môi trường tác nhân.

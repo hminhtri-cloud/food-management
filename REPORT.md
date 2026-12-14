@@ -2,6 +2,21 @@
 
 ## Web + Android: bỏ lọc vùng, back và dọn đúng nhóm — 14/12/2026
 
+**Cập nhật sau khi kết nối lại:** đã deploy `user-web-20261214-4` lên Azure,
+hai portal healthy. Image `sha256:a36470de01316c5b0a8baf900ee06a02eed030894eea24bbb2e8905182e4edca`.
+Backup DB/uploads/env/compose đã sao off-host; không migrate/seed/reset.
+Browser public đã pass tài khoản thử riêng: không locale filters, Back giữ search,
+dọn nhóm rau/trái cây giữ thịt, lý do trung tính cần chọn, random bỏ locale controls.
+Đã xóa đúng tài khoản thử. Tài khoản người dùng cung cấp chỉ được xem và logout,
+không ghi dữ liệu; ảnh/tên đăng nhập không đưa vào Git.
+Có hoạt động dữ liệu đồng thời: thêm tài khoản/kế hoạch/mua sắm, thay lượng lô và
+chuyển shopping. Vì vậy không tuyên bố hash toàn DB bất biến. Restore backup vào
+DB local riêng để đối chiếu: 2 users, 46 lô, 56 kế hoạch, 72 shopping gốc còn đủ
+ID; không rollback đè lên các thay đổi mới. `.verification/navigation-retention.json`.
+Public smoke: `.verification/navigation-public/result.json`; rollout:
+`navigation-deploy.txt` (assert hash toàn bảng ban đầu không đạt do dữ liệu đang
+thay đổi, đã kiểm tra riêng sau đó). Mạng vẫn có lỗi SSL/timeout rải rác.
+
 - Sửa cả User Web và Android **1.3.1 (versionCode 5)**; lưu quy ước sửa/kiểm thử
   song song vào `AGENTS.md` hai repo. [Chi tiết](docs/navigation-and-scope.md).
 - Bỏ lọc Bắc/Trung/Nam và Việt/nước ngoài ở UI User; request tất cả, không áp vùng
@@ -16,8 +31,8 @@
 - Bằng chứng: `.verification/navigation-backend-junit.xml`,
   `navigation-test-user-web.txt`, `navigation-test-admin-web.txt`; Android
   `.emulator/navigation-full-instrumentation.txt` và các ảnh native mới.
-- **Chưa deploy bản này lên Azure** do SSH/HTTP/DNS timeout. Không thay production,
-  không reset DB; các mục deploy phía dưới là lịch sử phiên bản trước.
+- Lúc đầu chưa deploy được do SSH/HTTP/DNS timeout; đã kết nối lại và hoàn tất
+  rollout/public browser smoke như cập nhật đầu mục này.
 
 ## User Web tinh gọn theo ảnh góp ý — 14/12/2026
 

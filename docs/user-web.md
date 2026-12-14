@@ -2,7 +2,7 @@
 
 > **Source mới nhất:** bỏ lọc vùng/Việt–nước ngoài, thêm Back, “Không còn trong
 > tủ” cần chọn lý do và dọn đúng nhóm/bộ lọc đang xem. Đã sửa song song Android.
-> [Chi tiết và trạng thái chưa deploy](navigation-and-scope.md).
+> [Chi tiết và rollout Azure release user-web-20261214-4](navigation-and-scope.md).
 > Ảnh/release bên dưới thuộc bản triển khai trước.
 
 ## Bản chỉnh giao diện theo góp ý 14/12/2026

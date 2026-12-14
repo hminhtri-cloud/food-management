@@ -1,5 +1,33 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Script cài VM Ubuntu mới — 14/12/2026
+
+- Nhánh riêng `completion/20261214-ubuntu-setup`, kế thừa `3943d8a`;
+  không ghi đè các thay đổi đang làm ở worktree khác.
+- `scripts/setup-ubuntu.py`: Python standard library, Ubuntu24.04 x64,
+  chạy bằng user có sudo. Cài Docker/Compose/PostgreSQL16, lấy app cố định
+  tại `3943d8a25bccbb19515c928638694acc6e565d11`, sinh secret riêng,
+  backup DB/uploads/env, build/migrate/seed và chờ HTTP health đúng release.
+- Thư mục mặc định `~/bepnha-auto`; role/database có installation marker.
+  Từ chối DB/role/thư mục/cổng/Compose project không thuộc lần cài này.
+  Không DROP database, reset password, ghi đè source/Compose đã sửa hoặc
+  thay NSG/DNS/domain. Cài đã hoàn tất chỉ check health và tùy chọn admin;
+  `--check` không tạo/cấp quyền tài khoản.
+- ADMIN nhập tương tác, password ẩn, không nằm trong command arguments hay
+  source. Tài khoản đã có phải ACTIVE và password khớp; không tự reset.
+- In hướng dẫn tunnel chỉ chạy trên Mac; thử lấy Public IP từ Azure metadata,
+  nếu không có thì hỏi nhập IP thật thay vì đưa placeholder chạy nhầm.
+- **35/35 unit tests pass**, mock commands và thư mục tạm.
+  **5/5 bootstrap integration pass** trên PostgreSQL local database tạm:
+  tạo ADMIN, chạy lại giữ hash/session, promote và revoke sessions,
+  từ chối password sai, giữ nguyên tài khoản LOCKED. Database tạm đã dọn.
+- **116/116 backend regression pass**; Python compile, bootstrap JavaScript
+  syntax và `git diff --check` pass. Evidence riêng trong `.verification/`.
+- **Chưa chạy installer end-to-end trên VM Azure trắng**. Không thay đổi
+  production hoặc VM demo hiện có, không phát sinh cuộc gọi provider AI.
+  Không coi unit/integration tests là bằng chứng cài VM mới đã được chạy thật.
+- Lệnh chạy, an toàn, xử lý lỗi và giới hạn: [docs/setup-ubuntu.md](docs/setup-ubuntu.md).
+
 ## Quyền quản trị và tài khoản demo — 14/12/2026
 
 - Làm trên nhánh/worktree riêng `completion/20261214-admin-roles`, kế thừa

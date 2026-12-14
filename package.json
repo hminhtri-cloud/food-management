@@ -18,7 +18,8 @@
     "smoke": "node scripts/smoke.js",
     "test:docker": "node scripts/docker-smoke.cjs",
     "test:admin-web": "node scripts/test-admin-web.cjs",
-    "test:user-web": "node scripts/test-user-web.cjs"
+    "test:user-web": "node scripts/test-user-web.cjs",
+    "test:setup": "python3 -m unittest discover -s test -p setup_ubuntu_test.py -v"
   },
   "keywords": [],
   "author": "",

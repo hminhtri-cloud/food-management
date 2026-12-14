@@ -1,5 +1,24 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Web + Android: bỏ lọc vùng, back và dọn đúng nhóm — 14/12/2026
+
+- Sửa cả User Web và Android **1.3.1 (versionCode 5)**; lưu quy ước sửa/kiểm thử
+  song song vào `AGENTS.md` hai repo. [Chi tiết](docs/navigation-and-scope.md).
+- Bỏ lọc Bắc/Trung/Nam và Việt/nước ngoài ở UI User; request tất cả, không áp vùng
+  mặc định cũ. Bỏ ưu tiên ngầm món Việt khi random ALL; không xóa metadata/API cũ.
+- Back các màn con, món về nơi mở và giữ bộ lọc; Android có toolbar/back stack
+  và fallback Món ngon khi mở chi tiết độc lập.
+- “Không còn trong tủ” cần chọn lý do, không tự hiểu đã ăn. Dọn nhóm chỉ gửi
+  snapshot lô đang hiển thị, giữ nhóm khác và lô bị lọc ẩn. Xác nhận ghi rõ phạm vi.
+- **114/114 backend, 32/32 User Web, 16/16 Admin Web, 42/42 Android unit,
+  35/35 Android instrumentation** pass. Debug/release R8 build, lint pass;
+  **110 Retrofit / 118 method-path** khớp. AI test là stub, không gọi provider live.
+- Bằng chứng: `.verification/navigation-backend-junit.xml`,
+  `navigation-test-user-web.txt`, `navigation-test-admin-web.txt`; Android
+  `.emulator/navigation-full-instrumentation.txt` và các ảnh native mới.
+- **Chưa deploy bản này lên Azure** do SSH/HTTP/DNS timeout. Không thay production,
+  không reset DB; các mục deploy phía dưới là lịch sử phiên bản trước.
+
 ## User Web tinh gọn theo ảnh góp ý — 14/12/2026
 
 - Gia vị gom một mục, mô tả tên gọn; giữ lượng/tình trạng trong mục mở rộng.

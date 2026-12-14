@@ -54,7 +54,6 @@ function choose(catalog,stock,context,settings,day,types,used){
   r.ingredients.every(i=>i.quantity!=null||i.isPantryStaple&&context.preferences.pantry_enabled!==false)&&
   (settings.mode==='ANY'||matchRecipe(r,r.ingredients,available,context.preferences,context.units,settings.servings).canCook));
  if(!options.length)return null;
-  const familiar=options.filter(r=>r.cuisine==='VIETNAMESE');if(settings.cuisine==='ALL'&&familiar.length)options=familiar;
  const fresh=options.filter(r=>!used.has(r.id));if(fresh.length)options=fresh;
  // Prefer stock match, but randomize within the best candidates; never treat this as a saved write.
  if(settings.mode==='FRIDGE'){

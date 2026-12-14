@@ -125,9 +125,10 @@ const count=async table=>(await pool.query(`SELECT count(*)::int AS n FROM ${tab
     const before=await count('user_ingredients');await save();assert.equal(await count('user_ingredients'),before+1);
     await page.getByRole('button',{name:'Quay lại',exact:true}).click();await page.locator('#stock-list').waitFor();
   });
-  await check('recipes use one cuisine selector and toolbar search without load-more button',async()=>{
+  await check('recipes have no locale selectors and toolbar search without load-more button',async()=>{
     await nav('recipes','Món ngon');await page.locator('#recipe-list .row').first().waitFor();
     assert.equal(await page.getByRole('button',{name:'Tải thêm',exact:true}).count(),0);
+    assert.equal(await page.locator('[name=cuisine],[name=region]').count(),0);
     await page.getByRole('button',{name:'Tìm kiếm',exact:true}).click();await page.locator('#search').fill(prefix);
     await page.getByRole('heading',{name:prefix+' món chính',exact:true}).waitFor();
     await page.screenshot({path:path.join(output,'03-recipes.png'),fullPage:true});
@@ -148,6 +149,13 @@ const count=async table=>(await pool.query(`SELECT count(*)::int AS n FROM ${tab
     await page.setViewportSize({width:390,height:844});
     await page.screenshot({path:path.join(output,'10-compact-recipe.png'),fullPage:true});
     await page.setViewportSize({width:1365,height:960});
+  });
+  await check('recipe back returns to originating recipes and direct links have a fallback',async()=>{
+    await page.getByRole('button',{name:'Quay lại',exact:true}).click();
+    await page.getByRole('heading',{name:'Món ngon',exact:true,level:1}).waitFor();
+    assert.equal(await page.locator('#search').inputValue(),prefix);
+    await page.evaluate(id=>location.hash='recipe?id='+id,recipe);await page.getByLabel('Phần ăn',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Quay lại',exact:true}).waitFor();
   });
   await check('cook allows missing stock and records real history',async()=>{
     await page.getByRole('button',{name:'Ghi nhận đã nấu',exact:true}).click();await save();await page.getByRole('heading',{name:'Lịch sử nấu',exact:true}).waitFor();
@@ -223,7 +231,7 @@ const count=async table=>(await pool.query(`SELECT count(*)::int AS n FROM ${tab
     await nav('plans','Thực đơn tuần');await page.getByRole('button',{name:'Để Bếp xếp món',exact:true}).click();
     const start=(await pool.query('SELECT (CURRENT_DATE+40)::text AS date')).rows[0].date;
     await page.locator('dialog [name=startDate]').fill(start);await page.locator('dialog [name=days]').fill('3');
-    await page.locator('dialog [name=cuisine]').selectOption('VIETNAMESE');await page.locator('dialog [name=region]').selectOption(String(region));await page.locator('dialog [name=source]').selectOption('FAVORITES');
+    assert.equal(await page.locator('dialog [name=cuisine],dialog [name=region]').count(),0);await page.locator('dialog [name=source]').selectOption('FAVORITES');
     await page.locator('dialog [name=BREAKFAST]').check();await page.locator('dialog [name=LUNCH]').uncheck();await page.locator('dialog [name=DINNER_SAVORY]').fill('2');
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>{const d=document.querySelector('dialog');return d.scrollWidth<=d.clientWidth&&document.documentElement.scrollWidth<=innerWidth;}));
@@ -291,8 +299,17 @@ const count=async table=>(await pool.query(`SELECT count(*)::int AS n FROM ${tab
     await page.getByRole('button',{name:'Thêm nguyên liệu',exact:true}).click();await page.getByRole('button',{name:'Thêm thủ công',exact:true}).click();
     await page.locator('dialog [name=ingredientId]').selectOption(String(fruit));await page.locator('dialog [name=quantity]').fill('3');
     assert.equal(await page.locator('dialog [name=expiryDays]').inputValue(),'14');assert.equal(await page.locator('dialog [name=expiryNone]').isChecked(),false);await save();
-    await page.getByRole('button',{name:'Đã ăn hết',exact:true}).click();await save();
+    await page.getByRole('button',{name:'Không còn trong tủ',exact:true}).click();
+    assert.equal(await page.locator('dialog [name=reason]').inputValue(),'');
+    await page.locator('dialog [name=reason]').selectOption('USED');await save();
     assert.equal(Number((await pool.query('SELECT quantity FROM user_ingredients WHERE user_id=$1 AND ingredient_id=$2',[users[0],fruit])).rows[0].quantity),0);
+    const meat=(await pool.query("INSERT INTO ingredients(name,default_unit,display_group) VALUES($1,'g','MEAT') RETURNING id",['Thịt '+prefix])).rows[0].id;extraIngredients.push(meat);
+    const meatBatch=(await pool.query("INSERT INTO user_ingredients(user_id,ingredient_id,quantity,unit) VALUES($1,$2,300,'g') RETURNING id",[users[0],meat])).rows[0].id;
+    await page.getByRole('button',{name:'Tải lại',exact:true}).click();await page.locator(`[data-act=stock-edit][data-id="${meatBatch}"]`).waitFor();
+    await page.getByRole('button',{name:'Rau / trái cây tươi',exact:true}).click();
+    await page.getByRole('button',{name:'Dọn nhóm Rau / trái cây tươi',exact:true}).click();await page.locator('dialog [name=confirmation]').fill('XÓA');await save();
+    assert.equal(Number((await pool.query('SELECT quantity FROM user_ingredients WHERE id=$1',[meatBatch])).rows[0].quantity),300);
+    assert.equal((await pool.query("SELECT count(*)::int n FROM user_ingredients ui JOIN ingredients i ON i.id=ui.ingredient_id WHERE ui.user_id=$1 AND ui.quantity>0 AND i.display_group IN ('FRUIT','VEGETABLE')",[users[0]])).rows[0].n,0);
     await page.getByRole('button',{name:'Dọn hết tủ lạnh',exact:true}).click();await page.locator('dialog [name=confirmation]').fill('XÓA');
     await save();assert.equal((await pool.query('SELECT count(*)::int n FROM user_ingredients WHERE user_id=$1 AND quantity>0',[users[0]])).rows[0].n,0);
     assert.ok(await count('meal_plans')>0);assert.ok(await count('cooking_sessions')>0);

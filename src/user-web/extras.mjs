@@ -20,10 +20,9 @@ export function extras(ctx) {
   };
   actions.preferences=async()=>{
     const [p,pantry]=await Promise.all([get('/preferences'),get('/pantry-settings')]);
-    const names=Object.fromEntries([['','Chưa chọn'],...ctx.regions().map(i=>[i.name,i.name])]);
-    openDialog('Khẩu vị & gia vị',`${select('Vùng khẩu vị mặc định','defaultRegion',names,p.defaultRegion||'')}${field('Dị ứng — phân cách bằng dấu phẩy','allergies',(p.allergies||[]).join(', '))}${field('Nguyên liệu kiêng — phân cách bằng dấu phẩy','excludedIngredients',(p.excludedIngredients||[]).join(', '))}<label class="check"><input type="checkbox" name="pantryEnabled" ${pantry.pantryEnabled?'checked':''}> Coi gia vị cơ bản có sẵn (gồm đường trắng)</label><p class="notice">Không tạo kho giả. Tắt lựa chọn này nếu muốn tính cả lượng gia vị trong tủ.</p>`,async data=>{
+    openDialog('Khẩu vị & gia vị',`${field('Dị ứng — phân cách bằng dấu phẩy','allergies',(p.allergies||[]).join(', '))}${field('Nguyên liệu kiêng — phân cách bằng dấu phẩy','excludedIngredients',(p.excludedIngredients||[]).join(', '))}<label class="check"><input type="checkbox" name="pantryEnabled" ${pantry.pantryEnabled?'checked':''}> Coi gia vị cơ bản có sẵn (gồm đường trắng)</label><p class="notice">Không tạo kho giả. Tắt lựa chọn này nếu muốn tính cả lượng gia vị trong tủ.</p>`,async data=>{
       const split=v=>v.split(',').map(x=>x.trim()).filter(Boolean);
-      await write('/preferences',{defaultRegion:data.defaultRegion||null,allergies:split(data.allergies),excludedIngredients:split(data.excludedIngredients)},'PUT');
+      await write('/preferences',{defaultRegion:p.defaultRegion||null,allergies:split(data.allergies),excludedIngredients:split(data.excludedIngredients)},'PUT');
       await write('/pantry-settings',{pantryEnabled:!!data.pantryEnabled},'PUT');
       closeDialog();notify('Đã lưu khẩu vị và gia vị');
     });
@@ -68,6 +67,7 @@ export function extras(ctx) {
     actions['waste-load']=load;await load();
   }
   async function families() {
+    ctx.setParent(()=>go('account'));
     title('Gia đình & tủ chung','Tủ chung tách biệt; gợi ý và nấu hiện vẫn dùng tủ cá nhân.');
     const d=await get('/households');householdId=null;
     content().innerHTML=`<div class="actions">${button('Tạo gia đình','family-create','')}${button('Tham gia bằng mã','family-join')}</div>${d.households.map(h=>`<button class="row row-link" data-act="family-open" data-id="${h.id}"><div><h3>${esc(h.name)}</h3><p>${h.memberCount} thành viên${h.ownerId===ctx.user().id?' · Anh là chủ':''}</p></div></button>`).join('')||empty('Anh chưa có gia đình nào.')}`;
@@ -76,6 +76,7 @@ export function extras(ctx) {
   actions['family-join']=()=>simpleForm('Tham gia gia đình',field('Mã mời 24 ký tự','inviteCode','','text','required minlength="24" maxlength="24"'),'/households/join','POST',d=>d,async d=>household(d.household.id));
   actions['family-open']=el=>household(Number(el.dataset.id));
   async function household(id) {
+    ctx.setParent(families);
     householdId=Number(id);
     const [d,stock]=await Promise.all([get(`/households/${id}`),get(`/households/${id}/fridge`)]);
     const owner=d.household.ownerId===ctx.user().id;

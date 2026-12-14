@@ -9,6 +9,8 @@ const moreNav={shopping:['☷','Đi chợ'],favorites:['♡','Yêu thích'],hist
 let user=null,catalog=[],regions=[],categories=[],epoch=0,routeName='home',params=new URLSearchParams(),observer;
 let planner=null,weekDay=today(),chat=null,messages=[],chatPending='',chatBusy=false,chatSaving=Promise.resolve(),chatError='';
 let toastTimer,theme;
+let recipeOrigin='recipes';
+let recipeViews={recipes:{},favorites:{}};
 try {theme=localStorage.getItem('bepnha-theme')||'system';}catch{theme='system';}
 document.body.dataset.theme=theme;
 const $=(selector,base=document)=>base.querySelector(selector);
@@ -21,7 +23,7 @@ const field=(label,name,value='',type='text',attrs='')=>`<label>${esc(label)}<in
 const select=(label,name,values,value='')=>`<label>${esc(label)}<select name="${name}">${Object.entries(values).map(([id,label])=>`<option value="${esc(id)}" ${String(value)===String(id)?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`;
 const fd=form=>Object.fromEntries(new FormData(form));
 const notify=text=>{clearTimeout(toastTimer);$('#toast').textContent=text;toastTimer=setTimeout(()=>$('#toast').textContent='',6500);};
-const go=(page,query={})=>{location.hash=page+(Object.keys(query).length?'?'+new URLSearchParams(query):'');};
+const go=(page,query={})=>{if(page==='recipe'&&routeName!=='recipe')recipeOrigin=location.hash.slice(1)||'recipes';location.hash=page+(Object.keys(query).length?'?'+new URLSearchParams(query):'');};
 const title=(name,subtitle='')=>{$('#page-title').textContent=name;$('#page-subtitle').textContent=subtitle;};
 const content=()=>$('#content');
 const run=async fn=>{try{return await fn();}catch(e){if(e.name!=='AbortError')notify(e.message||'Không thực hiện được. Thử lại nhé.');}};
@@ -82,6 +84,11 @@ function shell() {
   const links=items=>Object.entries(items).map(([key,[icon,label]])=>`<a class="nav-link" href="#${key}" ${current===key?'aria-current="page"':''}><b aria-hidden="true">${icon}</b>${label}</a>`).join('');
   root.innerHTML=`<aside class="rail"><a class="brand" href="#home"><img src="/app/assets/mark.svg" alt="">Bếp Nhà</a>${links(nav)}${links(moreNav)}<div class="rail-foot">Bữa cơm gọn hơn, ít lãng phí hơn.<br>Tài khoản dùng chung với Android.</div></aside><div class="workspace"><header class="top"><div><h1 id="page-title"></h1><small id="page-subtitle"></small></div><div class="top-actions">${button('⌕','search','ghost icon','aria-label="Tìm kiếm"')}${button('☷','shopping','ghost icon','aria-label="Danh sách mua sắm"')}${button('↻','reload','ghost icon','aria-label="Tải lại"')}</div></header><main id="main"><div id="search-box" hidden><input class="search" type="search" id="search" placeholder="Tìm trong danh sách" aria-label="Tìm trong danh sách"></div><section id="content" aria-live="polite"><p class="loading">Đang tải…</p></section></main></div><nav class="bottom" aria-label="Điều hướng chính">${Object.entries(nav).map(([key,[icon,label]])=>`<a href="#${key}" ${current===key?'aria-current="page"':''}><b aria-hidden="true">${icon}</b>${label}</a>`).join('')}</nav>${routeName==='chat'?'':`<button type="button" class="pet" data-act="chat"><img src="/app/assets/mark.svg" alt="">Hỏi Bếp</button>`}`;
   if(!['fridge','reminders','recipes','favorites','compose'].includes(routeName))$('[data-act=search]').hidden=true;
+  const parents={recipe:recipeOrigin,shopping:'fridge',compose:'plans',favorites:'recipes',reminders:'fridge',history:'account',families:'account',waste:'account',sessions:'account',notifications:'account',chat:'home'};
+  if(parents[routeName]){
+    $('.top',root).insertAdjacentHTML('afterbegin',button('←','parent','ghost icon','aria-label="Quay lại"'));
+    actions.parent=()=>{location.hash=parents[routeName];};
+  }
 }
 function auth(mode='login',identifier='') {
   const captions={login:'Chào anh, vào Bếp nhé!',register:'Tạo tài khoản Bếp Nhà',forgot:'Lấy lại mật khẩu',reset:'Đặt mật khẩu mới'};
@@ -101,6 +108,7 @@ function auth(mode='login',identifier='') {
   }));
 }
 async function initialize() {
+  recipeViews={recipes:{},favorites:{}};recipeOrigin='recipes';
   chat=chatStore(user);messages=[];chatPending='';chatError='';
   try {messages=await chat.load();}catch(e){chatError=e.message;}
   [catalog,regions,categories]=await Promise.all([get('/ingredients').then(d=>d.ingredients),get('/regions').then(d=>d.regions),get('/ingredient-categories').then(d=>d.categories||d['ingredient-categories']||[])]);
@@ -124,25 +132,38 @@ async function home(stamp) {
 async function fridge(remind=false) {
   title(remind?'Nhắc hạn':'Tủ lạnh',remind?'Còn trong tủ, cần anh xem lại.':'Chạm một dòng để sửa hoặc ghi nhận đã dùng.');
   const data=await get('/fridge');if(!content())return;
-  let group='',term='',sort='expiry';
+  let group='',term='',sort='expiry',visibleRows=[];
   $('#page-title').insertAdjacentHTML('afterend',button('+','stock-menu','ghost icon title-add','aria-label="Thêm nguyên liệu"'));
   content().innerHTML=`<div class="chips" id="food-groups">${Object.entries({'':'Tất cả',...stockGroups}).map(([id,label])=>button(esc(label),'food-group','chip'+(!id?' active':''),`data-group="${id}"`)).join('')}</div><div class="filters"><label>Sắp xếp<select id="stock-sort"><option value="expiry">Hạn gần trước</option><option value="name">Tên A–Z</option><option value="new">Mới thêm</option></select></label></div><div id="stock-list"></div><div class="actions">${button('Dọn hết tủ lạnh','stock-clear','ghost')}</div>`;
   actions['stock-menu']=()=>openDialog('Thêm nguyên liệu',`<div class="grid-menu">${button('Chụp nguyên liệu','scan','','data-kind="ingredients"')}${button('Scan hóa đơn','scan','secondary','data-kind="receipt"')}${button('Thêm thủ công','stock-add')}</div>`);
-  actions['stock-clear']=()=>openDialog('Dọn hết tủ lạnh',`<p>Xóa ${data.ingredients.length} lô hiện có khỏi tủ cá nhân. Không xóa lịch nấu, thực đơn hay tủ gia đình. Lô mới được thêm sau khi anh mở trang này sẽ được giữ.</p>${field('Gõ XÓA để xác nhận','confirmation','','text','required')}`,async value=>{
+  actions['stock-clear']=()=>{
+    const selected=[...visibleRows],scope=group?stockGroups[group]:'Tất cả';
+    if(!selected.length){notify('Không có nguyên liệu trong phạm vi đang xem.');return;}
+    openDialog(group?'Dọn nhóm '+scope:'Dọn hết tủ lạnh',`<p>Xóa ${selected.length} lô đang hiển thị · Nhóm: ${esc(scope)}${term?' · Tìm: '+esc(term):''}${remind?' · Chỉ các lô trong danh sách nhắc hạn':''}. Nhóm khác và lô bị bộ lọc ẩn đi được giữ nguyên. Không xóa lịch nấu, thực đơn hay tủ gia đình. Lô mới được thêm sau khi anh mở trang này sẽ được giữ.</p>${field('Gõ XÓA để xác nhận','confirmation','','text','required')}`,async value=>{
     if(value.confirmation!=='XÓA')throw Error('Anh gõ XÓA để xác nhận.');
-    await write('/fridge/clear',{items:data.ingredients.map(i=>({id:i.id,quantity:Number(i.quantity),unit:i.unit,expiresAt:i.expires_at}))});
+    await write('/fridge/clear',{items:selected.map(i=>({id:i.id,quantity:Number(i.quantity),unit:i.unit,expiresAt:i.expires_at}))});
     closeDialog();await route();notify('Đã dọn các lô đã xác nhận.');
-  });
+    });
+  };
   const render=()=>{
     let rows=data.ingredients.filter(i=>(!group||stockGroup(i)===group)&&(!remind||['EXPIRED','EXPIRING_SOON'].includes(i.expiry_status))&&i.name.toLocaleLowerCase('vi').includes(term));
     if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'vi'));if(sort==='new')rows.sort((a,b)=>b.id-a.id);
-    $('#stock-list').innerHTML=rows.map(i=>`<div class="row"><button class="row-link grow" data-act="stock-edit" data-id="${i.id}"><h3>${esc(i.name)} · ${num(i.quantity)} ${esc(i.unit)}</h3><p>${esc(i.category_name||'')}${Number(i.reservedQuantity)>0?` · Đã dành ${num(i.reservedQuantity)}, tự do ${num(i.freeQuantity)}`:''}</p></button>${i.display_group==='FRUIT'?button('Đã ăn hết','stock-used','ghost',`data-id="${i.id}"`):''}${stockLabel(i)}</div>`).join('')||empty(remind?'Không có nguyên liệu cần nhắc hạn.':'Tủ đang trống hoặc chưa có nguyên liệu trong nhóm này.');
+    visibleRows=rows;
+    $('[data-act=stock-clear]').textContent=group?'Dọn nhóm '+stockGroups[group]:'Dọn hết tủ lạnh';
+    $('[data-act=stock-clear]').disabled=!rows.length;
+    $('#stock-list').innerHTML=rows.map(i=>`<div class="row"><button class="row-link grow" data-act="stock-edit" data-id="${i.id}"><h3>${esc(i.name)} · ${num(i.quantity)} ${esc(i.unit)}</h3><p>${esc(i.category_name||'')}${Number(i.reservedQuantity)>0?` · Đã dành ${num(i.reservedQuantity)}, tự do ${num(i.freeQuantity)}`:''}</p></button>${i.display_group==='FRUIT'?button('Không còn trong tủ','stock-used','ghost',`data-id="${i.id}"`):''}${stockLabel(i)}</div>`).join('')||empty(remind?'Không có nguyên liệu cần nhắc hạn.':'Tủ đang trống hoặc chưa có nguyên liệu trong nhóm này.');
   };
   actions['food-group']=el=>{group=el.dataset.group;$$('#food-groups button').forEach(b=>b.classList.toggle('active',b===el));render();};
   $('#stock-sort').onchange=e=>{sort=e.target.value;render();};
   $('#search').oninput=e=>{term=e.target.value.trim().toLocaleLowerCase('vi');render();};
   actions['stock-edit']=el=>stockForm(data.ingredients.find(i=>i.id===Number(el.dataset.id)));
-  actions['stock-used']=el=>{const i=data.ingredients.find(i=>i.id===Number(el.dataset.id)),send=intent(`/fridge/${i.id}/adjustments`);confirmAction('Đã ăn hết '+i.name+'?',`Ghi nhận đã dùng ${num(i.quantity)} ${i.unit}. Không cần đánh dấu đã nấu.`,()=>send(api,{quantity:Number(i.quantity),reason:'USED'}));};
+  actions['stock-used']=el=>{
+    const i=data.ingredients.find(i=>i.id===Number(el.dataset.id)),send=intent(`/fridge/${i.id}/adjustments`);
+    openDialog('Không còn '+i.name+' trong tủ',`<p>Bỏ ${num(i.quantity)} ${esc(i.unit)} khỏi tồn kho. Chọn đúng lý do, không mặc định là đã ăn.</p>${select('Lý do','reason',{'':'Chọn lý do',USED:'Đã dùng',EXPIRED:'Hết hạn',SPOILED:'Bị hỏng',OTHER:'Bỏ khỏi tủ / lý do khác'})}`,async value=>{
+      if(!value.reason)throw Error('Anh chọn lý do trước nhé.');
+      await send(api,{quantity:Number(i.quantity),reason:value.reason});closeDialog();await route();notify('Đã cập nhật tồn kho.');
+    });
+  };
   render();
 }
 function stockForm(item=null,household=null) {
@@ -163,15 +184,17 @@ function adjustForm(item) {
 }
 async function recipes(favorites=false) {
   title(favorites?'Món yêu thích':'Món ngon','Chạm món để xem, nấu hoặc lên thực đơn.');
-  let cuisine='VIETNAMESE',dishType='',term='',page=0,loading=false,hasMore=true,rows=[],path=favorites?'/favorites':'/recipes',loadStamp=0;
-  content().innerHTML=`<div class="filters">${select('Kiểu món','cuisine',{VIETNAMESE:'Món Việt',INTERNATIONAL:'Quốc tế',ALL:'Tất cả'})}${select('Vùng miền','region',{'all':'Tất cả vùng',...Object.fromEntries(regions.map(i=>[i.id,i.name]))},'all')}<label class="check"><input type="checkbox" id="can-cook"> Chỉ món đủ lượng</label></div><div class="chips" id="dish-types">${Object.entries({'':'Tất cả',...types}).map(([id,label])=>`<label class="chip"><input type="checkbox" data-type="${id}" ${!id?'checked':''}>${esc(label)}</label>`).join('')}</div><div id="recipe-list"></div><div class="loader" id="recipe-end"></div><div id="recipe-error"></div>`;
+  const state=recipeViews[favorites?'favorites':'recipes'];
+  let dishType=state.dishType||'',term=state.term||'',page=0,loading=false,hasMore=true,rows=[],path=favorites?'/favorites':'/recipes',loadStamp=0;
+  content().innerHTML=`<div class="filters"><label class="check"><input type="checkbox" id="can-cook" ${state.canCook?'checked':''}> Chỉ món đủ lượng</label></div><div class="chips" id="dish-types">${Object.entries({'':'Tất cả',...types}).map(([id,label])=>`<label class="chip"><input type="checkbox" data-type="${id}" ${id===dishType?'checked':''}>${esc(label)}</label>`).join('')}</div><div id="recipe-list"></div><div class="loader" id="recipe-end"></div><div id="recipe-error"></div>`;
+  $('#search').value=term;if(term)$('#search-box').hidden=false;
   const viewEpoch=epoch;
   async function load(reset=false) {
     if(reset){loadStamp++;page=0;rows=[];hasMore=true;loading=false;$('#recipe-list').replaceChildren();}
     if(loading||!hasMore||viewEpoch!==epoch)return;loading=true;const seq=loadStamp;
     $('#recipe-end').textContent='Đang tải…';$('#recipe-error').replaceChildren();
     try {
-      const q=new URLSearchParams({page:page+1,limit:30,search:term,cuisine,regionIds:$('[name=region]').value,...(dishType?{dishType}:{}),...($('#can-cook').checked?{canCook:true}:{})});
+      const q=new URLSearchParams({page:page+1,limit:30,search:term,cuisine:'ALL',regionIds:'all',...(dishType?{dishType}:{}),...($('#can-cook').checked?{canCook:true}:{})});
       const d=await get(path+'?'+q);
       if(seq!==loadStamp||viewEpoch!==epoch)return;
       page++;rows.push(...d.recipes);hasMore=page<(d.pagination?.totalPages||1);
@@ -180,11 +203,9 @@ async function recipes(favorites=false) {
     finally{if(seq===loadStamp&&viewEpoch===epoch){loading=false;$('#recipe-end').textContent='';}}
   }
   actions['recipe-retry']=()=>load();
-  $('[name=cuisine]').onchange=e=>{cuisine=e.target.value;run(()=>load(true));};
-  $('[name=region]').onchange=()=>run(()=>load(true));
-  $('#can-cook').onchange=()=>run(()=>load(true));
-  $('#dish-types').onchange=e=>{dishType=e.target.dataset.type||'';$$('[data-type]').forEach(x=>x.checked=x===e.target);run(()=>load(true));};
-  let delay;$('#search').oninput=e=>{clearTimeout(delay);term=e.target.value.trim();delay=setTimeout(()=>run(()=>load(true)),300);};
+  $('#can-cook').onchange=()=>{state.canCook=$('#can-cook').checked;run(()=>load(true));};
+  $('#dish-types').onchange=e=>{dishType=e.target.dataset.type||'';state.dishType=dishType;$$('[data-type]').forEach(x=>x.checked=x===e.target);run(()=>load(true));};
+  let delay;$('#search').oninput=e=>{clearTimeout(delay);term=e.target.value.trim();state.term=term;delay=setTimeout(()=>run(()=>load(true)),300);};
   await load();observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)run(()=>load());},{rootMargin:'250px'});observer.observe($('#recipe-end'));
 }
 async function detail(stamp) {
@@ -219,8 +240,6 @@ function reviewForm(id,review) {
 }
 async function shopping() {
   title('Đi chợ','Tick để nhớ đã lấy hàng. Chuyển vào tủ là bước riêng.');
-  $('.top',root).insertAdjacentHTML('afterbegin',button('←','back-fridge','ghost icon','aria-label="Quay lại"'));
-  actions['back-fridge']=()=>go('fridge');
   const rows=await allPages(api,'/shopping-list?status=OPEN','items');
   content().innerHTML=`<div class="actions">${button('Thêm món cần mua','shopping-add','')}${button('Đã mua đủ — thêm vào tủ','move-many')}${button('Chia sẻ','share-shopping')}</div><div id="shopping-list">${rows.map(i=>`<div class="row"><input type="checkbox" aria-label="Đã lấy ${esc(i.name)}" data-shopping="${i.id}" ${i.purchased?'checked':''}><button class="row-link grow" data-act="shopping-edit" data-id="${i.id}"><h3>${esc(i.name)}</h3><p>${num(i.quantity)} ${esc(i.unit)} · ${i.purchased?'Đã lấy':'Chưa lấy'}</p></button>${button('→ Tủ','move-one','ghost',`data-id="${i.id}"`)}</div>`).join('')||empty('Danh sách mua sắm đang trống.')}</div>`;
   $('#shopping-list').onchange=e=>run(async()=>{
@@ -261,16 +280,16 @@ async function compose() {
   title('Soạn ngày','Bộ lọc cuộn cùng danh sách, không che món.');
   if(planner?.dirty&&planner.date!==weekDay){notify('Anh còn bản soạn chưa lưu ngày '+dayLabel(planner.date)+'. Lưu hoặc bỏ bản đó trước nhé.');weekDay=planner.date;}
   if(!planner||planner.date!==weekDay){const d=await get('/meal-plans/day?date='+weekDay);planner={...d,dirty:false};}
-  let meal='LUNCH',dishType='',cuisine='VIETNAMESE',page=0,term='',loading=false,more=true,seq=0,candidates=[];
+  let meal='LUNCH',dishType='',page=0,term='',loading=false,more=true,seq=0,candidates=[];
   const viewEpoch=epoch;
-  content().innerHTML=`<div class="filters">${field('Ngày soạn','planDate',planner.date,'date','required')}${select('Bữa ăn','meal',meals,meal)}${select('Kiểu món','cuisine',{VIETNAMESE:'Món Việt',INTERNATIONAL:'Quốc tế',ALL:'Tất cả'})}</div><div class="selected-dishes" id="selected"></div><div class="chips" id="compose-types">${Object.entries({'':'Tất cả',...types}).map(([id,label])=>`<label class="chip"><input type="checkbox" data-type="${id}" ${!id?'checked':''}>${esc(label)}</label>`).join('')}</div><div class="actions">${button('Xem và lưu cả ngày','save-day','')}${button('Bỏ bản đang soạn','discard-draft')}</div><div id="compose-list"></div><div id="compose-end" class="loader"></div><div id="compose-error"></div>`;
+  content().innerHTML=`<div class="filters">${field('Ngày soạn','planDate',planner.date,'date','required')}${select('Bữa ăn','meal',meals,meal)}</div><div class="selected-dishes" id="selected"></div><div class="chips" id="compose-types">${Object.entries({'':'Tất cả',...types}).map(([id,label])=>`<label class="chip"><input type="checkbox" data-type="${id}" ${!id?'checked':''}>${esc(label)}</label>`).join('')}</div><div class="actions">${button('Xem và lưu cả ngày','save-day','')}${button('Bỏ bản đang soạn','discard-draft')}</div><div id="compose-list"></div><div id="compose-end" class="loader"></div><div id="compose-error"></div>`;
   function selected(){$('#selected').innerHTML=planner.plans.map((p,k)=>button(`${esc(meals[p.meal])}: ${esc(p.recipeName||'Món #'+p.recipeId)} · ${p.servings} phần`,'selected-plan','chip',`data-index="${k}"`)).join('')||'<small>Chưa chọn món</small>';}
   async function load(reset=false) {
     if(reset){seq++;page=0;candidates=[];more=true;loading=false;}
     if(loading||!more||viewEpoch!==epoch)return;loading=true;const id=seq;
     $('#compose-end').textContent='Đang xếp theo nguyên liệu còn lại…';
     try{
-      const d=await write('/meal-plans/preview',{date:planner.date,plans:planner.plans,meal,cuisine,...(dishType?{dishType}:{}),search:term,page:page+1,limit:30});
+      const d=await write('/meal-plans/preview',{date:planner.date,plans:planner.plans,meal,cuisine:'ALL',...(dishType?{dishType}:{}),search:term,page:page+1,limit:30});
       if(id!==seq||viewEpoch!==epoch)return;
       page++;more=page<(d.pagination?.totalPages||1);candidates.push(...d.recipes);
       $('#compose-list').innerHTML=candidates.map(r=>`<div class="row"><input type="checkbox" aria-label="Chọn ${esc(r.name)} cho ${meals[meal]}" data-pick="${r.id}" ${planner.plans.some(p=>p.recipeId===r.id&&p.meal===meal)?'checked':''}><div class="grow"><h3>${esc(r.name)}</h3><p>${esc(types[r.dishType]||'')} · Khớp ${r.matchPercentage}% · ${r.canCook?'Đủ lượng':'Có lượng cần kiểm tra'}</p></div></div>`).join('')||empty('Chưa có món phù hợp.');
@@ -286,7 +305,6 @@ async function compose() {
     planner.dirty=true;selected();await load(true);
   });
   $('[name=meal]').onchange=e=>{meal=e.target.value;run(()=>load(true));};
-  $('[name=cuisine]').onchange=e=>{cuisine=e.target.value;run(()=>load(true));};
   $('[name=planDate]').onchange=e=>{if(planner.dirty){e.target.value=planner.date;notify('Lưu hoặc bỏ bản đang soạn trước khi đổi ngày.');return;}weekDay=e.target.value;planner=null;run(route);};
   $('#compose-types').onchange=e=>{dishType=e.target.dataset.type||'';$$('#compose-types input').forEach(x=>x.checked=x===e.target);run(()=>load(true));};
   let delay;$('#search').oninput=e=>{term=e.target.value.trim();clearTimeout(delay);delay=setTimeout(()=>run(()=>load(true)),300);};
@@ -307,9 +325,9 @@ async function compose() {
 }
 function randomForm() {
   const defaults={BREAKFAST:{SNACK:1},LUNCH:{SAVORY:1,SOUP:1,DESSERT:1},DINNER:{SAVORY:1,SOUP:1,DESSERT:1},SNACK:{SNACK:1}};
-  openDialog('Để Bếp xếp món',`${field('Từ ngày','startDate',weekDay,'date','required')}${field('Số ngày','days',7,'number','required min="1" max="14" step="1"')}${select('Kiểu món','cuisine',{ALL:'Tất cả',VIETNAMESE:'Món Việt',INTERNATIONAL:'Món nước ngoài'})}${select('Vùng miền','region',{'all':'Tất cả vùng',...Object.fromEntries(regions.map(r=>[r.id,r.name]))},'all')}${select('Chọn từ','source',{ALL:'Tất cả món',FAVORITES:'Món yêu thích',COOKED:'Món đã nấu'})}${select('Cách xếp','mode',{ANY:'Chọn tự do, gom danh sách cần mua',FRIDGE:'Dựa trên lượng còn trong tủ'})}${field('Phần ăn','servings',1,'number','required min="1" max="100" step="1"')}<small>1 phần là lượng trong công thức gốc. Tối đa 12 món mỗi ngày.</small>${Object.entries(meals).map(([m,label])=>`<fieldset class="meal-courses"><legend><label class="check"><input type="checkbox" name="${m}" ${['LUNCH','DINNER'].includes(m)?'checked':''}>${label}</label></legend><div class="course-counts" data-course-meal="${m}" ${['LUNCH','DINNER'].includes(m)?'':'hidden'}>${Object.entries(types).map(([type,label])=>field(label,m+'_'+type,defaults[m][type]||0,'number','min="0" max="4" step="1" required')).join('')}</div></fieldset>`).join('')}`,async data=>{
+  openDialog('Để Bếp xếp món',`${field('Từ ngày','startDate',weekDay,'date','required')}${field('Số ngày','days',7,'number','required min="1" max="14" step="1"')}${select('Chọn từ','source',{ALL:'Tất cả món',FAVORITES:'Món yêu thích',COOKED:'Món đã nấu'})}${select('Cách xếp','mode',{ANY:'Chọn tự do, gom danh sách cần mua',FRIDGE:'Dựa trên lượng còn trong tủ'})}${field('Phần ăn','servings',1,'number','required min="1" max="100" step="1"')}<small>1 phần là lượng trong công thức gốc. Tối đa 12 món mỗi ngày.</small>${Object.entries(meals).map(([m,label])=>`<fieldset class="meal-courses"><legend><label class="check"><input type="checkbox" name="${m}" ${['LUNCH','DINNER'].includes(m)?'checked':''}>${label}</label></legend><div class="course-counts" data-course-meal="${m}" ${['LUNCH','DINNER'].includes(m)?'':'hidden'}>${Object.entries(types).map(([type,label])=>field(label,m+'_'+type,defaults[m][type]||0,'number','min="0" max="4" step="1" required')).join('')}</div></fieldset>`).join('')}`,async data=>{
     const selectedMeals=Object.keys(meals).filter(m=>data[m]);
-    const config={startDate:data.startDate,days:Number(data.days),meals:selectedMeals,servings:Number(data.servings),mode:data.mode,cuisine:data.cuisine,regionIds:data.region==='all'?[]:[Number(data.region)],source:data.source,mealCourses:Object.fromEntries(selectedMeals.map(m=>[m,Object.fromEntries(Object.keys(types).map(t=>[t,Number(data[m+'_'+t])]))]))};
+    const config={startDate:data.startDate,days:Number(data.days),meals:selectedMeals,servings:Number(data.servings),mode:data.mode,cuisine:'ALL',regionIds:[],source:data.source,mealCourses:Object.fromEntries(selectedMeals.map(m=>[m,Object.fromEntries(Object.keys(types).map(t=>[t,Number(data[m+'_'+t])]))]))};
     const preview=await write('/meal-plans/generate',config);
     randomPreview(preview,config);
   });
@@ -416,7 +434,7 @@ async function shareText(title,text) {
   if(navigator.share){try{await navigator.share({title,text});return;}catch(e){if(e.name==='AbortError')return;}}
   openDialog(title,`<label>Sao chép để chia sẻ<textarea readonly rows="10">${esc(text)}</textarea></label>`);
 }
-const extra=extras({api,get,write,go,route,title,content,openDialog,closeDialog,confirmAction,notify,button,field,select,ingredientSelect,expiry,expiryValue,stockForm,stockLabel,empty,user:()=>user,updateUser:values=>Object.assign(user,values),catalog:()=>catalog,regions:()=>regions,shareText});
+const extra=extras({api,get,write,go,route,title,content,openDialog,closeDialog,confirmAction,notify,button,field,select,ingredientSelect,expiry,expiryValue,stockForm,stockLabel,empty,user:()=>user,updateUser:values=>Object.assign(user,values),catalog:()=>catalog,regions:()=>regions,shareText,setParent:fn=>{actions.parent=fn;}});
 async function extraView(name){await extra[name]();}
 const actions={
   close:()=>{if($('form[data-busy]',dialog)){notify('Đang gửi yêu cầu, chờ một chút nhé.');return;}closeDialog();},reload:()=>route(),shopping:()=>go('shopping'),chat:()=>go('chat'),reminders:()=>go('reminders'),compose:()=>go('compose'),

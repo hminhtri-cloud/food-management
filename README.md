@@ -8,6 +8,22 @@
 > [runbook Azure](docs/azure-fresh-deployment.md) và [báo cáo mới nhất](REPORT.md).
 > Các phần AWS/Harbor cũ bên dưới là lịch sử, không còn là điều kiện chạy.
 
+## VM Ubuntu mới — cài tự động
+
+Trong SSH của VM Ubuntu24.04 x64, bằng user có sudo (không sudo cả script):
+
+```bash
+curl --proto '=https' --tlsv1.2 -fL \
+  "https://raw.githubusercontent.com/hminhtri-cloud/food-management/completion/20261214-ubuntu-setup/scripts/setup-ubuntu.py" \
+  -o "$HOME/bepnha-setup.py" \
+  && python3 "$HOME/bepnha-setup.py"
+```
+
+Tự cài Docker/PostgreSQL, source cố định, cấu hình, backup, build/migrate/seed và
+kiểm tra health; cuối cùng có thể nhập ADMIN và nhận lệnh mở Swagger trên Mac.
+Không nhận/xóa DB cũ, không hard-code mật khẩu, không thay domain của sản phẩm.
+Xem [hướng dẫn setup, chạy lại và giới hạn](docs/setup-ubuntu.md).
+
 ## Bản completion 11/12/2026
 
 Worktree độc lập; xem [REPORT.md](REPORT.md) để biết quyết định, bằng chứng kiểm thử

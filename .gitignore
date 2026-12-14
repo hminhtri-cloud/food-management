@@ -4,3 +4,5 @@ node_modules/
 var/
 backups/
 .verification/
+__pycache__/
+*.py[cod]

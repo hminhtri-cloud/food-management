@@ -1,5 +1,14 @@
 # Azure — dựng mới, không phục hồi dữ liệu AWS
 
+> **Lưu ý cập nhật User Web:** phần migrate/seed bên dưới dành cho lần dựng mới
+> ban đầu. Các lần cập nhật giao diện sau đó **không reset/migrate/seed lại dữ
+> liệu người dùng**. Release User Web ban đầu `user-web-20261214-2` được nâng lên
+> `user-web-20261214-3` cho giao diện gọn, meal-course filters/reroll và dọn tủ.
+> Backup riêng trước nâng cấp: `backups/before-userweb-refinement-20261214/`
+> (DB, uploads, env/compose), đã sao ra Mac tại thư mục private ngoài repo.
+> Rollback cấu hình từ `.env.compose.before-refinement`, chạy Compose up hai
+> portal; không restore DB đè lên dữ liệu mới chỉ để rollback giao diện.
+
 Ngày 14/12/2026, chủ dự án xác nhận bỏ dữ liệu cũ và dựng mới trên Azure.
 Không restore bản dump tháng 11/12 tìm thấy trên Mac. Những số liệu bảo toàn
 dữ liệu AWS ở báo cáo cũ chỉ là bằng chứng của lần deploy AWS trước đó.

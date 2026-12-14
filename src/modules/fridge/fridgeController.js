@@ -1,4 +1,4 @@
-const { pool, endpoint, body, id, text, quantity, date, fail } = require("../../shared/domain/foodWorkflow");
+const { pool, endpoint, body, id, text, quantity, date, fail,transaction } = require("../../shared/domain/foodWorkflow");
 
 // Giữ tương thích timestamp ISO của form cũ; database vẫn lưu ngày lịch YYYY-MM-DD.
 const expiry = (value) => {
@@ -75,5 +75,18 @@ const deleteFridgeIngredient = endpoint(async (req, res) => {
   if (!result.rows.length) fail(404, "Không tìm thấy nguyên liệu trong tủ lạnh");
   res.json({ message: "Xóa nguyên liệu thành công" });
 });
+// Explicit snapshot: never delete a new batch or silently erase a changed one.
+const clearFridge = endpoint(async(req,res)=>{
+  const data=body(req.body);
+  if(!Array.isArray(data.items)||data.items.length>5000)fail(400,'Danh sách lô không hợp lệ');
+  const items=data.items.map(value=>{const i=body(value);return{id:id(i.id),quantity:quantity(i.quantity,'quantity',true),unit:text(i.unit,'unit',30),expiresAt:expiry(i.expiresAt)};});
+  if(new Set(items.map(i=>i.id)).size!==items.length)fail(400,'Lô bị trùng');
+  const removed=await transaction(async client=>{
+    const stored=(await client.query('SELECT id,quantity::float8,unit,expires_at::text AS "expiresAt" FROM user_ingredients WHERE user_id=$1 AND id=ANY($2::int[]) ORDER BY id FOR UPDATE',[req.user.userId,items.map(i=>i.id)])).rows;
+    for(const row of stored){const snapshot=items.find(i=>i.id===row.id);if(row.quantity!==snapshot.quantity||row.unit!==snapshot.unit||row.expiresAt!==snapshot.expiresAt)fail(409,'Tủ đã thay đổi trên thiết bị khác. Tải lại và xác nhận lại, chưa xóa lô nào.');}
+    return (await client.query('DELETE FROM user_ingredients WHERE user_id=$1 AND id=ANY($2::int[]) RETURNING id',[req.user.userId,stored.map(i=>i.id)])).rowCount;
+  });
+  res.json({message:'Đã dọn các lô được xác nhận',removed});
+});
 
-module.exports = { addIngredient, getFridgeIngredients, updateFridgeIngredient, deleteFridgeIngredient };
+module.exports = { addIngredient, getFridgeIngredients, updateFridgeIngredient, deleteFridgeIngredient,clearFridge };

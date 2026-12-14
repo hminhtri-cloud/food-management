@@ -6,6 +6,7 @@ const {read,revision}=require('./dayPlanController');
 const {allocate}=require('./reservationService');
 const {buildShopping}=require('./planningController');
 const meals=['BREAKFAST','LUNCH','DINNER','SNACK'];
+const courseTypes=['SAVORY','SOUP','VEGETABLE','SALAD','STAPLE','SNACK','DESSERT','DRINK','OTHER'];
 const addDays=(day,offset)=>{const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10);};
 function settings(value){
  const data=body(value),start=date(data.startDate,'startDate'),days=data.days;
@@ -13,7 +14,31 @@ function settings(value){
  if(!Array.isArray(data.meals)||!data.meals.length||data.meals.length>4||data.meals.some(m=>!meals.includes(m))||new Set(data.meals).size!==data.meals.length)fail(400,'Chọn các bữa sáng, trưa, tối hoặc bữa phụ');
  if(!['FRIDGE','ANY'].includes(data.mode))fail(400,'Chọn dựa vào tủ lạnh hoặc chọn tự do');
  if(data.includeDessert!==undefined&&typeof data.includeDessert!=='boolean')fail(400,'includeDessert phải là boolean');
- return{start,days,meals:meals.filter(m=>data.meals.includes(m)),mode:data.mode,servings:servings(data.servings),includeDessert:data.includeDessert!==false};
+  const cuisine=data.cuisine??'ALL',source=data.source??'ALL';
+  if(!['ALL','VIETNAMESE','INTERNATIONAL'].includes(cuisine)||!['ALL','FAVORITES','COOKED'].includes(source))fail(400,'Bộ lọc món không hợp lệ');
+  const regionIds=data.regionIds??[],excludeRecipeIds=data.excludeRecipeIds??[];
+  if(!Array.isArray(regionIds)||regionIds.length>30||!Array.isArray(excludeRecipeIds)||excludeRecipeIds.length>168)fail(400,'Danh sách bộ lọc không hợp lệ');
+  regionIds.forEach(v=>id(v,'regionId'));excludeRecipeIds.forEach(v=>id(v,'recipeId'));
+  let mealCourses=null;
+  if(data.mealCourses!==undefined){
+    mealCourses=body(data.mealCourses);let total=0;
+    if(Object.keys(mealCourses).some(m=>!data.meals.includes(m)))fail(400,'Chỉ đặt số món cho bữa đã chọn');
+    for(const meal of data.meals){
+      const counts=body(mealCourses[meal]);let n=0;
+      for(const [type,count] of Object.entries(counts)){if(!courseTypes.includes(type)||!Number.isInteger(count)||count<0||count>4)fail(400,'Số món mỗi loại từ 0 đến 4');n+=count;}
+      if(!n)fail(400,'Mỗi bữa đã chọn cần ít nhất một món');total+=n;
+    }
+    if(total>12)fail(400,'Chọn tối đa 12 món mỗi ngày');
+  }
+  const reservations=data.previewReservations??[];
+  if(!Array.isArray(reservations)||reservations.length>168)fail(400,'Danh sách giữ chỗ xem trước không hợp lệ');
+  const previewReservations=reservations.map(value=>{const p=body(value),day=date(p.date,'date');if(!day||day>=start&&day<addDays(start,days))fail(400,'Không giữ chỗ trùng ngày đang xếp');return{date:day,recipeId:id(p.recipeId,'recipeId'),servings:servings(p.servings)};});
+  return{start,days,meals:meals.filter(m=>data.meals.includes(m)),mode:data.mode,servings:servings(data.servings),includeDessert:data.includeDessert!==false,cuisine,source,regionIds,excludeRecipeIds,mealCourses,previewReservations};
+}
+function coursesFor(config,meal){
+  if(config.mealCourses)return Object.entries(config.mealCourses[meal]).flatMap(([type,count])=>Array.from({length:count},()=>[type]));
+  const types=meal==='BREAKFAST'?['STAPLE','SNACK']:meal==='SNACK'?['DESSERT','SNACK']:['SAVORY','STAPLE','VEGETABLE'];
+  return [types,...(['LUNCH','DINNER'].includes(meal)?[['SOUP']]:[]),...(config.includeDessert&&['LUNCH','DINNER'].includes(meal)?[['DESSERT']]:[])];
 }
 function consume(dish,stock,context,day,multiplier){
  const available=stock.filter(s=>!s.expiresAt||s.expiresAt>=day);
@@ -29,7 +54,6 @@ function choose(catalog,stock,context,settings,day,types,used){
   r.ingredients.every(i=>i.quantity!=null||i.isPantryStaple&&context.preferences.pantry_enabled!==false)&&
   (settings.mode==='ANY'||matchRecipe(r,r.ingredients,available,context.preferences,context.units,settings.servings).canCook));
  if(!options.length)return null;
- const familiar=options.filter(r=>r.cuisine==='VIETNAMESE');if(familiar.length)options=familiar;
  const fresh=options.filter(r=>!used.has(r.id));if(fresh.length)options=fresh;
  // Prefer stock match, but randomize within the best candidates; never treat this as a saved write.
  if(settings.mode==='FRIDGE'){
@@ -43,15 +67,26 @@ function choose(catalog,stock,context,settings,day,types,used){
 const generate=endpoint(async(req,res)=>{
  const config=settings(req.body),today=(await pool.query('SELECT CURRENT_DATE::text AS day')).rows[0].day;
  if(config.start<today||config.start>addDays(today,365))fail(400,'Chọn ngày bắt đầu từ hôm nay, trong vòng một năm');
- const [catalog,context,allocation]=await Promise.all([loadRecipes(req.user.userId),getContext(req.user.userId),allocate(req.user.userId)]);
+ const [allRecipes,context,allocation]=await Promise.all([loadRecipes(req.user.userId),getContext(req.user.userId),allocate(req.user.userId)]);
+ const catalog=allRecipes.filter(r=>(config.cuisine==='ALL'||r.cuisine===config.cuisine)&&(!config.regionIds.length||config.regionIds.includes(r.regionId))&&(config.source==='ALL'||config.source==='FAVORITES'&&r.isFavorite||config.source==='COOKED'&&r.cookedCount>0)&&!config.excludeRecipeIds.includes(r.id));
  const stock=allocation.stock.map(s=>({...s,ingredient_id:s.ingredientId})),used=new Set(),days=[],warnings=[];
+ for(const reservation of config.previewReservations){
+  const dish=allRecipes.find(r=>r.id===reservation.recipeId);
+  if(!dish)fail(404,'Món trong bản xem trước đã bị xóa');
+  used.add(dish.id);
+  if(config.mode==='FRIDGE'){
+   // Persisted days are already included in allocate(); preview reservations
+   // must only describe unsaved days to avoid double-reserving.
+   if((await read(pool,req.user.userId,reservation.date)).length)fail(409,'Một ngày xem trước đã được lưu trên thiết bị khác. Tải lại lịch.');
+   if(!consume(dish,stock,context,reservation.date,reservation.servings))fail(422,'Kho đã thay đổi, chưa đủ giữ các ngày còn lại. Đóng và xếp lại hoặc chọn tự do.');
+  }
+ }
  for(let index=0;index<config.days;index++){
   const day=addDays(config.start,index),existing=await read(pool,req.user.userId,day);
   if(existing.length){existing.forEach(p=>used.add(p.recipeId));days.push({date:day,revision:revision(existing),retained:true,plans:existing});continue;}
   const plans=[];
   for(const meal of config.meals){
-   const types=meal==='BREAKFAST'?['STAPLE','SNACK']:meal==='SNACK'?['DESSERT','SNACK']:['SAVORY','STAPLE','VEGETABLE'];
-   const courses=[types,...(['LUNCH','DINNER'].includes(meal)?[['SOUP']]:[]),...(config.includeDessert&&['LUNCH','DINNER'].includes(meal)?[['DESSERT']]:[])];
+   const courses=coursesFor(config,meal);
    const inMeal=new Set();
    for(const course of courses){
     const dish=choose(catalog.filter(r=>!inMeal.has(r.id)),stock,context,config,day,course,used);
@@ -114,4 +149,4 @@ const confirm=endpoint(async(req,res)=>{
  });
  res.status(result.replayed?200:201).json(result);
 });
-module.exports={generate,confirm,settings,addDays};
+module.exports={generate,confirm,settings,addDays,coursesFor};

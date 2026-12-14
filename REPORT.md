@@ -1,5 +1,24 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Gộp các nhánh backend vào main — 14/12/2026
+
+- Nền `origin/main` tại `775a41f` đã bao gồm admin-roles qua PR #4.
+  Gộp tiếp `completion/20261211-backend` tại `f81f063` và
+  `completion/20261214-ubuntu-setup` tại `b50b261`, giữ nguyên lịch sử.
+- Giải quyết xung đột nội dung duy nhất ở `REPORT.md` bằng cách giữ cả báo cáo
+  phân quyền lẫn các cập nhật User Web/Android mới. Không bỏ thay đổi nghiệp vụ.
+- Kiểm tra bản đã gộp bằng PostgreSQL local database tạm, migrate và seed mới:
+  **123/123 backend**, **35/35 setup**, **20/20 Admin Web browser journeys**,
+  **32/32 User Web browser checks** pass, không skip/failure.
+  Contract Android **110 khai báo Retrofit / 118 method-path** khớp OpenAPI.
+- Database tạm đã xóa sau kiểm tra; AI browser tests dùng stub,
+  không gọi provider live, không ghi vào dữ liệu tài khoản thật.
+- Evidence riêng tại `.verification/{backend,setup,admin-web,user-web,android-contract}.txt`.
+  Không chạy lại Android instrumentation trong tác vụ merge vì không có
+  thay đổi mã Android; không chiếm dụng/reset máy giả lập đang dùng ở phiên khác.
+- Đây là cập nhật Git, **không deploy lại Azure, không đổi database/secret
+  production, không xóa các nhánh đã gộp**, không chỉnh worktree `main` cũ.
+
 ## Script cài VM Ubuntu mới — 14/12/2026
 
 - Nhánh riêng `completion/20261214-ubuntu-setup`, kế thừa `3943d8a`;

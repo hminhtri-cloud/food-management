@@ -15,7 +15,7 @@ const fruits=[
 ];
 const groups={'Trái cây':'FRUIT','Rau':'VEGETABLE','Thịt':'MEAT','Hải sản':'SEAFOOD','Trứng':'DAIRY','Sữa và chế phẩm':'DAIRY','Tinh bột':'STAPLE','Gia vị':'STAPLE','Hạt':'STAPLE','Hạt và đậu':'STAPLE'};
 const genericTips={FRUIT:'Chọn quả nguyên vỏ, không dập, mốc hoặc có mùi lên men.',VEGETABLE:'Chọn rau lá tươi, cuống còn chắc, không úng hoặc có mùi lạ.',MEAT:'Chọn thịt được giữ lạnh, không nhớt hoặc có mùi lạ; kiểm tra hạn dùng.',SEAFOOD:'Chọn hải sản được giữ lạnh, thịt chắc, không có mùi bất thường.',DAIRY:'Kiểm tra hạn dùng, bao bì nguyên vẹn và bảo quản đúng nhiệt độ ghi trên nhãn.',STAPLE:'Chọn bao bì kín, còn hạn; tránh nguyên liệu ẩm, mốc hoặc có mọt.',OTHER:'Chọn sản phẩm còn hạn, bao bì nguyên vẹn và không có dấu hiệu hư hỏng.'};
-const staples=new Set(['Gạo','Muối','Đường','Đường trắng','Đường cát','Hạt tiêu','Tiêu đen','Tiêu xay','Bột ngọt','Hạt nêm','Nước mắm','Nước tương','Xì dầu','Dầu ăn','Dầu thực vật','Tỏi','Hành tím','Hành lá','Hành tây','Ớt','Ớt tươi','Nước'].map(normalize));
+const staples=new Set(['Gạo','Muối','Đường','Đường trắng','Đường cát','Đường cát trắng','Đường nâu','Đường kính','Đường kính trắng','Đường bột','Hạt tiêu','Tiêu đen','Tiêu xay','Bột ngọt','Hạt nêm','Nước mắm','Nước tương','Xì dầu','Dầu ăn','Dầu thực vật','Tỏi','Hành tím','Hành lá','Hành tây','Ớt','Ớt tươi','Nước','Rice','Salt','Sugar','White Sugar','Caster Sugar','Granulated Sugar','Brown Sugar','Icing Sugar','Black Pepper','Pepper','Garlic','Onion','Onions','Spring Onions','Vegetable Oil','Oil','Soy Sauce','Fish Sauce','Water'].map(normalize));
 async function seedSimple(pool){
  const client=await pool.connect();let inserted=0;
  try{

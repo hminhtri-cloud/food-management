@@ -62,14 +62,14 @@ after(async () => {
   } finally { await pool.end(); }
 });
 
-test("21 endpoint đều bắt buộc đăng nhập ADMIN theo role hiện tại trong DB", async () => {
+test("22 endpoint đều bắt buộc đăng nhập ADMIN theo role hiện tại trong DB", async () => {
   const endpoints = [];
   for (const resource of ["recipes", "ingredients", "regions"]) {
     endpoints.push([`/${resource}`, "GET"], [`/${resource}/1`, "GET"], [`/${resource}`, "POST"], [`/${resource}/1`, "PUT"], [`/${resource}/1`, "DELETE"]);
   }
-  endpoints.push(["/users", "GET"], ["/users/1", "GET"], ["/users/1/status", "PATCH"],
+  endpoints.push(["/users", "GET"], ["/users/1", "GET"], ["/users/1/status", "PATCH"], ["/users/1/role", "PATCH"],
     ["/statistics/overview", "GET"], ["/statistics/recipes", "GET"], ["/statistics/ai", "GET"]);
-  assert.equal(endpoints.length, 21);
+  assert.equal(endpoints.length, 22);
   for (const [path, method] of endpoints) {
     const data = ["POST", "PUT", "PATCH"].includes(method) ? {} : undefined;
     assert.equal((await call(`/api/admin${path}`, method, data, null)).status, 401, `${method} ${path}`);
@@ -79,7 +79,7 @@ test("21 endpoint đều bắt buộc đăng nhập ADMIN theo role hiện tại
   assert.equal((await call("/api/admin/regions", "GET", undefined, userToken, userUrl)).status, 404);
   const spec = require("../src/docs/openapi/adminSwagger");
   assert.equal(Object.entries(spec.paths).filter(([path]) => path.startsWith("/api/admin/"))
-    .reduce((sum, [, operations]) => sum + Object.keys(operations).length, 0), 28);
+    .reduce((sum, [, operations]) => sum + Object.keys(operations).length, 0), 29);
 });
 
 test("CRUD vùng miền: phân trang, tìm kiếm, trùng tên, dữ liệu và ID lỗi", async () => {

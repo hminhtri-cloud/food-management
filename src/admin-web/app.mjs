@@ -171,7 +171,7 @@ function rowsView() {
     if(page==='recipes')return `<tr><td><div class="cell-title">${safeUrl(r.imageUrl)?`<img class="thumb" src="${e(safeUrl(r.imageUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="thumb">${icon('book')}</span>`}<div><strong>${e(r.name)}</strong><div class="subline">#${r.id} · ${e(r.slug)}</div></div></div></td><td>${badge(r.cuisine==='INTERNATIONAL'?'Quốc tế':'Việt Nam')}</td><td>${e(dishTypes[r.dishType]||r.dishType)}</td><td class="mono">${date(r.updatedAt||r.createdAt)}</td>${edits}</tr>`;
     if(page==='ingredients')return `<tr><td><strong>${e(r.name)}</strong><div class="subline">#${r.id}</div></td><td>${r.categoryId?`#${Number(r.categoryId)}`:'Chưa phân nhóm'}</td><td>${r.defaultUnit?badge(r.defaultUnit):'—'}</td><td class="mono">${date(r.createdAt)}</td>${edits}</tr>`;
     if(['regions','ingredient-categories'].includes(page))return `<tr><td><strong>${e(r.name)}</strong></td><td class="mono">#${r.id}</td>${edits}</tr>`;
-    if(page==='users')return `<tr><td><strong>${e(r.fullName||'Chưa có tên')}</strong><div class="subline">${e(r.email||r.phone||'—')} · #${r.id}</div></td><td>${r.role==='ADMIN'?'Quản trị viên':'Người dùng'}</td><td>${badge({ACTIVE:'Hoạt động',LOCKED:'Bị khóa',DELETED:'Đã xóa'}[r.status]||r.status,r.status==='ACTIVE'?'good':r.status==='LOCKED'?'bad':'neutral')}</td><td class="mono">${date(r.createdAt)}</td><td><div class="row-actions">${buttonWithId('Chi tiết','detail-user',r.id)}${r.status!=='DELETED'&&r.id!==user.id?buttonWithId(r.status==='ACTIVE'?'Khóa':'Mở khóa','status',r.id):''}</div></td></tr>`;
+    if(page==='users')return `<tr><td><strong>${e(r.fullName||'Chưa có tên')}</strong><div class="subline">${e(r.email||r.phone||'—')} · #${r.id}</div></td><td>${r.role==='ADMIN'?'Quản trị viên':'Người dùng'}</td><td>${badge({ACTIVE:'Hoạt động',LOCKED:'Bị khóa',DELETED:'Đã xóa'}[r.status]||r.status,r.status==='ACTIVE'?'good':r.status==='LOCKED'?'bad':'neutral')}</td><td class="mono">${date(r.createdAt)}</td><td><div class="row-actions">${buttonWithId('Chi tiết','detail-user',r.id)}${r.status==='ACTIVE'?buttonWithId(r.role==='ADMIN'?'Chuyển thành USER':'Chuyển thành ADMIN','role',r.id):''}${r.status!=='DELETED'&&r.id!==user.id?buttonWithId(r.status==='ACTIVE'?'Khóa':'Mở khóa','status',r.id):''}</div></td></tr>`;
     return `<tr><td class="comment-cell"><strong>${e(r.comment||'Không có nội dung chữ')}</strong><div class="subline">Người dùng #${r.userId} · ${date(r.createdAt)}</div></td><td>#${r.recipeId}</td><td>${n(r.rating)} / 5</td><td>${badge(r.visible?'Đang hiển thị':'Đã ẩn',r.visible?'good':'neutral')}</td><td>${buttonWithId(r.visible?'Ẩn đánh giá':'Hiện lại','visibility',r.id)}</td></tr>`;
   }).join('');
 }
@@ -295,11 +295,11 @@ async function editor(id) {
     form.querySelector('input').focus();
   }catch(error){dialogError(error);const loader=dialog.querySelector('.loading');if(loader)loader.remove();}
 }
-async function confirmAction(title,description,path,method,data) {
+async function confirmAction(title,description,path,method,data,onSuccess) {
   openDialog(title,`<div class="dialog-body"><p>${e(description)}</p><p class="notice spaced">Thao tác chỉ thực hiện khi xác nhận. Bản ghi đang được sử dụng có thể không xóa được.</p></div>`,`<div class="dialog-foot">${button('Hủy','close-dialog')}<button class="button danger" id="confirm-action">Xác nhận</button></div>`);
   dialog.querySelector('#confirm-action').addEventListener('click',async event=>{
     event.target.disabled=true;
-    try{await api.request(path,{method,...(data?{body:JSON.stringify(data)}:{})});dialog.close();toast('Đã cập nhật.');await load();}
+    try{await api.request(path,{method,...(data?{body:JSON.stringify(data)}:{})});dialog.close();if(onSuccess){await onSuccess();return;}toast('Đã cập nhật.');await load();}
     catch(error){dialogError(error);event.target.disabled=false;}
   });
 }
@@ -327,6 +327,11 @@ async function handleAction(event) {
     if(action==='edit')await editor(id);
     if(action==='delete'&&row)await confirmAction(`Xóa ${sections[page].singular}?`,`“${row.name}” sẽ được xóa khỏi danh mục. Không thể hoàn tác trên giao diện.`,`/admin/${page}/${id}`,'DELETE');
     if(action==='status'&&row)await confirmAction(row.status==='ACTIVE'?'Khóa tài khoản?':'Mở khóa tài khoản?',`${row.fullName||row.email||'#'+id}${row.status==='ACTIVE'?' sẽ bị thu hồi mọi phiên và không thể đăng nhập.':' có thể đăng nhập trở lại.'}`,`/admin/users/${id}/status`,'PATCH',{status:row.status==='ACTIVE'?'LOCKED':'ACTIVE'});
+    if(action==='role'&&row){
+      const role=row.role==='ADMIN'?'USER':'ADMIN';
+      await confirmAction(`Chuyển thành ${role}?`,`${row.email||row.fullName||'#'+id} sẽ có quyền ${role}. Mọi phiên hiện tại của tài khoản này sẽ bị thu hồi, cần đăng nhập lại. Không thể hạ quyền quản trị viên hoạt động cuối cùng.`,`/admin/users/${id}/role`,'PATCH',{role},
+        row.id===user.id?()=>{api.clear();user=null;renderLogin('Đã chuyển sang USER. Vui lòng đăng nhập tại cổng người dùng.');}:null);
+    }
     if(action==='visibility'&&row)await confirmAction(row.visible?'Ẩn đánh giá?':'Hiện lại đánh giá?',row.comment||'Đánh giá không có nội dung chữ.',`/admin/reviews/${id}/visibility`,'PATCH',{visible:!row.visible});
     if(action==='detail-user'&&row)openDialog('Thông tin người dùng',`<div class="dialog-body">${info('Họ và tên',row.fullName)}${info('Email',row.email)}${info('Điện thoại',row.phone)}${info('Vai trò',row.role)}${info('Trạng thái',row.status)}${info('Ngày tạo',date(row.createdAt))}</div>`,`<div class="dialog-foot">${button('Đóng','close-dialog')}</div>`);
     if(action==='close-dialog')dialog.close();

@@ -15,6 +15,7 @@ for (const resource of ["recipes", "ingredients", "regions",'ingredient-categori
 router.get("/users", users.list);
 router.get("/users/:id", users.get);
 router.patch("/users/:id/status", users.updateStatus);
+router.patch("/users/:id/role", users.updateRole);
 router.get("/statistics/overview", statistics.overview);
 router.get("/statistics/recipes", statistics.recipes);
 router.get("/statistics/ai", statistics.ai);

@@ -1,5 +1,13 @@
 # Food Management Backend
 
+> **14/12/2026 — hiện chạy trên Azure, có web người dùng.**
+> User Web: https://api.hminhtri.cloud/app/ ·
+> Admin Web: https://admin-api.hminhtri.cloud/admin/ .
+> User Web dùng cùng tài khoản USER và API với Android; xem
+> [hướng dẫn/chức năng/khác biệt browser](docs/user-web.md),
+> [runbook Azure](docs/azure-fresh-deployment.md) và [báo cáo mới nhất](REPORT.md).
+> Các phần AWS/Harbor cũ bên dưới là lịch sử, không còn là điều kiện chạy.
+
 ## Bản completion 11/12/2026
 
 Worktree độc lập; xem [REPORT.md](REPORT.md) để biết quyết định, bằng chứng kiểm thử

@@ -1,5 +1,142 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Quyền quản trị và tài khoản demo — 14/12/2026
+
+- Làm trên nhánh/worktree riêng `completion/20261214-admin-roles`, kế thừa
+  `211b318` để giữ nguyên User Web vừa triển khai ở phiên khác.
+- Tài khoản demo do chủ dự án chỉ định đã tồn tại, ACTIVE và mật khẩu yêu cầu
+  khớp. Chỉ nâng đúng tài khoản đó lên ADMIN, không reset password hoặc ghi
+  credential vào source. Đã xác nhận đăng nhập public Admin 200, statistics 200.
+  Không tự tạo lại/reset admin sau mỗi seed/deploy.
+- Thêm **PATCH /api/admin/users/{id}/role** và Swagger. Chỉ ADMIN đổi quyền
+  user ACTIVE. Tăng token_version, revoke refresh sessions khi đổi role thật;
+  cùng role là no-op. Không lộ password/hash/token trong response.
+- Web-admin → Người dùng → Chuyển thành ADMIN/USER → Xác nhận; có hủy.
+  Tự hạ quyền khi còn admin khác thì về login; chặn admin hoạt động cuối cùng.
+- Role/status mutations dùng transaction, advisory lock chung và kiểm tra
+  quyền người thực hiện lần nữa sau khi chờ lock; test hai thay đổi đồng thời.
+- **Backend 116/116 pass**, không skip/error/failure, gồm 9 bài role mới.
+  **Admin Web 20/20 browser journeys pass**, **User Web 25/25 pass**;
+  có ảnh `.verification/admin-web/08-role-promoted.png`,
+  `09-last-admin-protection.png`. Chromium cached được truyền bằng CHROME_PATH.
+  Contract Android **109 khai báo/117 method-path** pass; không đổi API Android.
+- Đã deploy Azure image `food-management/backend:admin-roles-20261214-1`,
+  image ID `sha256:ddf993c2887edcfb80950d8a318b0cfacb09000d5e6d7cdcf6f71c51d64817b6`.
+  Hai container healthy; release public `admin-roles-20261214-1`;
+  health admin có `admin-user-roles-v1`. Không cần migration/seed mới.
+- Candidate xác minh DB/Swagger role route/User Web trước cutover; cấu hình
+  deploy có kiểm tra thay đổi đồng thời và rollback image/config cũ khi lỗi.
+  Backup trước deploy ở `backups/before-admin-roles-20261214`, đã tải riêng ra
+  Mac ngoài repo (có env bí mật, tuyệt đối không đưa vào bộ bàn giao/Git).
+- Public HTTPS đã thử bằng tài khoản tạm riêng: USER đổi quyền bị 403;
+  promote/demote 200; access token cũ 401; đăng nhập mới đúng portal 200.
+  Tài khoản tạm đã xóa, phiên xác minh admin đã logout.
+- Đã mở web-admin public bằng browser thật: tài khoản demo đăng nhập được,
+  trang Người dùng hiện đúng quyền/nút đổi role; logout xong. Ảnh riêng
+  `.verification/admin-web/live-demo-admin.png`, không commit thông tin đăng nhập.
+- User Web/Admin Web/hai Swagger/health/asset role đều 200. Trước/sau deploy
+  và dọn test: **2 users, 205 recipes, 446 ingredients, 0 fridge** không đổi.
+  Evidence `.verification/admin-roles-public.txt`, `admin-roles-public-health.json`,
+  `admin-roles-retention.txt`, `admin-roles-deploy.txt`.
+- Hướng dẫn: [docs/admin-user-roles.md](docs/admin-user-roles.md).
+  Mật khẩu yếu/mail dùng một lần là lựa chọn demo của chủ dự án, không phải
+  cấu hình an toàn cho dữ liệu thật. Không có cuộc gọi AI hoặc gửi mail/SMS mới.
+
+## User Web — 14/12/2026 (trạng thái hiện hành)
+
+- **Web người dùng đã deploy:** https://api.hminhtri.cloud/app/ .
+  Admin giữ https://admin-api.hminhtri.cloud/admin/ ; Swagger ở `/` hai portal.
+- Dùng cùng USER/API/database với Android, không nhân đôi business logic.
+  `src/user-web/` chứa HTML/CSS/ES modules, Express route ở
+  `src/modules/account/userWebRoutes.js`; không cần npm build frontend riêng.
+- Home/tủ/món/lịch 7 ngày/soạn nhiều bữa/random/đi chợ/checkbox/nấu/lịch sử,
+  scan có review/import chọn lọc, chat hai phía, gia đình/tủ chung, khẩu vị,
+  hồ sơ, bảo mật, nhắc hạn và hao hụt. Chi tiết: [User Web](docs/user-web.md).
+- Desktop sidebar, mobile bottom navigation; bộ lọc cuộn theo list, search icon,
+  auto-pagination, expiry day steppers; không có Back ở Home.
+- Chat AES-GCM trong IndexedDB, non-extractable key, tách origin/tài khoản.
+  Không đồng bộ lịch sử local Android. Session token chỉ ở memory tab, không
+  lưu localStorage/sessionStorage; reload toàn trang cần login lại.
+- **107/107 backend tests**, không skipped/error/failure:
+  `.verification/user-web-backend-junit.xml`, `user-web-backend-summary.json`.
+- **25/25 User Web browser checks** HTTP/PostgreSQL thật, viewport desktop/mobile:
+  gồm scan 5→2, chat mã hóa/tách tài khoản/XSS, nấu nhận response bị đứt rồi retry
+  cùng UUID không trừ hai lần, revision 409 giữ draft/không ghi đè thiết bị khác.
+  `.verification/test-user-web-final.txt`, `user-web/result.json`, ảnh cùng thư mục.
+  AI transport là stub trong tiến trình test, không phải provider live.
+- **16/16 Admin Web journeys** pass lại; contract Android vẫn **109/117** khớp.
+- Production image local `food-management/backend:user-web-20261214-2`,
+  ID `sha256:6074595cb29ea6dd61360d8c577eef1bfa9d198cc4ec4acc59b03c8aca0ff691`.
+  Candidate được kiểm tra trước cutover; hai container healthy, release
+  `user-web-20261214-2`, capability `user-web-v1`. Không migrate/seed lại production.
+- Backup trước deploy `backups/before-userweb-20261214` trên Azure và bản dump
+  riêng `~/food-azure-private-backups/before-userweb-20261214.dump` trên Mac.
+  Sau deploy/public smoke: **1 user gốc, 0 lô giữ nguyên**, hash snapshot bằng nhau.
+  Không in/export danh tính, mật khẩu hay token thật.
+- Public HTTPS browser đã pass đăng ký/login, Home/kho/món/lịch/chat rỗng/account,
+  mobile viewport và logout; tài khoản test đã xóa. Hai health/Web/Swagger 200,
+  SHA-256 module public khớp source local. `.verification/user-web-public/`,
+  `user-web-public-health.json`, `user-web-retention.txt`.
+- Có phát hiện Cloudflare auto-inject analytics bị CSP chặn ở bản deploy đầu;
+  bản cuối dùng `no-store, no-transform` cho HTML, không nới script-src sang bên
+  thứ ba. Public browser test cuối không có lỗi runtime/CSP.
+- Giới hạn: chưa Web Push nền (không giả browser là Android); timer cần tab còn
+  hoạt động, camera tùy browser; AI/OTP/mail/SMS/FCM live chưa được xác nhận mới.
+  Không tuyên bố tương đương tuyệt đối native/đã kiểm toán bảo mật.
+
+## Azure dựng mới — 14/12/2026 (trạng thái hiện hành)
+
+- Theo quyết định của chủ dự án: **không cần dữ liệu cũ**, dựng database mới.
+  Không tuyên bố đã chuyển/khôi phục dữ liệu AWS. Các mục AWS bên dưới là lịch sử.
+- Đã triển khai source 1.3.0 trên Ubuntu 24.04 x64 Azure; Docker build tại VM,
+  không còn phụ thuộc Harbor/AWS. Quy trình: [Azure runbook](docs/azure-fresh-deployment.md).
+- Hai API và PostgreSQL chỉ bind loopback. Docker/PostgreSQL/cloudflared
+  enabled + active; User/Admin containers healthy.
+- Public health cả hai domain xác nhận **`azure-fresh-20261214-1`**.
+  Hai Swagger và Admin Web đều 200; APK giữ nguyên hai URL public.
+- Database sau dọn smoke test: **0 tài khoản, 446 nguyên liệu, 205 món, 0 lô kho**.
+  Phải đăng ký tài khoản mới. Không có admin/mật khẩu mặc định.
+- Smoke cả local và HTTPS public pass đăng ký/đăng nhập, soạn bữa GET/PUT,
+  retry không trùng, nấu thiếu kho, generate/confirm/retry và phân quyền User/Admin.
+  Evidence: `.verification/azure-local-smoke.txt`, `azure-public-smoke.txt`,
+  `azure-public-health.json`, `azure-runtime.txt`.
+- Backup đã tải riêng ra Mac ngoài repo; **restore thử thành công** vào DB tạm,
+  có kết quả `.verification/azure-restore.txt`. Không đưa env/backup riêng lên Git.
+- Chuyển riêng cấu hình Gemini/SMTP hiện có nhưng chưa gọi sinh AI/gửi mail;
+  không xác nhận Gemini, SMTP, SMS hoặc FCM live trong lần này.
+- APK public 1.3.0 cũng đã smoke đăng nhập User/Admin trên emulator với backend
+  Azure: nhận đúng phản hồi HTTPS từ chối tài khoản không tồn tại. Contract
+  checker pass 109 khai báo/117 method-path, structure checker pass.
+
+## Bản 1.3.0 — nấu linh hoạt và lịch tuần, 13/12/2026
+
+- Quyết định đầy đủ: [`docs/usability-1.3.md`](docs/usability-1.3.md).
+- Nấu thiếu kho với `allowMissing:true`, chỉ trừ lượng thật; không âm kho,
+  không dùng lô hết hạn hoặc đoán lượng nguồn. Retry không đếm nấu hai lần.
+- Mở rộng alias pantry, gồm đường trắng tiếng Việt/Anh. Scan chọn dòng nào
+  mới thêm dòng đó; mặc định không chọn hết. List món gọn, tìm bằng icon,
+  một nút kiểu món, checkbox phân loại ngang, tự phân trang; lịch 7 ô ngày.
+- Backend **98/98 tests pass**, Admin Web **16/16** browser journeys pass lại.
+  Bằng chứng `.verification/ux13-backend-junit.xml`, `ux13-backend-summary.json`.
+- **Đã deploy production** `usability-20261213-1`, digest
+  `sha256:04f4893286f6068139f71f29421653bb90190bd9d9aa0dd120e67c39d3f98b9f`.
+  Đây là cập nhật mới hơn các blocker AWS/SSH được ghi ở các mục lịch sử bên dưới.
+- Backup `/home/ubuntu/food-backup-before-usability13-20261213`.
+  Users 22→22, nguyên liệu 440→446, công thức 193→205.
+  Toàn bộ **89 lô tủ lạnh** có snapshot hash trước/sau giống nhau
+  `e71aea7a082c8a10052837375de8aa9b`; không ghi đè/xóa dữ liệu user.
+- User/Admin healthy; public health/Web/Swagger 200. Xác minh qua HTTPS thật
+  nấu thiếu kho 201, generate 200, confirm 201, retry 200; test account đã xóa.
+  `.verification/ux13-public-verification.txt`, `ux13-public-health.json`.
+  API xếp tự động không còn bị thiếu trên server.
+- Android: **33/33** bài instrumentation pass trên emulator với HTTP/PostgreSQL
+  thật và Gemini giả lập; sau sửa mũi tên/lưu thứ khi chuyển tuần, bài lịch tuần
+  pass lại **1/1**. Unit Android **39/39**, build debug/release và lint pass.
+  Contract checker: **109** khai báo Retrofit/**117** method-path khớp.
+- Giới hạn giữ nguyên: chưa kiểm tra máy Android vật lý, chưa có khóa ký release
+  của chủ sở hữu; Harbor public DNS chưa sửa (pull qua private route); SMTP,
+  Twilio và FCM không được xác nhận mới trong đợt này.
+
 ## Chỉnh theo phản hồi dùng thật — 13/12/2026, bản 1.2.0
 
 - Chi tiết phạm vi/lý do: [`docs/usability-1.2.md`](docs/usability-1.2.md).

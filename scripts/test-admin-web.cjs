@@ -147,6 +147,27 @@ async function check(label,fn){await fn();assertions++;console.log('PASS',label)
       assert.match(await page.locator('.dialog-error').innerText(),/đang được sử dụng/);
       await page.getByRole('button',{name:'Hủy',exact:true}).click();
     });
+    await check('cancel role promotion leaves the account unchanged',async()=>{
+      await nav('Người dùng');await search(prefix);
+      const row=page.locator('tr').filter({hasText:`${prefix}-USER@example.invalid`});
+      await row.getByRole('button',{name:'Chuyển thành ADMIN',exact:true}).click();
+      await page.getByRole('heading',{name:'Chuyển thành ADMIN?',exact:true}).waitFor();
+      await page.getByRole('button',{name:'Hủy',exact:true}).click();
+      assert.equal((await pool.query('SELECT role FROM users WHERE id=$1',[users[1]])).rows[0].role,'USER');
+    });
+    await check('confirm promotion/demotion, persisted roles and revoked sessions',async()=>{
+      const row=page.locator('tr').filter({hasText:`${prefix}-USER@example.invalid`});
+      await row.getByRole('button',{name:'Chuyển thành ADMIN',exact:true}).click();
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.locator('#dialog').waitFor({state:'hidden'});
+      await row.getByRole('button',{name:'Chuyển thành USER',exact:true}).waitFor();
+      assert.equal((await pool.query('SELECT role,token_version FROM users WHERE id=$1',[users[1]])).rows[0].role,'ADMIN');
+      await page.screenshot({path:path.join(output,'08-role-promoted.png'),fullPage:true});
+      await row.getByRole('button',{name:'Chuyển thành USER',exact:true}).click();
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.locator('#dialog').waitFor({state:'hidden'});
+      await row.getByRole('button',{name:'Chuyển thành ADMIN',exact:true}).waitFor();
+      const final=(await pool.query('SELECT role,token_version FROM users WHERE id=$1',[users[1]])).rows[0];
+      assert.equal(final.role,'USER');assert.equal(final.token_version,2);
+    });
     await check('lock/unlock only disposable user, self-lock button absent',async()=>{
       await nav('Người dùng');await search(prefix);
       const row=page.locator('tr').filter({hasText:`${prefix}-USER@example.invalid`});
@@ -196,7 +217,32 @@ async function check(label,fn){await fn();assertions++;console.log('PASS',label)
       assert.ok(sessions.rows.length>0&&sessions.rows.every(r=>r.revoked_at));
       assert.deepEqual(errors,[]);
     });
-    await fs.writeFile(path.join(output,'result.json'),JSON.stringify({passed:assertions,failed:0,backend:'real isolated PostgreSQL + HTTP',providerCalls:0,screenshots:7},null,2)+'\n');
+    await check('self-demotion clears the browser session and returns to login',async()=>{
+      await login('ADMIN');await page.locator('#content[aria-busy=false]').waitFor();
+      await nav('Người dùng');await search(prefix);
+      const other=page.locator('tr').filter({hasText:`${prefix}-USER@example.invalid`});
+      await other.getByRole('button',{name:'Chuyển thành ADMIN',exact:true}).click();
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.locator('#dialog').waitFor({state:'hidden'});
+      const self=page.locator('tr').filter({hasText:`${prefix}-ADMIN@example.invalid`});
+      await self.getByRole('button',{name:'Chuyển thành USER',exact:true}).click();
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
+      await page.getByRole('heading',{name:'Đăng nhập quản trị'}).waitFor();
+      assert.equal((await pool.query('SELECT role FROM users WHERE id=$1',[users[0]])).rows[0].role,'USER');
+      assert.deepEqual(await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}})),{local:{},session:{}});
+    });
+    await check('last-admin protection is shown without changing the account',async()=>{
+      await login('USER');await page.locator('#content[aria-busy=false]').waitFor();
+      await nav('Người dùng');await search(prefix);
+      const self=page.locator('tr').filter({hasText:`${prefix}-USER@example.invalid`});
+      await self.getByRole('button',{name:'Chuyển thành USER',exact:true}).click();
+      await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
+      await page.locator('.dialog-error').getByText('Phải giữ ít nhất một quản trị viên đang hoạt động',{exact:true}).waitFor();
+      assert.equal((await pool.query('SELECT role FROM users WHERE id=$1',[users[1]])).rows[0].role,'ADMIN');
+      await page.screenshot({path:path.join(output,'09-last-admin-protection.png'),fullPage:true});
+      await page.getByRole('button',{name:'Hủy',exact:true}).click();
+      assert.deepEqual(errors,[]);
+    });
+    await fs.writeFile(path.join(output,'result.json'),JSON.stringify({passed:assertions,failed:0,backend:'real isolated PostgreSQL + HTTP',providerCalls:0,screenshots:9},null,2)+'\n');
     console.log(`Admin web: ${assertions} browser journeys passed; evidence in ${output}`);
   }finally{
     if(browser)await browser.close();

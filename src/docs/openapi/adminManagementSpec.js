@@ -1,4 +1,4 @@
-// Định nghĩa OpenAPI cho 21 endpoint quản trị; không phụ thuộc kết nối database.
+// Định nghĩa OpenAPI cho API quản trị; không phụ thuộc kết nối database.
 module.exports = (spec) => {
   const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
   const integer = { type: "integer", minimum: 1, maximum: 2147483647 };
@@ -91,6 +91,11 @@ module.exports = (spec) => {
     patch: operation("Admin users", "Khóa hoặc mở khóa người dùng", object({ user: ref("AdminUser") }), [pathId],
       object({ status: { type: "string", enum: ["ACTIVE", "LOCKED"] } }, ["status"]), false,
       "Không tự khóa tài khoản đang dùng; không khôi phục tài khoản DELETED. Khóa thu hồi mọi refresh token; access token bị từ chối ở request tiếp theo. Mở khóa cần đăng nhập lại để lấy refresh token mới."),
+  };
+  spec.paths["/api/admin/users/{id}/role"] = {
+    patch: operation("Admin users", "Đổi quyền USER / ADMIN", object({ user: ref("AdminUser") }), [pathId],
+      object({ role: { type: "string", enum: ["USER", "ADMIN"] } }, ["role"]), false,
+      "Chỉ ADMIN được đổi quyền tài khoản ACTIVE. Không hạ quyền quản trị viên hoạt động cuối cùng. Đổi quyền thu hồi mọi phiên, yêu cầu đăng nhập lại; gửi lại cùng role không thu hồi lần nữa."),
   };
   for (const [name, summary, schema] of [
     ["overview", "Tổng quan hệ thống", "AdminOverview"], ["recipes", "Lượt xem và gợi ý công thức", "AdminRecipeStatistics"], ["ai", "Thống kê lượt dùng AI", "AdminAiStatistics"],

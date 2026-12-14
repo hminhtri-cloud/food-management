@@ -21,8 +21,8 @@ router.get("/", async (req, res) => {
       message: "Backend and database are running", portal: req.app.locals.portal,
       release: process.env.APP_RELEASE || "completion-20261211",
       capabilities: req.app.locals.portal === "user"
-        ? ["day-plans-v1", "households-v1", "ai-images-v1", "ai-receipts-v1", "ai-chat-v1", "ai-import-v1", "random-plans-v1", "ingredient-defaults-v1"]
-        : ["admin-catalog-v1", "admin-reviews-v1", "admin-web-v1"],
+        ? ["day-plans-v1", "households-v1", "ai-images-v1", "ai-receipts-v1", "ai-chat-v1", "ai-import-v1", "random-plans-v1", "ingredient-defaults-v1", "partial-cooking-v1", "user-web-v1"]
+        : ["admin-catalog-v1", "admin-reviews-v1", "admin-web-v1", "admin-user-roles-v1"],
       aiConfigured: Boolean(process.env.GEMINI_API_KEY),
     });
   } catch (error) {

@@ -24,6 +24,13 @@ kiểm tra health; cuối cùng có thể nhập ADMIN và nhận lệnh mở Sw
 Không nhận/xóa DB cũ, không hard-code mật khẩu, không thay domain của sản phẩm.
 Xem [hướng dẫn setup, chạy lại và giới hạn](docs/setup-ubuntu.md).
 
+### Cho thầy truy cập từ Internet
+
+Sau khi backend healthy, dùng [script public HTTPS](docs/public-https.md) với
+một Cloudflare tunnel **demo riêng** và hai hostname do anh quản lý. Thầy mở
+link HTTPS từ máy bất kỳ, không cần SSH tunnel. Không mở public cổng database,
+không hard-code token và không đổi hai domain production.
+
 ## Bản completion 11/12/2026
 
 Worktree độc lập; xem [REPORT.md](REPORT.md) để biết quyết định, bằng chứng kiểm thử

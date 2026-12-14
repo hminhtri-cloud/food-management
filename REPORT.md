@@ -1,5 +1,29 @@
 # Báo cáo hoàn thiện — 11/12/2026
 
+## Script public HTTPS cho VM demo — 14/12/2026
+
+- Thêm `scripts/publish-ubuntu.py`, `docs/public-https.md` và
+  `test/publish_ubuntu_test.py`. Chạy sau setup backend Ubuntu24.04 x64,
+  không thay API/UI/schema hoặc dữ liệu.
+- Dùng Cloudflare remotely-managed tunnel **demo riêng**. Cần chủ domain tạo
+  tunnel, hai published routes và lấy token một lần trong Dashboard; script
+  không tự đăng ký/mua domain hoặc chỉnh DNS/tunnel production.
+- Connector/service/binary riêng; từ chối symlink, file/thư mục không thuộc
+  root hoặc không có marker, cloudflared đang chạy ở deployment khác, hai
+  hostname và Tunnel ID production đã biết. API/DB phải giữ loopback.
+- Token nhập ẩn, lưu root-only, dùng systemd `LoadCredential`/`--token-file`,
+  không nằm trong process arguments, source hoặc log do script in.
+  SHA256 binary đối chiếu digest release chính thức trước khi cài.
+- Kiểm tra HTTPS hai hostname đúng portal/release; có `--check` không cài,
+  không start/restart service; public health không đạt thì không báo PASS.
+- **24/24 public-installer unit tests pass** (offline/mock), tổng
+  **62/62** khi chạy cùng bộ setup Ubuntu; Python compile,
+  `git diff --check` pass. Metadata GitHub release chính thức đã kiểm tra:
+  `cloudflared 2026.12.0`, digest SHA256 có sẵn và URL đúng repository.
+- **Chưa chạy installer end-to-end hoặc dựng tunnel thật trên VM mới**.
+  Không chỉnh hạ tầng Cloudflare/Azure, secret, domain hay database production.
+  Việc public HTTPS không khắc phục hạn chế vùng địa lý của Gemini.
+
 ## Sửa bước kiểm tra sudo của installer — 14/12/2026
 
 - VM mới có `sudo -n true` thành công nhưng `sudo -v` vẫn hỏi mật khẩu.
